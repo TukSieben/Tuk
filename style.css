@@ -582,17 +582,6 @@ body {
     background: transparent;
 }
 
-/* Footer */
-.footer {
-    width: 100%;
-    padding: 24px;
-    text-align: center;
-    border-top: 1px solid var(--card-border);
-    color: var(--text-secondary);
-    font-size: 0.85rem;
-    transition: border-color 0.4s ease;
-}
-
 /* Responsive */
 @media (max-width: 900px) {
     .hero-container {
