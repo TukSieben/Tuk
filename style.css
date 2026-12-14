@@ -89,19 +89,21 @@ button, .aero-titlebar, .desktop-icon, .win-taskbar { user-select: none; }
 }
 
 /* ==========================================================================
-   Clean Left Desktop Shortcuts (5 Clear, Useful Icons)
+   Clean Left Desktop Shortcuts (Draggable Anywhere + Win7 Marquee Select)
    ========================================================================== */
+body.is-desktop-selecting { user-select: none !important; -webkit-user-select: none !important; }
+
 .desktop-icons {
     position: fixed;
-    top: 16px;
-    left: 14px;
+    inset: 0 0 var(--taskbar-h) 0;
     z-index: 12;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+    pointer-events: none;
 }
 
 .desktop-icon {
+    position: absolute;
+    left: 14px;
+    top: 16px;
     width: 78px;
     padding: 7px 4px 6px;
     border-radius: 3px;
@@ -119,12 +121,45 @@ button, .aero-titlebar, .desktop-icon, .win-taskbar { user-select: none; }
     align-items: center;
     gap: 5px;
     cursor: pointer;
+    pointer-events: auto;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+    touch-action: none;
 }
+
+.desktop-icon:nth-child(2) { top: 102px; }
+.desktop-icon:nth-child(3) { top: 188px; }
+.desktop-icon:nth-child(4) { top: 274px; }
+.desktop-icon:nth-child(5) { top: 360px; }
 
 .desktop-icon:hover {
     background: linear-gradient(180deg, rgba(226, 244, 255, 0.38) 0%, rgba(162, 214, 255, 0.25) 100%);
     border-color: rgba(255, 255, 255, 0.74);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+.desktop-icon.is-selected {
+    background: linear-gradient(180deg, rgba(162, 218, 255, 0.54) 0%, rgba(68, 164, 248, 0.42) 100%);
+    border-color: rgba(186, 232, 255, 0.96);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90), 0 0 0 1px rgba(18, 108, 198, 0.45);
+}
+
+.desktop-icon.is-dragging {
+    opacity: 0.86;
+    z-index: 18;
+    cursor: grabbing;
+    filter: drop-shadow(0 6px 12px rgba(0, 18, 46, 0.45));
+}
+
+.desktop-select-box {
+    position: fixed;
+    z-index: 15;
+    pointer-events: none;
+    display: none;
+    background: rgba(51, 153, 255, 0.28);
+    border: 1px solid rgba(51, 153, 255, 0.94);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24);
 }
 
 .desktop-icon-art {

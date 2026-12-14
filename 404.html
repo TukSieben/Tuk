@@ -8,46 +8,47 @@
     <meta name="theme-color" content="#104e8b">
     <link rel="icon" href="/tukL.png" type="image/png">
     <link rel="preload" href="/aero-bg.webp" as="image" type="image/webp">
-    <link rel="stylesheet" href="/style.css?v=214">
+    <link rel="stylesheet" href="/style.css?v=215">
 </head>
 <body>
     <div class="aero-bg" aria-hidden="true"></div>
     <div class="monitor-vignette" aria-hidden="true"></div>
 
-    <!-- Clean Windows 7 Desktop Shortcuts (Only Real, Useful Links) -->
-    <aside class="desktop-icons" aria-label="Desktop shortcuts">
-        <a href="/" class="desktop-icon" data-open-win="home">
+    <!-- Clean Windows 7 Desktop Shortcuts (Draggable Anywhere + Win7 Selection Box) -->
+    <aside class="desktop-icons" id="desktopIcons" aria-label="Desktop shortcuts">
+        <a href="/" class="desktop-icon" data-icon-id="about" data-open-win="home" draggable="false">
             <span class="desktop-icon-art icon-about">
-                <img src="/tukL.png" alt="">
+                <img src="/tukL.png" alt="" draggable="false">
             </span>
             <span>About Tuk</span>
         </a>
-        <a href="/roles" class="desktop-icon" data-open-win="roles">
+        <a href="/roles" class="desktop-icon" data-icon-id="roles" data-open-win="roles" draggable="false">
             <span class="desktop-icon-art icon-roles">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
                 <span class="desktop-icon-badge" id="desktopRolesBadge">161</span>
             </span>
             <span>Roles</span>
         </a>
-        <button type="button" class="desktop-icon" data-action="open-chatty">
+        <button type="button" class="desktop-icon" data-icon-id="chatty" data-action="open-chatty" draggable="false">
             <span class="desktop-icon-art icon-chatty">
-                <img src="/32.png" alt="">
+                <img src="/32.png" alt="" draggable="false">
             </span>
             <span>Chatty</span>
         </button>
-        <a href="https://twitch.tv/tuk7" target="_blank" rel="noopener noreferrer" class="desktop-icon">
+        <a href="https://twitch.tv/tuk7" target="_blank" rel="noopener noreferrer" class="desktop-icon" data-icon-id="twitch" draggable="false">
             <span class="desktop-icon-art icon-twitch">
                 <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
             </span>
             <span>Twitch</span>
         </a>
-        <a href="https://discord.gg/vnYaYtHwxq" target="_blank" rel="noopener noreferrer" class="desktop-icon">
+        <a href="https://discord.gg/vnYaYtHwxq" target="_blank" rel="noopener noreferrer" class="desktop-icon" data-icon-id="discord" draggable="false">
             <span class="desktop-icon-art icon-discord">
                 <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
             </span>
             <span>Discord</span>
         </a>
     </aside>
+    <div class="desktop-select-box" id="desktopSelectBox" aria-hidden="true"></div>
 
     <div id="page-wrapper" class="page-wrapper">
         <main class="desktop-stage">
@@ -1426,6 +1427,213 @@
             });
         }
         if (chattyWindow) bindDraggable(chattyWindow);
+
+        // =====================================================================
+        // WINDOWS 7 DESKTOP BLUE DRAG-SELECT BOX & FREELY DRAGGABLE APPS
+        // =====================================================================
+        (function initDesktopIconsAndMarquee() {
+            const iconContainer = document.getElementById('desktopIcons');
+            const selectBox = document.getElementById('desktopSelectBox');
+            if (!iconContainer || !selectBox) return;
+
+            const icons = Array.from(iconContainer.querySelectorAll('.desktop-icon'));
+            const POS_KEY = 'tuk_win7_icon_pos_v1';
+            const DEFAULTS = {
+                about: { x: 14, y: 16 },
+                roles: { x: 14, y: 102 },
+                chatty: { x: 14, y: 188 },
+                twitch: { x: 14, y: 274 },
+                discord: { x: 14, y: 360 }
+            };
+
+            function clampIconPos(el, x, y) {
+                const w = el.offsetWidth || 78;
+                const h = el.offsetHeight || 76;
+                const maxX = Math.max(8, window.innerWidth - w - 8);
+                const maxY = Math.max(8, window.innerHeight - 44 - h - 8);
+                return {
+                    x: Math.round(Math.min(maxX, Math.max(8, x))),
+                    y: Math.round(Math.min(maxY, Math.max(8, y)))
+                };
+            }
+
+            function setIconPos(el, x, y) {
+                const p = clampIconPos(el, x, y);
+                el.style.left = `${p.x}px`;
+                el.style.top = `${p.y}px`;
+                el.dataset.posX = String(p.x);
+                el.dataset.posY = String(p.y);
+            }
+
+            function loadIconPositions() {
+                let saved = {};
+                try { saved = JSON.parse(localStorage.getItem(POS_KEY) || '{}') || {}; } catch (e) {}
+                icons.forEach((el, idx) => {
+                    const id = el.getAttribute('data-icon-id') || String(idx);
+                    const def = DEFAULTS[id] || { x: 14, y: 16 + idx * 86 };
+                    const p = saved[id];
+                    if (p && typeof p.x === 'number' && typeof p.y === 'number') {
+                        setIconPos(el, p.x, p.y);
+                    } else {
+                        setIconPos(el, def.x, def.y);
+                    }
+                });
+            }
+
+            function saveIconPositions() {
+                const out = {};
+                icons.forEach(el => {
+                    const id = el.getAttribute('data-icon-id');
+                    if (id) out[id] = { x: parseFloat(el.dataset.posX || '14'), y: parseFloat(el.dataset.posY || '16') };
+                });
+                try { localStorage.setItem(POS_KEY, JSON.stringify(out)); } catch (e) {}
+            }
+
+            function clearSelection() {
+                icons.forEach(ic => ic.classList.remove('is-selected'));
+            }
+
+            loadIconPositions();
+            window.addEventListener('resize', () => {
+                if (window.innerWidth <= 1020) return;
+                icons.forEach(el => {
+                    setIconPos(el, parseFloat(el.dataset.posX || '14'), parseFloat(el.dataset.posY || '16'));
+                });
+            });
+
+            // Suppress click navigation immediately after finishing an icon drag
+            let suppressIconClickUntil = 0;
+            document.addEventListener('click', (e) => {
+                if (performance.now() < suppressIconClickUntil && e.target.closest('.desktop-icon')) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    e.stopImmediatePropagation();
+                }
+            }, true);
+
+            // Prevent native HTML5 ghost-link drag on desktop icons
+            icons.forEach(el => el.addEventListener('dragstart', (e) => e.preventDefault()));
+
+            // 1. Free Icon Dragging (single icon or full multi-selected group)
+            let dragState = null;
+
+            icons.forEach(el => {
+                el.addEventListener('mousedown', (e) => {
+                    if (e.button !== 0 || window.innerWidth <= 1020) return;
+                    e.stopPropagation();
+                    const alreadySelected = el.classList.contains('is-selected');
+                    const group = alreadySelected
+                        ? icons.filter(ic => ic.classList.contains('is-selected'))
+                        : [el];
+
+                    dragState = {
+                        lead: el,
+                        startX: e.clientX,
+                        startY: e.clientY,
+                        moved: false,
+                        items: group.map(ic => ({
+                            el: ic,
+                            baseX: parseFloat(ic.dataset.posX || ic.style.left || '14'),
+                            baseY: parseFloat(ic.dataset.posY || ic.style.top || '16')
+                        }))
+                    };
+                });
+            });
+
+            // 2. Classic Windows 7 Blue Rubberband Drag-Select Box on Empty Desktop
+            let marquee = null;
+
+            document.addEventListener('mousedown', (e) => {
+                if (e.button !== 0 || window.innerWidth <= 1020) return;
+                if (e.target.closest('.aero-win, .desktop-icon, .win-taskbar, .start-menu, .calendar-flyout, .chatty-user-backdrop, .aero-balloon')) {
+                    return;
+                }
+                if (!e.ctrlKey) clearSelection();
+                marquee = {
+                    startX: e.clientX,
+                    startY: Math.min(e.clientY, window.innerHeight - 45),
+                    active: false,
+                    additive: e.ctrlKey,
+                    initialSelected: new Set(icons.filter(ic => ic.classList.contains('is-selected')))
+                };
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (dragState) {
+                    const dx = e.clientX - dragState.startX;
+                    const dy = e.clientY - dragState.startY;
+                    if (!dragState.moved && Math.hypot(dx, dy) > 5) {
+                        dragState.moved = true;
+                        document.body.classList.add('is-desktop-selecting');
+                        if (!dragState.lead.classList.contains('is-selected')) {
+                            clearSelection();
+                            dragState.lead.classList.add('is-selected');
+                        }
+                        dragState.items.forEach(item => item.el.classList.add('is-dragging'));
+                    }
+                    if (dragState.moved) {
+                        dragState.items.forEach(item => {
+                            setIconPos(item.el, item.baseX + dx, item.baseY + dy);
+                        });
+                    }
+                    return;
+                }
+
+                if (marquee) {
+                    const cx = Math.max(0, Math.min(window.innerWidth, e.clientX));
+                    const cy = Math.max(0, Math.min(window.innerHeight - 45, e.clientY));
+                    const w = Math.abs(cx - marquee.startX);
+                    const h = Math.abs(cy - marquee.startY);
+                    if (!marquee.active && (w > 3 || h > 3)) {
+                        marquee.active = true;
+                        document.body.classList.add('is-desktop-selecting');
+                        selectBox.style.display = 'block';
+                    }
+                    if (marquee.active) {
+                        const left = Math.min(marquee.startX, cx);
+                        const top = Math.min(marquee.startY, cy);
+                        selectBox.style.left = `${left}px`;
+                        selectBox.style.top = `${top}px`;
+                        selectBox.style.width = `${w}px`;
+                        selectBox.style.height = `${h}px`;
+
+                        const right = left + w;
+                        const bottom = top + h;
+                        icons.forEach(ic => {
+                            const r = ic.getBoundingClientRect();
+                            const hit = !(r.right < left || r.left > right || r.bottom < top || r.top > bottom);
+                            const sel = marquee.additive ? (hit || marquee.initialSelected.has(ic)) : hit;
+                            ic.classList.toggle('is-selected', sel);
+                        });
+                    }
+                }
+            });
+
+            window.addEventListener('mouseup', () => {
+                if (dragState) {
+                    const wasMoved = dragState.moved;
+                    dragState.items.forEach(item => item.el.classList.remove('is-dragging'));
+                    document.body.classList.remove('is-desktop-selecting');
+                    if (wasMoved) {
+                        suppressIconClickUntil = performance.now() + 260;
+                        saveIconPositions();
+                        playAeroSound('tab');
+                    } else {
+                        clearSelection();
+                        dragState.lead.classList.add('is-selected');
+                    }
+                    dragState = null;
+                }
+
+                if (marquee) {
+                    if (marquee.active) {
+                        selectBox.style.display = 'none';
+                        document.body.classList.remove('is-desktop-selecting');
+                    }
+                    marquee = null;
+                }
+            });
+        })();
 
         document.addEventListener('click', (e) => {
             const actionEl = e.target.closest('[data-action]');
