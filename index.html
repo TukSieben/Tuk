@@ -21,7 +21,7 @@
     <link rel="icon" href="/tukL.png" type="image/png">
     <link rel="preload" href="/aero-bg.webp?v=2" as="image" type="image/webp">
     <link rel="preload" href="/logo.webp" as="image" type="image/webp">
-    <link rel="stylesheet" href="/style.css?v=225">
+    <link rel="stylesheet" href="/style.css?v=226">
 </head>
 <body>
     <div id="preloader"><div class="loader-circle"></div></div>
@@ -698,11 +698,14 @@
                     <div class="tp-title-col">
                         <div class="tp-name-row">
                             <span class="tp-display-name" id="tpDisplayName">TUK7</span>
-                            <img src="https://static-cdn.jtvnw.net/badges/v1/d12a2e27-16f6-41d0-ab77-b780518f00a3/2" alt="Verified Partner" class="tp-verified-icon" id="tpVerifiedBadge">
+                            <img src="https://static-cdn.jtvnw.net/badges/v1/d12a2e27-16f6-41d0-ab77-b780518f00a3/2" alt="Verified Partner" class="tp-verified-icon" id="tpVerifiedBadge" title="Twitch Partner">
+                            <img src="https://static-cdn.jtvnw.net/badges/v1/ab888886-d15d-47d5-925a-69255dbc9fb4/2" alt="Equipped Badge" class="tp-equipped-badge" id="tpSelectedBadge" title="Global Badge: Dragonwilds Prayer Icon">
                             <span class="tp-partner-badge" id="tpPartnerTag">Partner</span>
                         </div>
                         <div class="tp-meta-row">
                             <span><strong id="tpFollowers">7,748</strong> Followers</span>
+                            <span>&middot;</span>
+                            <span><strong id="tpFollowing">795</strong> Following</span>
                             <span>&middot;</span>
                             <span id="tpJoined">Joined Nov 2021</span>
                         </div>
@@ -716,20 +719,84 @@
 
                 <div class="tp-bio-box">
                     <span class="tp-bio-text" id="tpBio">someone on the internet &#128125;</span>
-                    <span class="dp-invite-code">twitch.tv/tuk7</span>
+                    <span class="dp-invite-code" id="tpLastLiveTag">Last live Nov 2026</span>
                 </div>
 
-                <div class="dp-perks">
-                    <span class="dp-perk">150+ Channels Moderated</span>
-                    <span class="dp-perk">15.4M+ Total Reach</span>
-                    <span class="dp-perk">Event Coordinator</span>
+                <div class="tp-section-label">
+                    <span>Twitch Roles Overview</span>
+                    <span>roles.tv/u/tuk7</span>
+                </div>
+                <div class="tp-roles-grid">
+                    <a href="/roles" class="tp-role-stat" data-action="close-twitch-go-roles" title="View all moderated channels">
+                        <span class="tp-role-top"><img src="https://static-cdn.jtvnw.net/badges/v1/3267646d-33f0-4b17-b3df-f923a41db1d0/2" alt="Mod"><span id="tpModCount">150+</span></span>
+                        <span class="tp-role-lbl">Moderator</span>
+                    </a>
+                    <div class="tp-role-stat" title="Twitch VIP channels">
+                        <span class="tp-role-top"><img src="https://static-cdn.jtvnw.net/badges/v1/b817aba4-fad8-49e2-b88a-7cc744dfa6ec/2" alt="VIP"><span id="tpVipCount">24</span></span>
+                        <span class="tp-role-lbl">VIP</span>
+                    </div>
+                    <div class="tp-role-stat" title="Channel Founder badges">
+                        <span class="tp-role-top"><img src="https://static-cdn.jtvnw.net/badges/v1/511b78a9-ab37-472f-9569-457753bbe7d3/2" alt="Founder"><span id="tpFounderCount">15</span></span>
+                        <span class="tp-role-lbl">Founder</span>
+                    </div>
+                    <div class="tp-role-stat" title="Twitch Artist badges">
+                        <span class="tp-role-top"><img src="https://static-cdn.jtvnw.net/badges/v1/4300a897-03dc-4e83-8c0e-c332fee7057f/2" alt="Artist"><span id="tpArtistCount">4</span></span>
+                        <span class="tp-role-lbl">Artist</span>
+                    </div>
                 </div>
 
-                <div class="dp-actions">
+                <div class="tp-section-label">
+                    <span>Channel 7TV Emote Set</span>
+                    <span>Set "7"</span>
+                </div>
+                <div class="tp-emotes-strip">
+                    <div class="tp-emotes-list" id="tpEmotesList">
+                        <img src="https://cdn.7tv.app/emote/01G1GXCR380004YN3NKDRR9QHD/1x.webp" alt="wideVIBE" title="wideVIBE" class="tp-emote-item">
+                        <img src="https://cdn.7tv.app/emote/01F6MDFCSR0000WDA7ERT623YT/1x.webp" alt="NODDERS" title="NODDERS" class="tp-emote-item">
+                        <img src="https://cdn.7tv.app/emote/01HKKGFGYR0008SZZRPHBEZF78/1x.webp" alt="RAGEQUIT" title="RAGEQUIT" class="tp-emote-item">
+                        <img src="https://cdn.7tv.app/emote/01GCJ6CAQR0002K9B2FDRY6MCD/1x.webp" alt="bork" title="bork" class="tp-emote-item">
+                        <img src="https://cdn.7tv.app/emote/01FE7S7HY0000FXXWTJ2S7KEHF/1x.webp" alt="Anger" title="Anger" class="tp-emote-item">
+                        <img src="https://cdn.7tv.app/emote/01FMV6SKE0000EXJQ7MWJVQV2S/1x.webp" alt="HELP" title="HELP" class="tp-emote-item">
+                        <img src="https://cdn.7tv.app/emote/01HF2J6AGG0009W20WFPVWNXRY/1x.webp" alt="mau" title="mau" class="tp-emote-item">
+                    </div>
+                    <span class="tp-emotes-count" id="tp7tvCount">976 Emotes</span>
+                </div>
+
+                <div class="tp-section-label">
+                    <span>Top Clips on twitch.tv/tuk7</span>
+                    <span>All Time</span>
+                </div>
+                <div class="tp-clips-grid" id="tpClipsGrid">
+                    <a href="https://www.twitch.tv/tuk7/clip/FuriousElegantRhinocerosKeepo-L0EbpgeoqNC8tZdZ" target="_blank" rel="noopener noreferrer" class="tp-clip-card">
+                        <div class="tp-clip-thumb-wrap">
+                            <img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/62176518-8f66-4331-9a2f-cff9c68b71c6/landscape/thumb/thumb-0000000000-1920x1080.jpg" alt="tuff" class="tp-clip-thumb" loading="lazy">
+                            <span class="tp-clip-dur">0:16</span>
+                            <span class="tp-clip-views">317 views</span>
+                        </div>
+                        <div class="tp-clip-info">
+                            <div class="tp-clip-title">tuff</div>
+                            <div class="tp-clip-game">VALORANT</div>
+                        </div>
+                    </a>
+                    <a href="https://www.twitch.tv/tuk7/clip/MagnificentZanyTapirNotLikeThis-fi-pQvzrhDtJNiaG" target="_blank" rel="noopener noreferrer" class="tp-clip-card">
+                        <div class="tp-clip-thumb-wrap">
+                            <img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/e95422ab-eb26-4957-b819-2e7bbf4eb383/landscape/thumb/thumb-0000000000-1920x1080.jpg" alt="SILLY GAMEPLAY" class="tp-clip-thumb" loading="lazy">
+                            <span class="tp-clip-dur">0:30</span>
+                            <span class="tp-clip-views">236 views</span>
+                        </div>
+                        <div class="tp-clip-info">
+                            <div class="tp-clip-title">SILLY GAMEPLAY w/ @godnesskaayu</div>
+                            <div class="tp-clip-game">Counter-Strike</div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="tp-actions-3">
                     <a href="https://twitch.tv/tuk7" target="_blank" rel="noopener noreferrer" class="tp-open-btn">
                         <span>Open Twitch</span>
                         <span>&nearr;</span>
                     </a>
+                    <a href="/roles" class="dp-copy-btn" data-action="close-twitch-go-roles" style="display:inline-flex;align-items:center;text-decoration:none;">View Roles</a>
                     <button type="button" class="dp-copy-btn" id="tpCopyLinkBtn" data-action="copy-twitch-link">Copy Link</button>
                 </div>
             </div>
@@ -2819,6 +2886,10 @@
             } else if (act === 'close-twitch') {
                 e.preventDefault();
                 setTwitchPreviewOpen(false);
+            } else if (act === 'close-twitch-go-roles') {
+                e.preventDefault();
+                setTwitchPreviewOpen(false);
+                navigateTo('/roles', true);
             } else if (act === 'copy-twitch-link') {
                 e.preventDefault();
                 navigator.clipboard.writeText('https://twitch.tv/tuk7').then(() => {
@@ -3090,11 +3161,12 @@
         }
 
         async function refreshTukTwitchProfile() {
-            const cacheKey = 'tuk_twitch_profile_v1';
+            const cacheKey = 'tuk_twitch_profile_v2';
             function applyTwitch(u) {
                 if (!u) return;
                 const nameEl = document.getElementById('tpDisplayName');
                 const follEl = document.getElementById('tpFollowers');
+                const folgEl = document.getElementById('tpFollowing');
                 const bioEl = document.getElementById('tpBio');
                 const avEl = document.getElementById('tpAvatar');
                 const banEl = document.getElementById('tpBanner');
@@ -3104,11 +3176,19 @@
                 const liveTitle = document.getElementById('tpLiveTitle');
                 const liveGame = document.getElementById('tpLiveGame');
                 const joinedEl = document.getElementById('tpJoined');
+                const lastLiveEl = document.getElementById('tpLastLiveTag');
                 const vBadge = document.getElementById('tpVerifiedBadge');
                 const pTag = document.getElementById('tpPartnerTag');
+                const selBadge = document.getElementById('tpSelectedBadge');
+                const vipEl = document.getElementById('tpVipCount');
+                const fndEl = document.getElementById('tpFounderCount');
+                const artEl = document.getElementById('tpArtistCount');
+                const stvEl = document.getElementById('tp7tvCount');
+                const clipsGrid = document.getElementById('tpClipsGrid');
 
                 if (nameEl && u.displayName) nameEl.textContent = u.displayName;
                 if (follEl && typeof u.followers === 'number') follEl.textContent = u.followers.toLocaleString('en-US');
+                if (folgEl && typeof u.following === 'number') folgEl.textContent = u.following.toLocaleString('en-US');
                 if (bioEl && u.description) bioEl.textContent = u.description;
                 if (avEl && u.avatar) {
                     avEl.src = u.avatar;
@@ -3119,7 +3199,16 @@
                 }
                 if (vBadge) vBadge.style.display = u.isPartner ? '' : 'none';
                 if (pTag) pTag.style.display = u.isPartner ? '' : 'none';
+                if (selBadge && u.selectedBadgeUrl) {
+                    selBadge.src = u.selectedBadgeUrl;
+                    selBadge.title = `Global Badge: ${u.selectedBadgeTitle || 'Twitch Badge'}`;
+                }
                 if (joinedEl && u.joined) joinedEl.textContent = `Joined ${u.joined}`;
+                if (lastLiveEl && u.lastLive) lastLiveEl.textContent = u.isLive ? 'Streaming now' : `Last live ${u.lastLive}`;
+                if (vipEl && typeof u.vipCount === 'number') vipEl.textContent = String(u.vipCount);
+                if (fndEl && typeof u.founderCount === 'number') fndEl.textContent = String(u.founderCount);
+                if (artEl && typeof u.artistCount === 'number') artEl.textContent = String(u.artistCount);
+                if (stvEl && typeof u.sevenTvCount === 'number') stvEl.textContent = `${u.sevenTvCount} Emotes`;
                 if (pillEl && statusTxt) {
                     pillEl.classList.toggle('is-live', Boolean(u.isLive));
                     statusTxt.textContent = u.isLive ? `LIVE \u00b7 ${formatViewers(u.viewers || 0)} Viewers` : 'Offline';
@@ -3129,46 +3218,94 @@
                     if (liveTitle) liveTitle.textContent = u.streamTitle || 'Live on Twitch';
                     if (liveGame) liveGame.textContent = u.streamGame || 'Live';
                 }
+                if (clipsGrid && Array.isArray(u.clips) && u.clips.length > 0) {
+                    clipsGrid.textContent = '';
+                    u.clips.slice(0, 2).forEach(cl => {
+                        const a = document.createElement('a');
+                        a.href = cl.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'tp-clip-card';
+                        const wrap = document.createElement('div'); wrap.className = 'tp-clip-thumb-wrap';
+                        const img = document.createElement('img'); img.src = cl.thumb; img.alt = cl.title; img.className = 'tp-clip-thumb'; img.loading = 'lazy';
+                        const dur = document.createElement('span'); dur.className = 'tp-clip-dur';
+                        const secs = Math.round(cl.duration || 0);
+                        dur.textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+                        const vw = document.createElement('span'); vw.className = 'tp-clip-views';
+                        vw.textContent = `${(cl.views || 0).toLocaleString('en-US')} views`;
+                        wrap.appendChild(img); wrap.appendChild(dur); wrap.appendChild(vw);
+                        const info = document.createElement('div'); info.className = 'tp-clip-info';
+                        const tEl = document.createElement('div'); tEl.className = 'tp-clip-title'; tEl.textContent = cl.title;
+                        const gEl = document.createElement('div'); gEl.className = 'tp-clip-game'; gEl.textContent = cl.game || 'Twitch Clip';
+                        info.appendChild(tEl); info.appendChild(gEl);
+                        a.appendChild(wrap); a.appendChild(info);
+                        clipsGrid.appendChild(a);
+                    });
+                }
             }
             try {
                 const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
-                if (cached && (Date.now() - cached.ts < 3 * 60 * 1000)) {
+                if (cached && (Date.now() - cached.ts < 5 * 60 * 1000)) {
                     applyTwitch(cached);
                     return;
                 }
             } catch (e) {}
             try {
-                const res = await fetch(TWITCH_GQL_URL, {
-                    method: 'POST',
-                    headers: { 'Client-ID': TWITCH_CLIENT_ID, 'Content-Type': 'application/json' },
-                    body: JSON.stringify([{
-                        operationName: 'GetTukProfile',
-                        query: 'query GetTukProfile($login: String!) { user(login: $login) { displayName description createdAt profileImageURL(width: 300) bannerImageURL followers { totalCount } roles { isPartner } stream { id title viewersCount game { name } } } }',
-                        variables: { login: 'tuk7' }
-                    }])
-                });
-                if (!res.ok) return;
-                const data = await res.json();
-                const u = data?.[0]?.data?.user;
+                const [gqlRes, vipRes, fndRes, artRes, stvRes] = await Promise.all([
+                    fetch(TWITCH_GQL_URL, {
+                        method: 'POST',
+                        headers: { 'Client-ID': TWITCH_CLIENT_ID, 'Content-Type': 'application/json' },
+                        body: JSON.stringify([{
+                            operationName: 'GetTukProfileRich',
+                            query: 'query GetTukProfileRich($login: String!) { user(login: $login) { displayName description createdAt profileImageURL(width: 300) bannerImageURL followers { totalCount } follows { totalCount } roles { isPartner } selectedBadge { title imageURL(size: DOUBLE) } lastBroadcast { startedAt } stream { id title viewersCount game { displayName } } clips(first: 2, criteria: { filter: ALL_TIME }) { edges { node { title url viewCount durationSeconds thumbnailURL(width: 260, height: 147) game { displayName } } } } } }',
+                            variables: { login: 'tuk7' }
+                        }])
+                    }).then(r => r.ok ? r.json() : null).catch(() => null),
+                    fetch('https://roles.tv/api/stats/user/vips/login/tuk7?per_page=100').then(r => r.ok ? r.json() : null).catch(() => null),
+                    fetch('https://roles.tv/api/stats/user/founders/login/tuk7?per_page=100').then(r => r.ok ? r.json() : null).catch(() => null),
+                    fetch('https://roles.tv/api/stats/user/artists/login/tuk7?per_page=100').then(r => r.ok ? r.json() : null).catch(() => null),
+                    fetch('https://7tv.io/v3/users/twitch/740648504').then(r => r.ok ? r.json() : null).catch(() => null)
+                ]);
+                const u = gqlRes?.[0]?.data?.user;
                 if (!u) return;
                 let joined = 'Nov 2021';
                 if (u.createdAt) {
                     const dt = new Date(u.createdAt);
                     if (!isNaN(dt.getTime())) joined = dt.toLocaleString('en-US', { month: 'short', year: 'numeric' });
                 }
+                let lastLive = 'Nov 2026';
+                if (u.lastBroadcast?.startedAt) {
+                    const lb = new Date(u.lastBroadcast.startedAt);
+                    if (!isNaN(lb.getTime())) lastLive = lb.toLocaleString('en-US', { month: 'short', year: 'numeric' });
+                }
+                const clips = (u.clips?.edges || []).map(e => ({
+                    title: e?.node?.title || 'Clip',
+                    url: e?.node?.url || 'https://twitch.tv/tuk7',
+                    views: Number(e?.node?.viewCount) || 0,
+                    duration: Number(e?.node?.durationSeconds) || 0,
+                    thumb: e?.node?.thumbnailURL || '',
+                    game: e?.node?.game?.displayName || 'Twitch'
+                })).filter(c => c.thumb);
+
                 const info = {
                     ts: Date.now(),
                     displayName: u.displayName || 'TUK7',
                     description: (u.description || '').trim(),
                     followers: Number(u.followers?.totalCount) || 7748,
+                    following: Number(u.follows?.totalCount) || 795,
                     avatar: u.profileImageURL || '',
                     banner: u.bannerImageURL || '',
                     isPartner: Boolean(u.roles?.isPartner),
+                    selectedBadgeUrl: u.selectedBadge?.imageURL || '',
+                    selectedBadgeTitle: u.selectedBadge?.title || '',
                     joined,
+                    lastLive,
                     isLive: Boolean(u.stream),
                     viewers: Number(u.stream?.viewersCount) || 0,
                     streamTitle: u.stream?.title || '',
-                    streamGame: u.stream?.game?.name || ''
+                    streamGame: u.stream?.game?.displayName || '',
+                    vipCount: typeof vipRes?.total === 'number' ? vipRes.total : 24,
+                    founderCount: typeof fndRes?.total === 'number' ? fndRes.total : 15,
+                    artistCount: typeof artRes?.total === 'number' ? artRes.total : 4,
+                    sevenTvCount: Array.isArray(stvRes?.emote_set?.emotes) ? stvRes.emote_set.emotes.length : 976,
+                    clips
                 };
                 applyTwitch(info);
                 try { localStorage.setItem(cacheKey, JSON.stringify(info)); } catch (e) {}
