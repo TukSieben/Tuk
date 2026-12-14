@@ -74,7 +74,7 @@ button, .aero-titlebar, .desktop-icon, .win-taskbar { user-select: none; }
     z-index: -2;
     pointer-events: none;
     background-color: #2486cf;
-    background-image: url('/aero-bg.webp');
+    background-image: url('/aero-bg.webp?v=2');
     background-size: cover;
     background-position: center bottom;
     background-repeat: no-repeat;
