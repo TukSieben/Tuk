@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400&family=Inter:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Chilanka&family=Reenie+Beanie&family=Space+Grotesk:wght@500;700&family=VT323&display=swap" rel="stylesheet">
     <link rel="preload" href="/logo.gif" as="image">
-    <link rel="stylesheet" href="/style.css?v=112">
+    <link rel="stylesheet" href="/style.css?v=113">
 </head>
 <body>
     
@@ -89,11 +89,11 @@
 
                 <a href="/roles" class="hero-trust-row fade-up delay-4">
                     <div class="trust-avatars">
-                        <img src="https://static-cdn.jtvnw.net/jtv_user_pictures/cbfd449c-97b5-448c-82bd-f55b12cd4a97-profile_image-300x300.png" alt="PlaqueBoyMax">
-                        <img src="https://static-cdn.jtvnw.net/jtv_user_pictures/a1f93c9d-7fb0-4af8-aba9-86f64f956d55-profile_image-300x300.png" alt="Amar">
-                        <img src="https://static-cdn.jtvnw.net/jtv_user_pictures/ac84abbb-11dc-47e2-a156-c1b9411264b2-profile_image-300x300.png" alt="Letshe">
-                        <img src="https://static-cdn.jtvnw.net/jtv_user_pictures/a14ac3ab-e622-41f5-ad66-b115e154b58f-profile_image-300x300.png" alt="funnymike">
-                        <img src="https://static-cdn.jtvnw.net/jtv_user_pictures/dc99030e-69b1-4e11-b381-e1507c991ff0-profile_image-300x300.png" alt="xRohat">
+                        <img src="https://static-cdn.jtvnw.net/jtv_user_pictures/74babdb6-c8ab-46a9-b9ee-911409344a47-profile_image-300x300.png" alt="PlaqueBoyMax" data-twitch-login="plaqueboymax">
+                        <img src="https://static-cdn.jtvnw.net/jtv_user_pictures/a1f93c9d-7fb0-4af8-aba9-86f64f956d55-profile_image-300x300.png" alt="Amar" data-twitch-login="amar">
+                        <img src="https://static-cdn.jtvnw.net/jtv_user_pictures/ac84abbb-11dc-47e2-a156-c1b9411264b2-profile_image-300x300.png" alt="Letshe" data-twitch-login="letshe">
+                        <img src="https://static-cdn.jtvnw.net/jtv_user_pictures/dc99030e-69b1-4e11-b381-e1507c991ff0-profile_image-300x300.png" alt="xRohat" data-twitch-login="xrohat">
+                        <img src="https://static-cdn.jtvnw.net/jtv_user_pictures/a14ac3ab-e622-41f5-ad66-b115e154b58f-profile_image-300x300.png" alt="funnymike" data-twitch-login="funnymike">
                     </div>
                     <span class="trust-text">Modding for <strong>PlaqueBoyMax, Amar, Letshe</strong> &amp; 150+ more &rarr;</span>
                 </a>
@@ -169,12 +169,89 @@
 
         window.addEventListener('resize', () => updatePillGlider(true));
 
+        // Twitch & roles.tv Live Sync Configuration
+        const VERIFIED_BADGE_URL = 'https://static-cdn.jtvnw.net/badges/v1/d12a2e27-16f6-41d0-ab77-b780518f00a3/2';
+        const TWITCH_GQL_URL = 'https://gql.twitch.tv/gql';
+        const TWITCH_CLIENT_ID = 'kimne78kx3ncx6brgo4mv6wki5h1ko';
+        const ROLES_TV_USER = 'tuk7';
+
         // Format viewer counts
         function formatViewers(num) {
             if (num >= 1000) {
                 return (num / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
             }
             return num.toString();
+        }
+
+        function setCardHeading(h3, displayName, isPartner) {
+            if (!h3) return;
+            h3.textContent = displayName;
+            if (isPartner) {
+                h3.appendChild(document.createTextNode(' '));
+                const badge = document.createElement('img');
+                badge.src = VERIFIED_BADGE_URL;
+                badge.alt = 'Verified';
+                badge.className = 'verified-badge';
+                h3.appendChild(badge);
+            }
+        }
+
+        async function fetchRolesTvMods() {
+            const cacheKey = 'tuk_roles_tv_mods_v2';
+            try {
+                const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+                if (cached && (Date.now() - cached.ts < 10 * 60 * 1000) && Array.isArray(cached.items) && cached.items.length >= 10) {
+                    return cached.items;
+                }
+            } catch (e) {}
+
+            try {
+                const raw = [];
+                let cursor = null;
+                for (let page = 0; page < 15; page++) {
+                    let url = `https://roles.tv/api/stats/user/moderators/login/${ROLES_TV_USER}?per_page=100&include_inactive=true`;
+                    if (cursor) url += `&after=${encodeURIComponent(cursor)}`;
+                    const res = await fetch(url);
+                    if (!res.ok) return null;
+                    const data = await res.json();
+                    const batch = Array.isArray(data?.data) ? data.data : [];
+                    raw.push(...batch);
+                    cursor = data?.cursor || null;
+                    if (!cursor || batch.length === 0) break;
+                }
+
+                const unique = new Map();
+                raw.forEach(m => {
+                    const login = (m?.login || '').toLowerCase().trim();
+                    if (!login) return;
+                    const prev = unique.get(login);
+                    if (!prev || (m.active && !prev.active)) {
+                        unique.set(login, m);
+                    }
+                });
+
+                const items = [];
+                unique.forEach(m => {
+                    if (m.isBanned) return;
+                    if (!m.active && !m.isPartner) return;
+                    items.push({
+                        login: m.login,
+                        displayName: m.displayName || m.login,
+                        followers: Number(m.followers) || 0,
+                        avatar: (m.avatar || '').replace('150x150.png', '300x300.png'),
+                        isPartner: Boolean(m.isPartner),
+                        active: Boolean(m.active)
+                    });
+                });
+
+                if (items.length >= 10) {
+                    try {
+                        localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), items }));
+                    } catch (e) {}
+                    return items;
+                }
+            } catch (e) {}
+            return null;
         }
 
         // Initialize all interactive elements inside #page-wrapper
@@ -237,18 +314,126 @@
                 });
             }
 
-            // 4. Roles Page Features (Mouse spotlight, Filter/Search, Live Twitch Updater)
+            // 3b. Auto-refresh Homepage Trust Avatars via Twitch GQL
+            const trustAvatarsWrap = document.querySelector('.trust-avatars');
+            if (trustAvatarsWrap && !trustAvatarsWrap.dataset.bound) {
+                trustAvatarsWrap.dataset.bound = 'true';
+                const trustImgs = Array.from(trustAvatarsWrap.querySelectorAll('img[data-twitch-login]'));
+                if (trustImgs.length > 0) {
+                    (async function refreshTrustAvatars() {
+                        const logins = trustImgs.map(img => img.dataset.twitchLogin.toLowerCase());
+                        const cacheKey = 'tuk_trust_avatars_v1';
+                        try {
+                            const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+                            if (cached && (Date.now() - cached.ts < 15 * 60 * 1000) && cached.avatars) {
+                                trustImgs.forEach(img => {
+                                    const url = cached.avatars[img.dataset.twitchLogin.toLowerCase()];
+                                    if (url && img.src !== url) img.src = url;
+                                });
+                                return;
+                            }
+                        } catch (e) {}
+
+                        try {
+                            const res = await fetch(TWITCH_GQL_URL, {
+                                method: 'POST',
+                                headers: {
+                                    'Client-ID': TWITCH_CLIENT_ID,
+                                    'Content-Type': 'application/json'
+                                },
+                                body: JSON.stringify([{
+                                    operationName: 'GetTrustAvatars',
+                                    query: 'query GetTrustAvatars($logins: [String!]) { users(logins: $logins) { login profileImageURL(width: 300) } }',
+                                    variables: { logins }
+                                }])
+                            });
+                            if (!res.ok || !trustAvatarsWrap.isConnected) return;
+                            const data = await res.json();
+                            const users = data?.[0]?.data?.users;
+                            if (!Array.isArray(users)) return;
+                            const avatars = {};
+                            users.forEach(u => {
+                                if (u && u.login && u.profileImageURL) {
+                                    avatars[u.login.toLowerCase()] = u.profileImageURL;
+                                }
+                            });
+                            trustImgs.forEach(img => {
+                                const url = avatars[img.dataset.twitchLogin.toLowerCase()];
+                                if (url && img.src !== url) img.src = url;
+                            });
+                            try {
+                                localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), avatars }));
+                            } catch (e) {}
+                        } catch (e) {}
+                    })();
+                }
+            }
+
+            // 4. Roles Page Features (Mouse spotlight, Filter/Search, Live roles.tv + Twitch GQL Sync)
             const streamersGrid = document.getElementById('streamersGrid');
             if (streamersGrid && !streamersGrid.dataset.bound) {
                 streamersGrid.dataset.bound = 'true';
 
-                document.querySelectorAll('.streamer-card').forEach(card => {
+                function bindCardSpotlight(card) {
+                    if (card.dataset.spotlightBound) return;
+                    card.dataset.spotlightBound = 'true';
                     card.addEventListener('mousemove', (e) => {
                         const rect = card.getBoundingClientRect();
                         card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
                         card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
                     });
-                });
+                }
+
+                function createStreamerCard(m) {
+                    const card = document.createElement('a');
+                    card.href = `https://twitch.tv/${m.login}`;
+                    card.target = '_blank';
+                    card.rel = 'noopener noreferrer';
+                    card.className = 'streamer-card fade-up visible';
+                    card.dataset.followers = String(m.followers || 0);
+                    card.dataset.activeMod = m.active ? 'true' : 'false';
+                    card.dataset.partner = m.isPartner ? 'true' : 'false';
+
+                    const avatarWrap = document.createElement('div');
+                    avatarWrap.className = 'avatar-wrapper';
+                    const img = document.createElement('img');
+                    img.src = (m.avatar || '').replace('150x150.png', '300x300.png');
+                    img.alt = m.displayName || m.login;
+                    img.className = 'streamer-avatar';
+                    img.loading = 'lazy';
+                    avatarWrap.appendChild(img);
+
+                    const info = document.createElement('div');
+                    info.className = 'streamer-info';
+                    const h3 = document.createElement('h3');
+                    setCardHeading(h3, m.displayName || m.login, Boolean(m.isPartner));
+                    const follP = document.createElement('p');
+                    follP.className = 'followers';
+                    const numSpan = document.createElement('span');
+                    numSpan.className = 'follower-num';
+                    numSpan.textContent = (m.followers || 0).toLocaleString('en-US');
+                    const lblSpan = document.createElement('span');
+                    lblSpan.className = 'follower-label';
+                    lblSpan.textContent = 'followers';
+                    follP.appendChild(numSpan);
+                    follP.appendChild(document.createTextNode(' '));
+                    follP.appendChild(lblSpan);
+                    info.appendChild(h3);
+                    info.appendChild(follP);
+
+                    const right = document.createElement('div');
+                    right.className = 'card-right';
+                    right.innerHTML = '<svg class="streamer-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>';
+
+                    card.appendChild(avatarWrap);
+                    card.appendChild(info);
+                    card.appendChild(right);
+
+                    bindCardSpotlight(card);
+                    return card;
+                }
+
+                streamersGrid.querySelectorAll('.streamer-card').forEach(bindCardSpotlight);
 
                 let activeFilter = 'all';
                 const searchInput = document.getElementById('streamerSearch');
@@ -268,6 +453,9 @@
 
                         if (matchesSearch && matchesTab) {
                             card.style.display = 'flex';
+                            if (query || activeFilter === 'live') {
+                                card.classList.add('visible');
+                            }
                             visibleCount++;
                         } else {
                             card.style.display = 'none';
@@ -292,55 +480,93 @@
                     searchInput.addEventListener('input', applyFilters);
                 }
 
-                                // Fetch Live Twitch Data using fast Twitch GQL batching
+                function getCardLogin(card) {
+                    const href = card.getAttribute('href') || '';
+                    if (!href.includes('twitch.tv/')) return '';
+                    return href.split('twitch.tv/')[1].split('/')[0].split('?')[0].toLowerCase().trim();
+                }
+
+                // Auto-sync channels from roles.tv + Live Twitch GQL (followers, avatars, partner badges, live status)
                 (async function updateAndSortStreamers() {
+                    // Step 1: Sync channel roster from roles.tv (10-min cached)
+                    const rolesMods = await fetchRolesTvMods();
+                    if (!streamersGrid.isConnected) return;
+
+                    if (Array.isArray(rolesMods) && rolesMods.length >= 10) {
+                        const existingMap = new Map();
+                        streamersGrid.querySelectorAll('.streamer-card').forEach(card => {
+                            const login = getCardLogin(card);
+                            if (login) existingMap.set(login, card);
+                        });
+
+                        const rolesMap = new Map();
+                        rolesMods.forEach(m => rolesMap.set(m.login.toLowerCase(), m));
+
+                        existingMap.forEach((card, login) => {
+                            if (!rolesMap.has(login)) {
+                                card.remove();
+                            }
+                        });
+
+                        const newFrag = document.createDocumentFragment();
+                        rolesMods.forEach(m => {
+                            const login = m.login.toLowerCase();
+                            const existing = existingMap.get(login);
+                            if (existing) {
+                                existing.dataset.activeMod = m.active ? 'true' : 'false';
+                            } else {
+                                newFrag.appendChild(createStreamerCard(m));
+                            }
+                        });
+                        if (newFrag.childNodes.length > 0) {
+                            streamersGrid.appendChild(newFrag);
+                        }
+                    }
+
+                    // Step 2: Fetch live Twitch GQL details (live status, followers, avatars, partner status)
                     const cards = Array.from(streamersGrid.querySelectorAll('.streamer-card'));
                     if (cards.length === 0) return;
 
-                    const channelMap = new Map();
+                    const logins = [];
+                    const loginSeen = new Set();
                     cards.forEach(card => {
-                        const href = card.getAttribute('href') || '';
-                        if (href.includes('twitch.tv/')) {
-                            const login = href.split('twitch.tv/')[1].split('/')[0].split('?')[0].toLowerCase().trim();
-                            if (login) {
-                                channelMap.set(login, card);
-                            }
+                        const login = getCardLogin(card);
+                        if (login && !loginSeen.has(login)) {
+                            loginSeen.add(login);
+                            logins.push(login);
                         }
                     });
 
-                    const logins = Array.from(channelMap.keys());
-                    const liveDataMap = new Map();
+                    const gqlDataMap = new Map();
+                    const checkedLogins = new Set();
 
                     const chunkSize = 80;
                     const chunkPromises = [];
                     for (let i = 0; i < logins.length; i += chunkSize) {
                         const chunk = logins.slice(i, i + chunkSize);
                         const body = JSON.stringify([{
-                            operationName: 'GetLiveStreams',
-                            query: 'query GetLiveStreams($logins: [String!]) { users(logins: $logins) { id login stream { id viewersCount game { name } title } } }',
+                            operationName: 'GetChannelState',
+                            query: 'query GetChannelState($logins: [String!]) { users(logins: $logins) { id login displayName profileImageURL(width: 300) followers { totalCount } roles { isPartner } stream { id viewersCount game { name } title } } }',
                             variables: { logins: chunk }
                         }]);
 
                         chunkPromises.push(
-                            fetch('https://gql.twitch.tv/gql', {
+                            fetch(TWITCH_GQL_URL, {
                                 method: 'POST',
                                 headers: {
-                                    'Client-ID': 'kimne78kx3ncx6brgo4mv6wki5h1ko',
+                                    'Client-ID': TWITCH_CLIENT_ID,
                                     'Content-Type': 'application/json'
                                 },
                                 body: body
                             })
                             .then(res => res.ok ? res.json() : null)
                             .then(data => {
-                                if (Array.isArray(data) && data[0]?.data?.users) {
-                                    data[0].data.users.forEach(u => {
-                                        if (u && u.login && u.stream) {
-                                            liveDataMap.set(u.login.toLowerCase(), {
-                                                isLive: true,
-                                                viewers: u.stream.viewersCount || 0,
-                                                game: u.stream.game?.name || '',
-                                                title: u.stream.title || ''
-                                            });
+                                const users = Array.isArray(data) ? data[0]?.data?.users : null;
+                                if (Array.isArray(users)) {
+                                    chunk.forEach(l => checkedLogins.add(l));
+                                    users.forEach(u => {
+                                        if (u && u.login) {
+                                            gqlDataMap.set(u.login.toLowerCase(), u);
                                         }
                                     });
                                 }
@@ -350,20 +576,65 @@
                     }
 
                     await Promise.all(chunkPromises);
+                    if (!streamersGrid.isConnected) return;
 
                     let liveCount = 0;
+                    let totalFollowers = 0;
+                    const remainingCards = [];
+
                     cards.forEach(card => {
-                        const href = card.getAttribute('href') || '';
-                        const channel = (href.includes('twitch.tv/') ? href.split('twitch.tv/')[1].split('/')[0].split('?')[0] : '').toLowerCase().trim();
-                        const liveInfo = liveDataMap.get(channel);
-                        const isLive = Boolean(liveInfo && liveInfo.isLive);
+                        const channel = getCardLogin(card);
+                        const user = gqlDataMap.get(channel);
+                        const isActiveMod = card.dataset.activeMod !== 'false';
+
+                        // Remove former channels that were deleted/banned or lost Twitch Partner
+                        if (checkedLogins.has(channel) && !isActiveMod) {
+                            if (!user || !user.roles?.isPartner) {
+                                card.remove();
+                                return;
+                            }
+                        }
+
+                        const numEl = card.querySelector('.follower-num');
+                        let followers = parseInt(card.dataset.followers || (numEl?.textContent || '').replace(/,/g, ''), 10);
+                        if (isNaN(followers)) followers = 0;
+
+                        if (user) {
+                            if (typeof user.followers?.totalCount === 'number') {
+                                followers = user.followers.totalCount;
+                                if (numEl) {
+                                    numEl.textContent = followers.toLocaleString('en-US');
+                                }
+                            }
+
+                            const avatarEl = card.querySelector('.streamer-avatar');
+                            if (avatarEl && user.profileImageURL && avatarEl.src !== user.profileImageURL) {
+                                avatarEl.src = user.profileImageURL;
+                            }
+
+                            const isPartner = Boolean(user.roles?.isPartner);
+                            const displayName = user.displayName || channel;
+                            const h3 = card.querySelector('.streamer-info h3');
+                            const curName = (h3?.textContent || '').trim();
+                            const curPartner = card.dataset.partner === 'true' || Boolean(h3?.querySelector('.verified-badge'));
+                            if (h3 && (curName !== displayName || curPartner !== isPartner)) {
+                                setCardHeading(h3, displayName, isPartner);
+                            }
+                            card.dataset.partner = isPartner ? 'true' : 'false';
+                        }
+
+                        card.dataset.followers = String(followers);
+                        totalFollowers += followers;
+
+                        const stream = user?.stream || null;
+                        const isLive = Boolean(stream);
 
                         card.dataset.live = isLive ? 'true' : 'false';
                         card.classList.toggle('is-live', isLive);
 
                         const infoEl = card.querySelector('.streamer-info');
                         const cardRight = card.querySelector('.card-right');
-                        let existingBadge = card.querySelector('.live-pill');
+                        const existingBadge = card.querySelector('.live-pill');
                         let existingMeta = card.querySelector('.live-meta');
 
                         if (isLive) {
@@ -375,26 +646,60 @@
                                 cardRight.prepend(badge);
                             }
 
-                            const gameLabel = liveInfo.game || 'Live';
-                            const viewerLabel = `${formatViewers(liveInfo.viewers)} viewers`;
+                            const gameLabel = stream.game?.name || 'Live';
+                            const viewerLabel = `${formatViewers(stream.viewersCount || 0)} viewers`;
+                            if (!existingMeta && infoEl) {
+                                existingMeta = document.createElement('p');
+                                existingMeta.className = 'live-meta';
+                                infoEl.appendChild(existingMeta);
+                            }
                             if (existingMeta) {
-                                existingMeta.innerHTML = `<span class="live-game">${gameLabel}</span> &middot; <span class="live-viewers">${viewerLabel}</span>`;
-                            } else if (infoEl) {
-                                const metaP = document.createElement('p');
-                                metaP.className = 'live-meta';
-                                metaP.innerHTML = `<span class="live-game">${gameLabel}</span> &middot; <span class="live-viewers">${viewerLabel}</span>`;
-                                infoEl.appendChild(metaP);
+                                existingMeta.textContent = '';
+                                const gameSpan = document.createElement('span');
+                                gameSpan.className = 'live-game';
+                                gameSpan.textContent = gameLabel;
+                                const viewersSpan = document.createElement('span');
+                                viewersSpan.className = 'live-viewers';
+                                viewersSpan.textContent = viewerLabel;
+                                existingMeta.appendChild(gameSpan);
+                                existingMeta.appendChild(document.createTextNode(' \u00b7 '));
+                                existingMeta.appendChild(viewersSpan);
                             }
                         } else {
                             if (existingBadge) existingBadge.remove();
                             if (existingMeta) existingMeta.remove();
                         }
+
+                        remainingCards.push(card);
                     });
 
+                    // Re-sort descending by live follower count only if order changed
+                    const sortedCards = [...remainingCards].sort((a, b) => {
+                        return (parseInt(b.dataset.followers, 10) || 0) - (parseInt(a.dataset.followers, 10) || 0);
+                    });
+
+                    const orderChanged = sortedCards.some((card, idx) => card !== remainingCards[idx]);
+                    if (orderChanged) {
+                        const frag = document.createDocumentFragment();
+                        sortedCards.forEach((card, index) => {
+                            card.className = card.className.replace(/delay-\d+/g, '').trim();
+                            card.classList.add(`delay-${(index % 3) + 1}`);
+                            frag.appendChild(card);
+                        });
+                        streamersGrid.appendChild(frag);
+                    }
+
+                    const allTabCountEl = document.getElementById('allTabCount');
                     const liveCountEl = document.getElementById('liveChannelCount');
                     const liveTabCountEl = document.getElementById('liveTabCount');
+                    const totalFollowersEl = document.getElementById('totalTwitchFollowers');
+
+                    if (allTabCountEl) allTabCountEl.textContent = remainingCards.length;
                     if (liveCountEl) liveCountEl.textContent = liveCount;
                     if (liveTabCountEl) liveTabCountEl.textContent = liveCount;
+                    if (totalFollowersEl && totalFollowers > 0) {
+                        totalFollowersEl.textContent = `${(totalFollowers / 1000000).toFixed(1)}M+`;
+                    }
 
                     applyFilters();
                 })();

@@ -1,1046 +1,218 @@
-import re
 import json
+import re
+import time
+import urllib.request
+from html import escape
 
-# Format: (name, followers, avatar, is_partner)
-streamers = [
-    [
-        "PlaqueBoyMax",
-        2878113,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/cbfd449c-97b5-448c-82bd-f55b12cd4a97-profile_image-300x300.png",
-        true
-    ],
-    [
-        "Amar",
-        1876263,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/a1f93c9d-7fb0-4af8-aba9-86f64f956d55-profile_image-300x300.png",
-        true
-    ],
-    [
-        "Letshe",
-        1819977,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/ac84abbb-11dc-47e2-a156-c1b9411264b2-profile_image-300x300.png",
-        true
-    ],
-    [
-        "funnymike",
-        1604825,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/a14ac3ab-e622-41f5-ad66-b115e154b58f-profile_image-300x300.png",
-        true
-    ],
-    [
-        "xRohat",
-        1447759,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/dc99030e-69b1-4e11-b381-e1507c991ff0-profile_image-300x300.png",
-        true
-    ],
-    [
-        "ItsZorvex",
-        1015003,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/6ae61eaa-e27c-4d99-b171-3532637a2d1a-profile_image-300x300.png",
-        false
-    ],
-    [
-        "noahreyli",
-        795521,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/1a0db90e-6af8-4b5e-b933-6ce0cd1093dc-profile_image-300x300.png",
-        true
-    ],
-    [
-        "chefstrobel",
-        730516,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/cea26e66-4095-4c3e-8467-c4d46fd7aaf6-profile_image-300x300.png",
-        true
-    ],
-    [
-        "marco_scm",
-        564150,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/e3670edc-cbb1-4ff2-bf2e-3593b44495f8-profile_image-300x300.png",
-        true
-    ],
-    [
-        "Timgioh",
-        487987,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/ef50d7aa-f208-48e8-a497-3971073888c6-profile_image-300x300.png",
-        true
-    ],
-    [
-        "ilikehaskell",
-        461363,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/47926a3e-8f58-48ea-8e3c-a81197906175-profile_image-300x300.png",
-        true
-    ],
-    [
-        "reemknocks",
-        428799,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/c0bc29bf-12eb-49c9-85a0-422acb35ea3d-profile_image-300x300.png",
-        true
-    ],
-    [
-        "yaboyyywill",
-        176675,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/58c15d49-5152-408e-99aa-6d85cfbff149-profile_image-300x300.png",
-        true
-    ],
-    [
-        "corey2u",
-        148453,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/77646afc-a034-4ee8-a4a0-9e9f08c66bf6-profile_image-300x300.png",
-        true
-    ],
-    [
-        "tthereal65",
-        63721,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/c9d4df91-9714-406f-b622-6266316d56b2-profile_image-300x300.png",
-        true
-    ],
-    [
-        "xRohat_TV",
-        56486,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/869900e7-95ae-4320-ade6-905cad663b28-profile_image-300x300.png",
-        true
-    ],
-    [
-        "tru_dorian",
-        48660,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/48be5bd6-2d42-4a19-86be-7f2a9726432f-profile_image-300x300.png",
-        false
-    ],
-    [
-        "LENA",
-        40153,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/9f603e20-6186-4112-a797-a38ec7165c49-profile_image-300x300.png",
-        true
-    ],
-    [
-        "julistria",
-        37834,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/416a09b8-1334-434b-b9d0-d8f65e6e86ac-profile_image-300x300.png",
-        true
-    ],
-    [
-        "Lele",
-        26253,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/054eb80b-1fcb-4c16-b85b-7f63ebd01d85-profile_image-300x300.png",
-        true
-    ],
-    [
-        "jakarri",
-        25275,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/2c319cbb-fe98-45ea-a4e8-2d7ec41ed519-profile_image-300x300.png",
-        true
-    ],
-    [
-        "risukuni",
-        24816,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/c09194f8-1695-4f45-b8f0-9fc388f23e5e-profile_image-300x300.png",
-        true
-    ],
-    [
-        "8HVDES",
-        24696,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/42553954-bfc5-4272-a4e1-5f7fed39e284-profile_image-150x150.jpeg",
-        false
-    ],
-    [
-        "Zockerinjulia",
-        20442,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/5a22fc27-88d8-4f77-9115-9d8ed4a1cf22-profile_image-300x300.png",
-        false
-    ],
-    [
-        "MausDLR",
-        17073,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/3e6d2f19-9a1f-4dd8-83ae-7ffa05dff263-profile_image-300x300.png",
-        false
-    ],
-    [
-        "Regy",
-        14386,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/7a27cdb6-0974-4703-975a-1d6d7952b007-profile_image-300x300.png",
-        true
-    ],
-    [
-        "lroh",
-        13498,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/b9f7ed24-3bab-4e62-ab39-4928be82242a-profile_image-300x300.png",
-        false
-    ],
-    [
-        "Kanyuji",
-        11660,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/d8573d63-4cad-4c4f-894a-0b44a5bc4cde-profile_image-300x300.png",
-        true
-    ],
-    [
-        "BadgeBase",
-        10963,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/fd633d78-c671-4dcb-8bac-f7d951e9a4ac-profile_image-300x300.png",
-        false
-    ],
-    [
-        "PAPAGR33N",
-        10233,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/ed0f8d67-c844-4954-b5c4-e20e02ec765e-profile_image-300x300.png",
-        false
-    ],
-    [
-        "pard0nval",
-        9655,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/e3cf93aa-af0e-4f72-ab61-cc158b124983-profile_image-300x300.png",
-        false
-    ],
-    [
-        "MelFlacooo",
-        8395,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/ae20376f-be50-450e-93d4-efb949e0a1fd-profile_image-300x300.png",
-        true
-    ],
-    [
-        "Tackling",
-        6496,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/e54653c5-aa03-460e-a2dd-816d3ac33289-profile_image-300x300.png",
-        false
-    ],
-    [
-        "ananassosse",
-        5580,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/5cba5615-3abc-45bd-8554-0933045c975d-profile_image-300x300.png",
-        false
-    ],
-    [
-        "Fookstee",
-        5538,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/b060186d-6367-4188-9375-e627a67b69be-profile_image-300x300.png",
-        false
-    ],
-    [
-        "axxins",
-        4677,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/0e87548c-023e-460f-af8c-51ada53f2284-profile_image-300x300.png",
-        false
-    ],
-    [
-        "maaareq",
-        3985,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/18729d54-f88c-4766-a743-3edf4893022a-profile_image-300x300.png",
-        false
-    ],
-    [
-        "dasbondgirl",
-        3506,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/216f18ee-0efe-4e39-aa13-a7d990b22e29-profile_image-300x300.png",
-        false
-    ],
-    [
-        "GEKK",
-        3096,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/74abf4cd-09ab-467e-8679-04c3bb61266e-profile_image-300x300.png",
-        true
-    ],
-    [
-        "j4noso",
-        2686,
-        "https://static-cdn.jtvnw.net/user-default-pictures-uv/75305d54-c7cc-40d1-bb9c-91fbe85943c7-profile_image-300x300.png",
-        false
-    ],
-    [
-        "gzbe",
-        2643,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/57feba07-e162-4faf-90ec-1a39ad4b1f4b-profile_image-300x300.png",
-        false
-    ],
-    [
-        "3ElD",
-        2257,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/2ce9ab7e-85ee-4990-8f9f-59f6888b80f3-profile_image-300x300.png",
-        false
-    ],
-    [
-        "tow_fps",
-        2223,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/828e3978-b450-4850-8795-ce0bf3974920-profile_image-300x300.png",
-        false
-    ],
-    [
-        "SnipyL",
-        2190,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/a02f3822-27ce-4f0a-ab46-056347656db4-profile_image-300x300.png",
-        false
-    ],
-    [
-        "viocles",
-        1925,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/11e6b1b9-c99b-4483-b307-b1bfb9206cda-profile_image-300x300.png",
-        false
-    ],
-    [
-        "ep1cLIVE",
-        1515,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/2d1117b2-6764-4549-bdd0-90321ab32bdf-profile_image-300x300.png",
-        false
-    ],
-    [
-        "LeonTBZ",
-        1494,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/613f5e3d-abcc-4eb8-b1ac-378355936bc1-profile_image-300x300.png",
-        false
-    ],
-    [
-        "LenaaDE",
-        1283,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/559c8bda-4a48-4363-a656-8dde8da73b0c-profile_image-150x150.jpeg",
-        false
-    ],
-    [
-        "Kiiiqu",
-        1157,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/2526729b-e4be-4aa0-b63c-59eab8511b62-profile_image-300x300.png",
-        false
-    ],
-    [
-        "Janfant",
-        1066,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/0aa122c6-1231-4a93-bd9c-7738534a0997-profile_image-300x300.png",
-        false
-    ],
-    [
-        "jeansophiee",
-        1008,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/5c5772df-0a9e-4ea7-abcd-343620ca55f0-profile_image-300x300.png",
-        false
-    ],
-    [
-        "GokhanN52",
-        1007,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/2c4ba487-3543-4334-a463-01213b2a6f18-profile_image-300x300.png",
-        false
-    ],
-    [
-        "DarknightLP702",
-        890,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/f4c43ea3-b352-4aa5-b4ca-c3e0c16720dd-profile_image-300x300.png",
-        false
-    ],
-    [
-        "JulistriaTV",
-        819,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/7fd573a8-6db1-49f4-9d76-5df344f26a2e-profile_image-300x300.png",
-        false
-    ],
-    [
-        "HardcoreGamingProfiHD",
-        775,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/aab782da-c872-4f78-be48-a3a1b1698c68-profile_image-300x300.png",
-        false
-    ],
-    [
-        "spofoh",
-        724,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/cafc491b-cd43-4b91-9515-4c56c97de1d9-profile_image-300x300.png",
-        false
-    ],
-    [
-        "ItsBr0dyy",
-        712,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/b3eebdb4-b10a-404a-9b51-154ee4473642-profile_image-300x300.png",
-        false
-    ],
-    [
-        "wiihxhx",
-        602,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/06bc5821-a850-40fc-a834-6b430057317e-profile_image-300x300.png",
-        false
-    ],
-    [
-        "SicKcs2",
-        485,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/6785d673-8cff-4e9b-b861-86349de40c55-profile_image-300x300.png",
-        false
-    ],
-    [
-        "KEYS404",
-        444,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/0656e1e6-7706-46b9-aa49-041f7ea27ebe-profile_image-300x300.png",
-        false
-    ],
-    [
-        "liamcouturee",
-        422,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/5b986983-7dc1-40fd-ba66-b05643db2845-profile_image-300x300.png",
-        false
-    ],
-    [
-        "ohfrfr",
-        376,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/fdd5b215-5d9b-48a7-b706-04acf9d7aacd-profile_image-300x300.png",
-        false
-    ],
-    [
-        "pibbIes",
-        362,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/24e836cc-b337-4024-92bd-73a830d5eb12-profile_image-300x300.png",
-        false
-    ],
-    [
-        "sGxbriel",
-        360,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/82c0d561-765c-46ef-ac9c-5c3e470c3a3c-profile_image-300x300.png",
-        false
-    ],
-    [
-        "MissMeloTV",
-        314,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/22b78310-ae70-4740-8ae3-577333da9d58-profile_image-300x300.png",
-        false
-    ],
-    [
-        "MEM3",
-        269,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/abfca273-8dde-4e65-b3ed-c09af1ed5de0-profile_image-300x300.png",
-        false
-    ],
-    [
-        "KiraTypes",
-        254,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/9ec04671-6c5b-4266-9dd6-b398fca63489-profile_image-300x300.png",
-        false
-    ],
-    [
-        "EMRESUCUKT0AST",
-        236,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/161d5058-e60b-453e-8940-d242eeaff582-profile_image-300x300.png",
-        false
-    ],
-    [
-        "Alexmoderat",
-        220,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/21617490-ace8-4421-98f9-deb8b53290ff-profile_image-300x300.png",
-        false
-    ],
-    [
-        "0pogix",
-        180,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/17270db8-507d-49eb-bc5c-1f42e775b52f-profile_image-150x150.jpeg",
-        false
-    ],
-    [
-        "wincentt",
-        165,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/5ed6403c-e92f-4466-bbbc-24187c7c437a-profile_image-300x300.png",
-        false
-    ],
-    [
-        "JvmpVII",
-        161,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/c187582f-78ce-4f07-9ffd-2ca3479ff51a-profile_image-300x300.png",
-        false
-    ],
-    [
-        "MEPPLGOTDRIP",
-        160,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/61bcbcf2-3a2a-43ff-986a-6cb2fcd0e691-profile_image-300x300.png",
-        false
-    ],
-    [
-        "cimv",
-        148,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/31cd214d-936d-4639-aaea-36657afd7d61-profile_image-300x300.png",
-        false
-    ],
-    [
-        "grimmmommy",
-        146,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/14e589cf-41bb-4b4c-a79f-cdd8e90c8cf2-profile_image-300x300.png",
-        false
-    ],
-    [
-        "SANTllI",
-        139,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/0b72e680-7f2f-40e7-8e4e-2465541ea937-profile_image-300x300.png",
-        false
-    ],
-    [
-        "jstnxl",
-        130,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/cae6f55e-b804-424d-9224-130170049ad9-profile_image-300x300.png",
-        false
-    ],
-    [
-        "ZA8UZA",
-        127,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/51f5b0cb-e5a3-4689-b6fc-98798f827431-profile_image-300x300.png",
-        false
-    ],
-    [
-        "S8PREMEE",
-        122,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/fa30189b-87fe-4b5c-82ea-cb5b3316af2c-profile_image-300x300.png",
-        false
-    ],
-    [
-        "pumimitv",
-        111,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/b38aeb9e-1657-4aa0-8b18-e102f767aa80-profile_image-300x300.png",
-        false
-    ],
-    [
-        "pingi",
-        107,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/59ff61d5-2489-435b-a0f5-c85a37a3eac1-profile_image-300x300.png",
-        false
-    ],
-    [
-        "10er_auf_kombi",
-        105,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/ad4657b3-44d3-4c83-9c8f-2cb33424e8ab-profile_image-300x300.png",
-        false
-    ],
-    [
-        "heeeIu",
-        105,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/f942a0b5-6cb2-47fb-a2f1-9ffacd6f74c0-profile_image-300x300.png",
-        false
-    ],
-    [
-        "kebaaye",
-        101,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/dad75737-d239-4201-9a78-2b236013f2b3-profile_image-300x300.png",
-        false
-    ],
-    [
-        "Yuve",
-        85,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/8dc43298-21da-422b-847f-88fee1e4f6e5-profile_image-300x300.png",
-        false
-    ],
-    [
-        "liowasser",
-        74,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/b7b5676a-7628-4b70-95e3-70d5f600fc8d-profile_image-300x300.png",
-        false
-    ],
-    [
-        "wehzas",
-        74,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/b10de011-a48c-43d5-94ce-c78420ab8388-profile_image-300x300.png",
-        false
-    ],
-    [
-        "Xyqra",
-        72,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/b627bfa8-a868-489a-ac10-7cb0b6c0e08b-profile_image-300x300.png",
-        false
-    ],
-    [
-        "Gd0tty",
-        63,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/2334bc86-4085-48ad-9b15-ce684ba155db-profile_image-150x150.jpeg",
-        false
-    ],
-    [
-        "7؜77؜",
-        62,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/e482ecaa-3706-4c23-aeef-708597df16f0-profile_image-300x300.png",
-        false
-    ],
-    [
-        "ploorp",
-        62,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/77099aa7-cac8-4f3f-9330-ec8b0dfcdacb-profile_image-300x300.png",
-        false
-    ],
-    [
-        "ismet_fps",
-        56,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/c01fe623-a27e-4a43-8221-deda298a0967-profile_image-300x300.png",
-        false
-    ],
-    [
-        "kupfersteinn",
-        54,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/e24eb86d-49ff-465c-8cbd-b2256b52dbf6-profile_image-300x300.png",
-        false
-    ],
-    [
-        "2wuh",
-        53,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/b4350b67-1d80-4f38-a4cf-6a7145a2f9e2-profile_image-300x300.png",
-        false
-    ],
-    [
-        "catgirlkaayu",
-        52,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/631c6e3f-3f14-4796-b672-fb1fe76f0ffe-profile_image-300x300.png",
-        false
-    ],
-    [
-        "jamscel",
-        43,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/3a202769-5088-4b4b-b71c-d52a670f920d-profile_image-300x300.png",
-        false
-    ],
-    [
-        "ypgo",
-        40,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/807b08a9-ad48-45e1-95bd-7b6b6e11b32e-profile_image-300x300.png",
-        false
-    ],
-    [
-        "Raainsz",
-        38,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/19a0f8b4-9492-4da1-818e-d368724108d1-profile_image-300x300.png",
-        false
-    ],
-    [
-        "7kbankk",
-        37,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/70491701-22fe-4ff4-8175-4630967324d8-profile_image-300x300.png",
-        false
-    ],
-    [
-        "MAKEOUTwMYCHOPPA",
-        31,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/849b9a37-ebdd-4ce3-b45d-1b8b11153c4d-profile_image-300x300.png",
-        false
-    ],
-    [
-        "ksside",
-        26,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/114c2963-1d33-44e0-9b37-62d4284ddc51-profile_image-300x300.png",
-        false
-    ],
-    [
-        "sekiahill",
-        20,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/90c56faf-aa6b-48ef-95f5-3b195d9bbd80-profile_image-300x300.png",
-        false
-    ],
-    [
-        "qiaana",
-        20,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/a8ccb5cd-77ac-4208-93e1-f5a145c84728-profile_image-300x300.png",
-        false
-    ],
-    [
-        "xmikemibr",
-        17,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/dcf5654d-e191-440c-b353-af4d8555be47-profile_image-300x300.png",
-        false
-    ],
-    [
-        "0PZI",
-        16,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/48f302f0-ebe7-4131-bb94-6fd61893c149-profile_image-300x300.png",
-        false
-    ],
-    [
-        "poggSpin",
-        13,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/f3eca7c3-5ff5-43b6-a93b-ada20f122d15-profile_image-300x300.png",
-        false
-    ],
-    [
-        "DonCrocs",
-        11,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/8843ca78-2e70-4603-b0db-b6218e8cc967-profile_image-300x300.png",
-        false
-    ],
-    [
-        "MoodgeBot",
-        9,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/08ad513a-da64-4d31-bd31-9a2e4f722c6f-profile_image-300x300.png",
-        false
-    ],
-    [
-        "iqns",
-        7,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/fd91cb48-f40a-484a-b64a-0e49e7cda65d-profile_image-300x300.png",
-        false
-    ],
-    [
-        "7database",
-        6,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/c37cc8d6-f901-4484-8c28-b54aa23f366e-profile_image-300x300.png",
-        false
-    ],
-    [
-        "forsenSmokee",
-        5,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/9cb280bf-9cb4-4bbb-9216-5673a565425d-profile_image-300x300.png",
-        false
-    ],
-    [
-        "forsenPlss",
-        4,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/ea304e7f-ca33-4fe8-ae7a-bdb6e426f060-profile_image-300x300.png",
-        false
-    ],
-    [
-        "forsenCool",
-        3,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/4803a8e2-5245-46b2-9dcf-fed816ca45bc-profile_image-300x300.png",
-        false
-    ],
-    [
-        "8buh",
-        2,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/77d3985c-3227-449d-98bc-aee64e63bd88-profile_image-300x300.png",
-        false
-    ],
-    [
-        "ArbeitsIos",
-        2,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/0519acb0-719a-4ac1-ada6-0e23cd7fb093-profile_image-300x300.png",
-        false
-    ],
-    [
-        "kyva1x",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/6081508e-dc00-4efd-a6eb-77ffe532cdb1-profile_image-300x300.png",
-        false
-    ],
-    [
-        "7IKlTA",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/6df569e5-3c59-42cd-b5a6-880f5f400a53-profile_image-300x300.png",
-        false
-    ],
-    [
-        "CrossbannedNetwork",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/ad3bb92f-acf7-4bbf-aee7-6d3cb9e6323e-profile_image-300x300.png",
-        false
-    ],
-    [
-        "qcdk",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/5d020420-7dee-4e9e-aa98-09ab34715abe-profile_image-300x300.png",
-        false
-    ],
-    [
-        "ofgp",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/6d67be55-05f6-4838-9283-0329ff6ed8d8-profile_image-300x300.png",
-        false
-    ],
-    [
-        "gpfe",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/7d04c0f1-1735-4f7e-8db3-25436ba578e3-profile_image-300x300.png",
-        false
-    ],
-    [
-        "yffa",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/330479bf-6ac0-40a5-bf98-c12c9b23f743-profile_image-300x300.png",
-        false
-    ],
-    [
-        "qbzc",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/b5b41d78-d2df-4593-8250-febc3533aba1-profile_image-300x300.png",
-        false
-    ],
-    [
-        "kbpd",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/6b4d0792-6b9f-4fa9-aa7d-dcb09308e9ea-profile_image-300x300.png",
-        false
-    ],
-    [
-        "bzyx",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/2ddff6ac-7a1f-41b4-90cb-aaf1a5f53868-profile_image-300x300.png",
-        false
-    ],
-    [
-        "hjtc",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/69155139-63ab-4868-be45-d124b39d0ca6-profile_image-300x300.png",
-        false
-    ],
-    [
-        "ColorsCup",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/dbfb827e-facd-4a27-93f5-387268a244a5-profile_image-300x300.png",
-        false
-    ],
-    [
-        "biIdschirm",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/040eef31-fc85-47fd-843f-7c56d7728945-profile_image-300x300.png",
-        false
-    ],
-    [
-        "usuIIy",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/f0d2cbed-74c5-4ad7-87c9-e1c379e84a62-profile_image-300x300.png",
-        false
-    ],
-    [
-        "fvwt",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/f6eb30e5-6586-4dcc-9189-e9fa108328cf-profile_image-300x300.png",
-        false
-    ],
-    [
-        "ntgy",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/cac91814-ed5c-48a0-8933-7d03d95c06b9-profile_image-300x300.png",
-        false
-    ],
-    [
-        "eowf",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/4120f33e-09cc-404d-92d7-e1ddc6c5493d-profile_image-300x300.png",
-        false
-    ],
-    [
-        "qdjo",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/db4875b8-54cc-4502-b537-8658683891d0-profile_image-300x300.png",
-        false
-    ],
-    [
-        "Iehrer",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/29db34f5-0aeb-4a81-a79e-0a61ee68e90d-profile_image-300x300.png",
-        false
-    ],
-    [
-        "۩؜",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/b2336c73-3f17-407f-a537-0c2bf2e4c415-profile_image-300x300.png",
-        false
-    ],
-    [
-        "rdvg",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/a300e229-3260-4668-9231-27813e9302b8-profile_image-300x300.png",
-        false
-    ],
-    [
-        "؜۸",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/e676e8c4-d903-48d2-9f6c-3e9812ed8002-profile_image-300x300.png",
-        false
-    ],
-    [
-        "krpw",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/066cd29a-e4bd-4f76-8381-c4f85cf9756a-profile_image-300x300.png",
-        false
-    ],
-    [
-        "fzwn",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/8cdf49da-aaed-43e0-ab86-97b60db4abd0-profile_image-300x300.png",
-        false
-    ],
-    [
-        "HeIlenWong",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/303cf383-271d-466d-97e6-8901d67048b3-profile_image-300x300.png",
-        false
-    ],
-    [
-        "eywp",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/5f65700a-bd0e-4a3e-8ab8-dd4ac7554e38-profile_image-300x300.png",
-        false
-    ],
-    [
-        "ibrm",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/9933cb3b-8f6c-4235-bc4b-97865974464c-profile_image-300x300.png",
-        false
-    ],
-    [
-        "EmaiIer",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/f937d83d-f0dc-42bd-a83e-5506471011ec-profile_image-300x300.png",
-        false
-    ],
-    [
-        "7fuz",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/75a1d204-ca3a-4359-a1cc-ac647ec8a6e5-profile_image-300x300.png",
-        false
-    ],
-    [
-        "cock421",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/b640683d-8212-48d2-98bb-ae5f147cd046-profile_image-300x300.png",
-        false
-    ],
-    [
-        "asshvle",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/26edf1fd-eb08-4c5e-a999-5a0527d3324f-profile_image-300x300.png",
-        false
-    ],
-    [
-        "dthb",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/f3d42991-af98-4edb-bf1e-9ee9f2c961b0-profile_image-300x300.png",
-        false
-    ],
-    [
-        "pvnis",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/d660f8e9-2b8b-4082-9ffc-fda997dd8bb1-profile_image-300x300.png",
-        false
-    ],
-    [
-        "forsenSip",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/636f0ea5-d8e5-4382-966e-c77fd1b3cc71-profile_image-300x300.png",
-        false
-    ],
-    [
-        "8POX",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/70684286-1230-4a1e-8c43-1864e5875b4b-profile_image-300x300.png",
-        false
-    ],
-    [
-        "emqa",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/f1e19606-55f5-45fa-9746-0befc468cd05-profile_image-300x300.png",
-        false
-    ],
-    [
-        "Iofd1337",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/9bd4fee9-84bf-4e24-a9ab-5d19bb458948-profile_image-300x300.png",
-        false
-    ],
-    [
-        "dontaddthisbot",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/9342c1f8-f89c-4362-a2b8-3fcc28455769-profile_image-300x300.png",
-        false
-    ],
-    [
-        "uxxf",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/1cda7db9-9809-4730-97a0-376c38c603c5-profile_image-300x300.png",
-        false
-    ],
-    [
-        "abpy",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/7f7867c1-c755-4375-8cc9-5881c5c516b0-profile_image-300x300.png",
-        false
-    ],
-    [
-        "kxqe",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/e348fbdd-35e1-4747-95ab-23297310ae0c-profile_image-300x300.png",
-        false
-    ],
-    [
-        "Kvph",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/957ef559-6da8-4065-8215-907a18c05a68-profile_image-300x300.png",
-        false
-    ],
-    [
-        "cIoudcore",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/d4caa2b8-a748-4769-a2a6-9fc61b6b9b4b-profile_image-300x300.png",
-        false
-    ],
-    [
-        "omqk",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/81e7c951-38cc-4d74-a495-8a6a13cf1330-profile_image-300x300.png",
-        false
-    ],
-    [
-        "pxcr",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/53e96f08-e221-4aa1-9d8c-bc814777a4f8-profile_image-300x300.png",
-        false
-    ],
-    [
-        "6؜7",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/c4253165-ae74-40da-a879-ef3e31a1e098-profile_image-300x300.png",
-        false
-    ],
-    [
-        "itas",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/a0e8268b-9070-4dc4-b816-b7f8cc5aa5c4-profile_image-300x300.png",
-        false
-    ],
-    [
-        "cvck",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/1b250422-9b72-4c65-ac0a-db948baef08d-profile_image-300x300.png",
-        false
-    ],
-    [
-        "CCONNECTOR",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/17c43150-52fd-48a1-bc56-6cdf3e9f2fbd-profile_image-300x300.png",
-        false
-    ],
-    [
-        "ソッザガウラ67؜",
-        0,
-        "https://static-cdn.jtvnw.net/jtv_user_pictures/f2dff7ff-29a0-4611-bb21-9a95f7fa519b-profile_image-300x300.png",
-        false
+ROLES_TV_USER = "tuk7"
+TWITCH_GQL_URL = "https://gql.twitch.tv/gql"
+TWITCH_CLIENT_ID = "kimne78kx3ncx6brgo4mv6wki5h1ko"
+VERIFIED_BADGE_URL = "https://static-cdn.jtvnw.net/badges/v1/d12a2e27-16f6-41d0-ab77-b780518f00a3/2"
+
+
+def fetch_json(url, data=None, headers=None):
+    hdrs = {"User-Agent": "Mozilla/5.0"}
+    if headers:
+        hdrs.update(headers)
+    req = urllib.request.Request(url, data=data, headers=hdrs)
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def fetch_roles_tv_mods():
+    items = []
+    cursor = None
+    for _ in range(15):
+        url = f"https://roles.tv/api/stats/user/moderators/login/{ROLES_TV_USER}?per_page=100&include_inactive=true"
+        if cursor:
+            url += f"&after={cursor}"
+        data = fetch_json(url)
+        batch = data.get("data", [])
+        items.extend(batch)
+        cursor = data.get("cursor")
+        if not cursor or not batch:
+            break
+        time.sleep(0.25)
+
+    unique = {}
+    for m in items:
+        login = (m.get("login") or "").lower()
+        if not login:
+            continue
+        if login not in unique or (m.get("active") and not unique[login].get("active")):
+            unique[login] = m
+    return list(unique.values())
+
+
+def fetch_twitch_gql_details(logins):
+    results = {}
+    chunk_size = 80
+    for i in range(0, len(logins), chunk_size):
+        chunk = logins[i : i + chunk_size]
+        payload = [
+            {
+                "operationName": "GetChannelDetails",
+                "query": (
+                    "query GetChannelDetails($logins: [String!]) { "
+                    "users(logins: $logins) { "
+                    "id login displayName profileImageURL(width: 300) "
+                    "followers { totalCount } roles { isPartner } "
+                    "} }"
+                ),
+                "variables": {"logins": chunk},
+            }
+        ]
+        res = fetch_json(
+            TWITCH_GQL_URL,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Client-ID": TWITCH_CLIENT_ID,
+                "Content-Type": "application/json",
+            },
+        )
+        users = (res[0].get("data") or {}).get("users") or []
+        for u in users:
+            if u and u.get("login"):
+                results[u["login"].lower()] = u
+    return results
+
+
+def main():
+    print("Fetching moderator roles from roles.tv...")
+    raw_mods = fetch_roles_tv_mods()
+
+    # Keep currently active mods + former Twitch partners (excluding banned)
+    candidates = [
+        m for m in raw_mods if not m.get("isBanned") and (m.get("active") or m.get("isPartner"))
     ]
-]
+    logins = [m["login"].lower() for m in candidates]
 
-badge_html = ' <img src="https://static-cdn.jtvnw.net/badges/v1/d12a2e27-16f6-41d0-ab77-b780518f00a3/2" alt="Verified" class="verified-badge">'
+    print(f"Fetching live Twitch GQL details for {len(logins)} channels...")
+    gql_map = fetch_twitch_gql_details(logins)
 
-cards = []
-for i, item in enumerate(streamers):
-    name = item[0]
-    followers = item[1]
-    avatar = item[2]
-    is_partner = item[3]
-    delay = (i % 3) + 1
-    badge = badge_html if is_partner else ''
-    card = f'''            <a href="https://twitch.tv/{name}" target="_blank" rel="noopener noreferrer" class="streamer-card fade-up delay-{delay}">
-                <div class="avatar-wrapper">
-                    <img src="{avatar}" alt="{name}" class="streamer-avatar">
-                </div>
-                <div class="streamer-info">
-                    <h3>{name}{badge}</h3>
-                    <p class="followers"><span class="follower-num">{followers:,}</span> <span class="follower-label">followers</span></p>
-                </div>
-                <div class="card-right">
-                    <svg class="streamer-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                </div>
-            </a>'''
-    cards.append(card)
+    streamers = []
+    for m in candidates:
+        login = m["login"].lower()
+        is_active = bool(m.get("active"))
+        g = gql_map.get(login)
+        if not g:
+            # Skip accounts deleted or permanently banned on Twitch
+            continue
+        is_partner = bool((g.get("roles") or {}).get("isPartner"))
+        if not is_active and not is_partner:
+            continue
+        followers = (g.get("followers") or {}).get("totalCount")
+        if followers is None:
+            followers = m.get("followers") or 0
+        avatar = g.get("profileImageURL") or (m.get("avatar") or "").replace("150x150.png", "300x300.png")
+        display_name = g.get("displayName") or m.get("displayName") or g["login"]
+        streamers.append(
+            {
+                "login": g["login"],
+                "displayName": display_name,
+                "followers": followers,
+                "avatar": avatar,
+                "isPartner": is_partner,
+                "active": is_active,
+            }
+        )
 
-grid_html = "\n\n".join(cards)
+    streamers.sort(key=lambda x: x["followers"], reverse=True)
+    total_followers = sum(s["followers"] for s in streamers)
+    millions_str = f"{total_followers / 1_000_000:.1f}M+"
 
-with open('roles/index.html', 'r', encoding='utf-8') as f:
-    content = f.read()
+    badge_html = f' <img src="{VERIFIED_BADGE_URL}" alt="Verified" class="verified-badge">'
 
-start_marker = '<div class="streamers-grid" id="streamersGrid">'
-end_marker = '<div id="emptyFilterState"'
+    cards = []
+    for i, s in enumerate(streamers):
+        delay = (i % 3) + 1
+        login_esc = escape(s["login"], quote=True)
+        name_esc = escape(s["displayName"], quote=True)
+        avatar_esc = escape(s["avatar"], quote=True)
+        badge = badge_html if s["isPartner"] else ""
+        lazy_attr = ' loading="lazy"' if i >= 12 else ""
+        active_str = "true" if s["active"] else "false"
+        partner_str = "true" if s["isPartner"] else "false"
 
-start_idx = content.find(start_marker)
-end_idx = content.find(end_marker)
+        card = (
+            f'            <a href="https://twitch.tv/{login_esc}" target="_blank" rel="noopener noreferrer" '
+            f'class="streamer-card fade-up delay-{delay}" data-followers="{s["followers"]}" '
+            f'data-active-mod="{active_str}" data-partner="{partner_str}">\n'
+            f'                <div class="avatar-wrapper">\n'
+            f'                    <img src="{avatar_esc}" alt="{name_esc}" class="streamer-avatar"{lazy_attr}>\n'
+            f'                </div>\n'
+            f'                <div class="streamer-info">\n'
+            f'                    <h3>{name_esc}{badge}</h3>\n'
+            f'                    <p class="followers"><span class="follower-num">{s["followers"]:,}</span> '
+            f'<span class="follower-label">followers</span></p>\n'
+            f'                </div>\n'
+            f'                <div class="card-right">\n'
+            f'                    <svg class="streamer-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" '
+            f'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+            f'<line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>\n'
+            f'                </div>\n'
+            f'            </a>'
+        )
+        cards.append(card)
 
-if start_idx != -1 and end_idx != -1:
-    closing_div_idx = content.rfind('</div>', start_idx, end_idx)
-    content = content[:start_idx + len(start_marker)] + "\n" + grid_html + "\n        " + content[closing_div_idx:]
+    grid_html = "\n\n".join(cards)
 
-content = re.sub(r'id="allTabCount">\d+<', f'id="allTabCount">{len(streamers)}<', content)
-total_foll = sum(item[1] for item in streamers)
-content = re.sub(r'id="totalTwitchFollowers">[^<]+<', f'id="totalTwitchFollowers">{total_foll / 1_000_000:.1f}M+<', content)
-content = re.sub(r'<span class="metric-val">\\d+\\+</span>\\s*<span class="metric-lbl">Channels Moderated</span>', '<span class="metric-val">150+</span>\\n                    <span class="metric-lbl">Channels Moderated</span>', content)
-content = re.sub(r'Trusted by \d+\+ streamers', f'Trusted by 150+ streamers', content)
+    # 1. Update roles/index.html
+    with open("roles/index.html", "r", encoding="utf-8") as f:
+        roles_html = f.read()
 
-with open('roles/index.html', 'w', encoding='utf-8') as f:
-    f.write(content)
+    start_marker = '<div class="streamers-grid" id="streamersGrid">'
+    end_marker = '<div id="emptyFilterState"'
+    start_idx = roles_html.find(start_marker)
+    end_idx = roles_html.find(end_marker)
+    if start_idx == -1 or end_idx == -1:
+        raise RuntimeError("Could not locate streamersGrid markers in roles/index.html")
 
-print("Roles page updated via update_streamers.py.")
+    closing_div_idx = roles_html.rfind("</div>", start_idx, end_idx)
+    roles_html = (
+        roles_html[: start_idx + len(start_marker)]
+        + "\n"
+        + grid_html
+        + "\n        "
+        + roles_html[closing_div_idx:]
+    )
+
+    roles_html = re.sub(r'id="allTabCount">\d+<', f'id="allTabCount">{len(streamers)}<', roles_html)
+    roles_html = re.sub(r'id="totalTwitchFollowers">[^<]+<', f'id="totalTwitchFollowers">{millions_str}<', roles_html)
+
+    with open("roles/index.html", "w", encoding="utf-8") as f:
+        f.write(roles_html)
+
+    # 2. Update top 5 trust avatars on index.html
+    top5 = streamers[:5]
+    trust_imgs_html = "\n".join(
+        f'                        <img src="{escape(s["avatar"], quote=True)}" alt="{escape(s["displayName"], quote=True)}" data-twitch-login="{escape(s["login"].lower(), quote=True)}">'
+        for s in top5
+    )
+
+    with open("index.html", "r", encoding="utf-8") as f:
+        index_html = f.read()
+
+    trust_pattern = re.compile(r'(<div class="trust-avatars">)(.*?)(</div>)', re.DOTALL)
+    if not trust_pattern.search(index_html):
+        raise RuntimeError("Could not locate trust-avatars in index.html")
+    index_html = trust_pattern.sub(rf'\1\n{trust_imgs_html}\n                    \3', index_html)
+
+    top3_names = ", ".join(escape(s["displayName"]) for s in streamers[:3])
+    index_html = re.sub(
+        r'(<span class="trust-text">Modding for <strong>).*?(</strong>)',
+        rf'\1{top3_names}\2',
+        index_html,
+    )
+
+    with open("index.html", "w", encoding="utf-8") as f:
+        f.write(index_html)
+
+    print(
+        f"Updated roles/index.html ({len(streamers)} channels, {millions_str} followers) "
+        f"and index.html (top 5 avatars: {', '.join(s['displayName'] for s in top5)})."
+    )
+
+
+if __name__ == "__main__":
+    main()
