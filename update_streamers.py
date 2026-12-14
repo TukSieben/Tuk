@@ -177,7 +177,9 @@ def main():
         + roles_html[closing_div_idx:]
     )
 
+    partner_count = sum(1 for s in streamers if s["isPartner"])
     roles_html = re.sub(r'id="allTabCount">\d+<', f'id="allTabCount">{len(streamers)}<', roles_html)
+    roles_html = re.sub(r'id="partnersTabCount">\d+<', f'id="partnersTabCount">{partner_count}<', roles_html)
     roles_html = re.sub(r'id="totalTwitchFollowers">[^<]+<', f'id="totalTwitchFollowers">{millions_str}<', roles_html)
 
     with open("roles/index.html", "w", encoding="utf-8") as f:

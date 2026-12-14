@@ -1022,6 +1022,23 @@ body {
     gap: 8px;
 }
 
+.roles-metric-pill.clickable-pill {
+    cursor: pointer;
+    padding: 4px 10px;
+    margin: -4px -10px;
+    border-radius: 100px;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.roles-metric-pill.clickable-pill:hover {
+    background-color: rgba(239, 68, 68, 0.1);
+}
+
+.roles-metric-pill.clickable-pill:focus-visible {
+    outline: 1px solid rgba(255, 255, 255, 0.35);
+    outline-offset: 2px;
+}
+
 .roles-metric-divider {
     width: 1px;
     height: 18px;
@@ -1117,6 +1134,14 @@ body {
     display: inline-block;
 }
 
+.tab-partner-badge {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    user-select: none;
+    pointer-events: none;
+}
+
 .roles-search-box {
     position: relative;
     display: flex;
@@ -1134,13 +1159,39 @@ body {
     background: rgba(255, 255, 255, 0.025);
     border: 1px solid rgba(255, 255, 255, 0.07);
     border-radius: 10px;
-    padding: 9px 14px 9px 36px;
+    padding: 9px 32px 9px 36px;
     color: var(--text-primary);
     font-family: var(--font-primary);
     font-size: 0.85rem;
     width: 220px;
     outline: none;
     transition: border-color 0.2s ease, background 0.2s ease, width 0.25s ease;
+}
+
+.search-clear-btn {
+    position: absolute;
+    right: 8px;
+    width: 22px;
+    height: 22px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.search-clear-btn[hidden] {
+    display: none;
+}
+
+.search-clear-btn:hover {
+    color: var(--text-primary);
+    background-color: rgba(255, 255, 255, 0.08);
 }
 
 .roles-search-box input::placeholder {
@@ -1386,6 +1437,7 @@ body {
     }
     .roles-filter-tabs {
         justify-content: center;
+        flex-wrap: wrap;
     }
     .roles-search-box input,
     .roles-search-box input:focus {
@@ -1577,4 +1629,52 @@ body {
 .not-found-actions {
     justify-content: center;
     gap: 12px;
+}
+
+/* ==========================================================================
+   Minimal Back-to-Top Button (Roles Page)
+   ========================================================================== */
+.back-to-top-btn {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(18, 18, 20, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 90;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.back-to-top-btn.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.back-to-top-btn:hover {
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.22);
+    background: rgba(28, 28, 32, 0.92);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 640px) {
+    .back-to-top-btn {
+        right: 16px;
+        bottom: 16px;
+        width: 38px;
+        height: 38px;
+    }
 }

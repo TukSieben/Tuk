@@ -4,12 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tuk | Roles & Moderation</title>
-    <meta name="description" content="Professional Twitch Moderator & Event Coordinator">
+    <meta name="description" content="Trusted by 150+ streamers across 15M+ Twitch followers. Browse channels I currently moderate or have moderated in the past.">
+    <meta name="theme-color" content="#0f0f10">
+    <link rel="canonical" href="https://tuk7.xyz/roles/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="tuk7.xyz">
+    <meta property="og:url" content="https://tuk7.xyz/roles/">
+    <meta property="og:title" content="Tuk | Roles & Moderation">
+    <meta property="og:description" content="Trusted by 150+ streamers across 15M+ Twitch followers. Browse channels I currently moderate or have moderated in the past.">
+    <meta property="og:image" content="https://tuk7.xyz/og-preview.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@tukk7_">
+    <meta name="twitter:title" content="Tuk | Roles & Moderation">
+    <meta name="twitter:description" content="Trusted by 150+ streamers across 15M+ Twitch followers. Browse channels I currently moderate or have moderated in the past.">
+    <meta name="twitter:image" content="https://tuk7.xyz/og-preview.png">
     <link rel="icon" href="/tukL.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=115">
+    <link rel="stylesheet" href="/style.css?v=116">
 </head>
 <body>
     
@@ -61,7 +74,7 @@
                 Modding / Modded for
             </h1>
             <p class="roles-hero-subtitle">
-                Trusted by 150+ streamers. A selection of verified Twitch channels I currently moderate or have moderated in the past.
+                Trusted by 150+ streamers. Twitch channels I currently moderate or have moderated in the past.
             </p>
 
             <!-- Summary Metrics Pills -->
@@ -76,7 +89,7 @@
                     <span class="metric-lbl">Twitch Followers</span>
                 </div>
                 <div class="roles-metric-divider"></div>
-                <div class="roles-metric-pill" id="liveCountPill">
+                <div class="roles-metric-pill clickable-pill" id="liveCountPill" role="button" tabindex="0" title="Filter live channels">
                     <span class="live-dot-indicator"></span>
                     <span class="metric-val" id="liveChannelCount">0</span>
                     <span class="metric-lbl">Currently Live</span>
@@ -88,6 +101,10 @@
         <div class="roles-toolbar fade-up delay-1">
             <div class="roles-filter-tabs">
                 <button class="filter-tab active" data-filter="all">All Channels <span class="tab-count" id="allTabCount">161</span></button>
+                <button class="filter-tab" data-filter="partners" id="partnersFilterBtn">
+                    <img src="https://static-cdn.jtvnw.net/badges/v1/d12a2e27-16f6-41d0-ab77-b780518f00a3/2" alt="" class="tab-partner-badge" aria-hidden="true">
+                    Partners <span class="tab-count" id="partnersTabCount">24</span>
+                </button>
                 <button class="filter-tab" data-filter="live" id="liveFilterBtn">
                     <span class="live-dot-small"></span>
                     Live Now <span class="tab-count" id="liveTabCount">0</span>
@@ -96,6 +113,9 @@
             <div class="roles-search-box">
                 <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                 <input type="text" id="streamerSearch" placeholder="Search streamer..." autocomplete="off">
+                <button type="button" id="clearSearchBtn" class="search-clear-btn" aria-label="Clear search" hidden>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
             </div>
         </div>
 
@@ -2200,6 +2220,10 @@
         </div>
     </main>
 
+    <button type="button" id="backToTopBtn" class="back-to-top-btn" aria-label="Back to top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
+
     </div>
 
     <!-- Simple Footer -->
@@ -2518,6 +2542,7 @@
 
                 let activeFilter = 'all';
                 const searchInput = document.getElementById('streamerSearch');
+                const clearSearchBtn = document.getElementById('clearSearchBtn');
                 const filterTabs = document.querySelectorAll('.filter-tab');
                 const emptyState = document.getElementById('emptyFilterState');
 
@@ -2529,12 +2554,16 @@
                     cards.forEach(card => {
                         const name = (card.querySelector('h3')?.textContent || '').trim().toLowerCase();
                         const isLive = card.dataset.live === 'true';
+                        const isPartner = card.dataset.partner === 'true' || Boolean(card.querySelector('.verified-badge'));
                         const matchesSearch = !query || name.includes(query);
-                        const matchesTab = activeFilter === 'all' || (activeFilter === 'live' && isLive);
+                        const matchesTab =
+                            activeFilter === 'all' ||
+                            (activeFilter === 'partners' && isPartner) ||
+                            (activeFilter === 'live' && isLive);
 
                         if (matchesSearch && matchesTab) {
                             card.style.display = 'flex';
-                            if (query || activeFilter === 'live') {
+                            if (query || activeFilter !== 'all') {
                                 card.classList.add('visible');
                             }
                             visibleCount++;
@@ -2548,17 +2577,109 @@
                     }
                 }
 
+                function setActiveFilter(filterName) {
+                    activeFilter = filterName;
+                    filterTabs.forEach(t => {
+                        t.classList.toggle('active', t.getAttribute('data-filter') === filterName);
+                    });
+                    applyFilters();
+                }
+
                 filterTabs.forEach(tab => {
                     tab.addEventListener('click', () => {
-                        filterTabs.forEach(t => t.classList.remove('active'));
-                        tab.classList.add('active');
-                        activeFilter = tab.getAttribute('data-filter');
-                        applyFilters();
+                        setActiveFilter(tab.getAttribute('data-filter') || 'all');
                     });
                 });
 
+                const liveCountPill = document.getElementById('liveCountPill');
+                if (liveCountPill) {
+                    const toggleLiveFilter = () => {
+                        const next = activeFilter === 'live' ? 'all' : 'live';
+                        setActiveFilter(next);
+                        if (next === 'live') {
+                            const toolbar = document.querySelector('.roles-toolbar');
+                            if (toolbar) {
+                                const top = toolbar.getBoundingClientRect().top + window.scrollY - 96;
+                                if (window.scrollY < top - 80 || window.scrollY > top + 80) {
+                                    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+                                }
+                            }
+                        }
+                    };
+                    liveCountPill.addEventListener('click', toggleLiveFilter);
+                    liveCountPill.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            toggleLiveFilter();
+                        }
+                    });
+                }
+
+                function syncClearBtn() {
+                    if (clearSearchBtn && searchInput) {
+                        clearSearchBtn.hidden = searchInput.value.length === 0;
+                    }
+                }
+
                 if (searchInput) {
-                    searchInput.addEventListener('input', applyFilters);
+                    searchInput.addEventListener('input', () => {
+                        syncClearBtn();
+                        applyFilters();
+                    });
+                    searchInput.addEventListener('keydown', (e) => {
+                        if (e.key === 'Escape') {
+                            if (searchInput.value) {
+                                searchInput.value = '';
+                                syncClearBtn();
+                                applyFilters();
+                            } else {
+                                searchInput.blur();
+                            }
+                        }
+                    });
+                    syncClearBtn();
+                }
+
+                if (clearSearchBtn && searchInput) {
+                    clearSearchBtn.addEventListener('click', () => {
+                        searchInput.value = '';
+                        syncClearBtn();
+                        applyFilters();
+                        searchInput.focus();
+                    });
+                }
+
+                if (window.__rolesKeyHandler) {
+                    document.removeEventListener('keydown', window.__rolesKeyHandler);
+                }
+                window.__rolesKeyHandler = (e) => {
+                    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+                    const tag = (document.activeElement?.tagName || '').toLowerCase();
+                    if (tag === 'input' || tag === 'textarea' || document.activeElement?.isContentEditable) return;
+                    const input = document.getElementById('streamerSearch');
+                    if (input && input.isConnected) {
+                        e.preventDefault();
+                        input.focus();
+                    }
+                };
+                document.addEventListener('keydown', window.__rolesKeyHandler);
+
+                const backToTopBtn = document.getElementById('backToTopBtn');
+                if (window.__rolesScrollHandler) {
+                    window.removeEventListener('scroll', window.__rolesScrollHandler);
+                    window.__rolesScrollHandler = null;
+                }
+                if (backToTopBtn) {
+                    const updateTopBtn = () => {
+                        if (!backToTopBtn.isConnected) return;
+                        backToTopBtn.classList.toggle('visible', window.scrollY > 420);
+                    };
+                    window.__rolesScrollHandler = updateTopBtn;
+                    window.addEventListener('scroll', updateTopBtn, { passive: true });
+                    backToTopBtn.addEventListener('click', () => {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                    updateTopBtn();
                 }
 
                 function getCardLogin(card) {
@@ -2660,6 +2781,7 @@
                     if (!streamersGrid.isConnected) return;
 
                     let liveCount = 0;
+                    let partnerCount = 0;
                     let totalFollowers = 0;
                     const remainingCards = [];
 
@@ -2751,6 +2873,10 @@
                             if (existingMeta) existingMeta.remove();
                         }
 
+                        if (card.dataset.partner === 'true' || Boolean(card.querySelector('.verified-badge'))) {
+                            partnerCount++;
+                        }
+
                         remainingCards.push(card);
                     });
 
@@ -2771,11 +2897,13 @@
                     }
 
                     const allTabCountEl = document.getElementById('allTabCount');
+                    const partnersTabCountEl = document.getElementById('partnersTabCount');
                     const liveCountEl = document.getElementById('liveChannelCount');
                     const liveTabCountEl = document.getElementById('liveTabCount');
                     const totalFollowersEl = document.getElementById('totalTwitchFollowers');
 
                     if (allTabCountEl) allTabCountEl.textContent = remainingCards.length;
+                    if (partnersTabCountEl) partnersTabCountEl.textContent = partnerCount;
                     if (liveCountEl) liveCountEl.textContent = liveCount;
                     if (liveTabCountEl) liveTabCountEl.textContent = liveCount;
                     if (totalFollowersEl && totalFollowers > 0) {
