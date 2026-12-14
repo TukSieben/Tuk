@@ -1535,6 +1535,22 @@ button, .aero-titlebar, .desktop-icon, .win-taskbar { user-select: none; }
 .tray-icon-link { width: 24px; height: 24px; border-radius: 3px; color: rgba(255, 255, 255, 0.90); display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 .tray-icon-link:hover { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
 
+.tray-sound-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 3px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.94);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.tray-sound-btn:hover { background: rgba(255, 255, 255, 0.20); border-color: rgba(255, 255, 255, 0.36); color: #ffffff; }
+.tray-sound-btn.is-muted { color: rgba(255, 255, 255, 0.62); }
+
 .tray-clock {
     display: flex;
     flex-direction: column;
