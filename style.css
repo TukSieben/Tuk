@@ -132,6 +132,7 @@ body.is-desktop-selecting { user-select: none !important; -webkit-user-select: n
 .desktop-icon:nth-child(3) { top: 188px; }
 .desktop-icon:nth-child(4) { top: 274px; }
 .desktop-icon:nth-child(5) { top: 360px; }
+.desktop-icon:nth-child(6) { top: 446px; }
 
 .desktop-icon:hover {
     background: linear-gradient(180deg, rgba(226, 244, 255, 0.38) 0%, rgba(162, 214, 255, 0.25) 100%);
@@ -199,6 +200,7 @@ body.is-desktop-selecting { user-select: none !important; -webkit-user-select: n
 .icon-chatty { background: linear-gradient(180deg, #9cf6a6 0%, #37c759 50%, #1da840 52%, #5be078 100%); }
 .icon-twitch { background: linear-gradient(180deg, #be94ff 0%, #8b54f7 50%, #6f35e2 52%, #9a69fc 100%); color: #ffffff; }
 .icon-discord { background: linear-gradient(180deg, #99abff 0%, #6577f2 50%, #4e5fe2 52%, #7d8ef8 100%); color: #ffffff; }
+.icon-x { background: linear-gradient(180deg, #5c6674 0%, #262b33 50%, #101318 52%, #2c333d 100%); color: #ffffff; }
 
 .desktop-icon-badge {
     position: absolute;
@@ -2211,6 +2213,158 @@ a.tp-role-stat:hover { border-color: #9146ff; background: #201c2b; }
 .tp-open-btn:hover {
     background: linear-gradient(180deg, #b884ff 0%, #9f5aff 55%, #843cf2 100%);
 }
+
+/* ==========================================================================
+   Windows 7 Aero Floating X / Twitter Profile Preview Window
+   ========================================================================== */
+.floating-x-win {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -52%);
+    width: min(444px, calc(100vw - 24px));
+    max-width: none;
+    z-index: 348;
+    display: none;
+}
+
+.floating-x-win.is-open { display: flex; }
+
+.x-preview-shell {
+    background: #000000;
+    color: #e7e9ea;
+    overflow: hidden;
+    border-radius: 2px;
+}
+
+.xp-banner {
+    height: 82px;
+    padding: 10px 12px;
+    background:
+        radial-gradient(ellipse at 86% 24%, rgba(29, 155, 240, 0.36) 0%, transparent 56%),
+        linear-gradient(125deg, #16181c 0%, #1b2430 56%, #0c2b46 100%);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    position: relative;
+}
+
+.xp-handle-pill {
+    font-size: 11px;
+    font-weight: 700;
+    color: #e7e9ea;
+    background: rgba(0, 0, 0, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 2px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.xp-content { padding: 0 16px 16px; }
+
+.xp-header-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 2;
+}
+
+.xp-avatar {
+    width: 68px;
+    height: 68px;
+    margin-top: -28px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #16181c;
+    border: 4px solid #000000;
+    box-shadow: 0 0 0 1px #2f3336, 0 4px 14px rgba(0, 0, 0, 0.55);
+    flex-shrink: 0;
+}
+
+.xp-title-col { padding-top: 6px; min-width: 0; }
+
+.xp-name-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.xp-name { font-size: 18px; font-weight: 700; color: #ffffff; line-height: 1.2; }
+.xp-handle { font-size: 12.5px; color: #71767b; font-weight: 500; }
+
+.xp-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    font-size: 11.5px;
+    color: #71767b;
+}
+
+.xp-meta-link { color: #1d9bf0; font-weight: 600; }
+
+.xp-bio-box {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #16181c;
+    border: 1px solid #2f3336;
+    margin-bottom: 11px;
+}
+
+.xp-bio-text {
+    font-size: 12.5px;
+    line-height: 1.42;
+    color: #e7e9ea;
+    margin-bottom: 7px;
+}
+
+.xp-bio-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    color: #71767b;
+}
+
+.xp-open-btn {
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid #cfd9de;
+    background: linear-gradient(180deg, #ffffff 0%, #eff3f4 100%);
+    color: #0f1419;
+    font-family: var(--win-font);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+}
+
+.xp-open-btn:hover { background: #d7dbdc; }
+
+.xp-copy-btn {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid #536471;
+    background: transparent;
+    color: #eff3f4;
+    font-family: var(--win-font);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.xp-copy-btn:hover { background: rgba(239, 243, 244, 0.12); border-color: #71767b; }
 
 /* ==========================================================================
    404 Error Dialog
