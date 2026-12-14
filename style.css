@@ -859,24 +859,582 @@ button, .aero-titlebar, .desktop-icon, .win-taskbar { user-select: none; }
 }
 
 /* ==========================================================================
-   Clean Floating Chatty Info Window (Only Secondary Window)
+   1:1 CHATTY MULTI-CHANNEL MOD WORKSPACE & USER MODERATION DIALOG
    ========================================================================== */
 .floating-chatty-win {
     position: fixed;
-    right: 26px;
-    bottom: calc(var(--taskbar-h) + 18px);
-    width: 388px;
-    max-width: calc(100vw - 16px);
-    z-index: 120;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1340px, calc(100vw - 24px));
+    max-width: none;
+    height: calc(100vh - var(--taskbar-h) - 26px);
+    max-height: 810px;
+    min-height: 460px;
+    z-index: 300;
     display: none;
 }
 
-.floating-chatty-win.is-open { display: flex; animation: winPop 0.16s ease-out; }
-@keyframes winPop { from { opacity: 0; transform: translateY(10px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.floating-chatty-win.is-open { display: flex; }
 
-.chatty-win-body { padding: 18px 20px; background: linear-gradient(155deg, #f4fff7 0%, #dffae8 100%); display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-.chatty-win-body h3 { font-size: 16px; font-weight: 700; margin-bottom: 5px; display: flex; align-items: center; gap: 5px; color: var(--text-primary); }
-.chatty-win-body p { font-size: 12.5px; line-height: 1.48; color: var(--text-secondary); margin-bottom: 12px; }
+.floating-chatty-win.is-maximized {
+    top: 4px !important;
+    left: 4px !important;
+    transform: none !important;
+    width: calc(100vw - 8px) !important;
+    height: calc(100vh - var(--taskbar-h) - 8px) !important;
+    max-height: none !important;
+}
+
+.chatty-client-shell {
+    flex: 1;
+    min-height: 0;
+    background: #141414;
+    color: #e8e8e8;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Chatty Dark Top Menu Bar (Main View Channels Extra Help + Events) */
+.chatty-menubar {
+    height: 25px;
+    padding: 0 8px;
+    background: #181818;
+    border-bottom: 1px solid #2e2e2e;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+    font-size: 11.5px;
+}
+
+.chatty-menu-left, .chatty-menu-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.chatty-m-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: #e2e2e2;
+    font-family: var(--win-font);
+    font-size: 11.5px;
+    padding: 1px 6px;
+    border-radius: 2px;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.chatty-m-btn:hover { background: #2c2c2c; border-color: #444; }
+.chatty-m-btn.live-toggle { color: #86efac; border-color: #2e4c36; background: #16261b; }
+.chatty-m-btn.live-toggle.paused { color: #fde047; border-color: #5a4e22; background: #292412; }
+
+.chatty-hint-pill {
+    font-size: 11px;
+    color: #93c5fd;
+    padding: 0 6px;
+    white-space: nowrap;
+}
+
+.chatty-events-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #f4f4f4;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding-left: 6px;
+    border-left: 1px solid #333;
+}
+
+.chatty-warn-tri { color: #ef4444; font-size: 12px; }
+
+/* Mobile Channel Switcher (hidden on desktop) */
+.chatty-mobile-bar {
+    display: none;
+    gap: 4px;
+    padding: 5px 6px;
+    background: #1b1b1b;
+    border-bottom: 1px solid #303030;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex-shrink: 0;
+}
+.chatty-mobile-bar::-webkit-scrollbar { display: none; }
+
+.chatty-mob-tab {
+    border: 1px solid #3c3c3c;
+    background: #282828;
+    color: #dcdcdc;
+    font-family: var(--win-font);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 3px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.chatty-mob-tab.active { background: #e8e8e8; color: #111111; border-color: #ffffff; }
+
+/* Exact 5-Column Chatty Multi-Channel Split Layout */
+.chatty-columns {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1.04fr 1fr 1.04fr 0.94fr 0.98fr;
+    gap: 3px;
+    background: #262626;
+    padding: 3px;
+    overflow: hidden;
+}
+
+.chatty-col {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+    background: #0d0d0d;
+    border: 1px solid #2b2b2b;
+    overflow: hidden;
+}
+
+.chatty-split-col { gap: 3px; background: #262626; border: none; }
+
+.chatty-pane {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: #0b0b0b;
+    border: 1px solid #2b2b2b;
+    overflow: hidden;
+}
+
+.chatty-pane.pane-top { flex: 0.92; }
+.chatty-pane.pane-bottom { flex: 1.08; }
+
+/* Chatty Classic White-Active / Dark-Inactive Tab Bar */
+.chatty-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 2px;
+    padding: 3px 3px 0 3px;
+    background: #1a1a1a;
+    border-bottom: 1px solid #343434;
+    flex-shrink: 0;
+}
+
+.chatty-tabs.two-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    padding: 3px 3px 2px 3px;
+}
+
+.chatty-tab {
+    border: 1px solid #3c3c3c;
+    border-bottom: none;
+    background: linear-gradient(180deg, #343434 0%, #242424 100%);
+    color: #dadada;
+    font-family: var(--win-font);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 5px 3px;
+    border-radius: 3px 3px 0 0;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+}
+
+.chatty-tab:hover { background: #3c3c3c; color: #ffffff; }
+
+.chatty-tab.active {
+    background: linear-gradient(180deg, #ffffff 0%, #dedede 100%);
+    color: #111111;
+    border-color: #9e9e9e;
+}
+
+.chatty-tab.tab-red { color: #f87171; }
+.chatty-tab.tab-red.active { color: #b91c1c; }
+.tab-star { color: #ef4444; font-weight: 800; }
+
+.chatty-subbar {
+    height: 18px;
+    background: #141414;
+    border-bottom: 1px solid #2b2b2b;
+    color: #dcdcdc;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Chatty Dark Message Feed */
+.chatty-feed {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 4px 5px;
+    background: #0a0a0a;
+    color: #e6e6e6;
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: 11.5px;
+    line-height: 1.38;
+    scrollbar-width: thin;
+    scrollbar-color: #4a4a4a #141414;
+}
+
+.chatty-feed::-webkit-scrollbar { width: 10px; }
+.chatty-feed::-webkit-scrollbar-track { background: #141414; border-left: 1px solid #242424; }
+.chatty-feed::-webkit-scrollbar-thumb { background: #484848; border: 1px solid #222; border-radius: 0; box-shadow: none; }
+.chatty-feed::-webkit-scrollbar-thumb:hover { background: #646464; }
+
+.c-msg {
+    padding: 1px 3px;
+    margin-bottom: 2px;
+    word-break: break-word;
+    border-radius: 1px;
+}
+
+.c-time {
+    color: #848484;
+    font-size: 10.5px;
+    margin-right: 4px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Authentic Inline Twitch/Chatty Mini Badges */
+.c-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    border-radius: 2px;
+    font-size: 9px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-right: 3px;
+    vertical-align: -2px;
+    line-height: 1;
+    position: relative;
+}
+
+.c-badge.b-mod { background: #00ad03; }
+.c-badge.b-sub { background: #8b5cf6; }
+.c-badge.b-vip { background: #e005b9; }
+.c-badge.b-bot { background: #0284c7; }
+.c-badge.b-prime { background: #009cdc; }
+.c-badge.b-broad { background: #e91916; }
+.c-badge.b-verified { background: #9146ff; }
+
+.c-user {
+    font-weight: 700;
+    cursor: pointer;
+    margin-right: 3px;
+}
+
+.c-user:hover { text-decoration: underline; filter: brightness(1.18); }
+
+.c-kw-box {
+    display: inline-block;
+    padding: 0 3px;
+    border: 1px solid #8c8c8c;
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    line-height: 1.25;
+}
+
+.c-link { color: #7dd3fc; text-decoration: underline; }
+.c-sys { color: #9c9c9c; }
+.c-rep-count { color: #a8a8a8; font-size: 10.5px; margin-left: 3px; }
+.c-emote-tag {
+    display: inline-block;
+    padding: 0 4px;
+    margin: 0 1px;
+    border-radius: 2px;
+    background: #232323;
+    border: 1px solid #3c3c3c;
+    color: #d8f8e6;
+    font-size: 10.5px;
+    font-weight: 700;
+}
+
+/* Signature Tuk Mention Highlights (Exact Lime Green & Blue Rows from Screenshot 1) */
+.c-msg.c-mention-green {
+    background: #92e622;
+    color: #111111;
+    border-bottom: 1px solid #68ad0d;
+    padding: 2px 4px;
+    margin-bottom: 2px;
+}
+.c-msg.c-mention-green .c-time { color: #3a5c08; }
+.c-msg.c-mention-green .c-user { background: #141414; color: #facc15 !important; padding: 0 4px; }
+.c-msg.c-mention-green .c-link { color: #0b3c7a; }
+
+.c-msg.c-mention-blue {
+    background: #4684ff;
+    color: #ffffff;
+    border-bottom: 1px solid #2b60cf;
+    padding: 2px 4px;
+    margin-bottom: 2px;
+}
+.c-msg.c-mention-blue .c-time { color: #dce8ff; }
+.c-msg.c-mention-blue .c-user { background: #141414; color: #60a5fa !important; padding: 0 4px; }
+.c-msg.c-mention-blue .c-kw-box { border-color: #ffffff; background: rgba(255, 255, 255, 0.16); font-weight: 700; }
+
+/* Exact Teal [ModAction] CrossBanned Row from Screenshot 1 */
+.c-msg.c-modaction {
+    background: #144d5c;
+    color: #d8f8ff;
+    border-bottom: 1px solid #0e3844;
+    padding: 2px 4px;
+    margin-bottom: 2px;
+}
+.c-msg.c-modaction .c-time { color: #9cd6e4; }
+
+.c-msg.c-deleted .c-text { text-decoration: line-through; color: #747474; }
+.c-del-tag { color: #9a9a9a; font-style: italic; font-size: 10.5px; margin-left: 4px; }
+
+/* Chatty Badge Hover Tooltip (Exact dark box from Screenshot 1) */
+.chatty-badge-tip {
+    position: fixed;
+    z-index: 6000;
+    padding: 4px 8px;
+    background: #161616;
+    color: #ffffff;
+    border: 1px solid #5a5a5a;
+    font-size: 11px;
+    line-height: 1.3;
+    pointer-events: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+    display: none;
+}
+
+/* ==========================================================================
+   1:1 CHATTY USER MODERATION DIALOG (Screenshots 2 & 3!)
+   ========================================================================== */
+.chatty-user-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 410;
+    background: rgba(0, 0, 0, 0.22);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+}
+
+.chatty-user-backdrop.open { display: flex; }
+
+.chatty-user-dialog {
+    width: 856px;
+    max-width: 100%;
+    background: #1c1c1c;
+    border: 1px solid #555555;
+    border-radius: 2px;
+    box-shadow: 0 18px 54px rgba(0, 0, 0, 0.82);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: #f2f2f2;
+    font-family: var(--win-font);
+}
+
+/* Classic White Native Dialog Titlebar (Exact match to Screenshot 3) */
+.cu-titlebar {
+    height: 28px;
+    background: #ffffff;
+    color: #111111;
+    border-bottom: 1px solid #cccccc;
+    padding: 0 4px 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+.cu-titlebar-left { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.cu-titlebar-left img { width: 15px; height: 15px; object-fit: contain; }
+
+.cu-close-x {
+    width: 28px;
+    height: 24px;
+    border: none;
+    background: transparent;
+    color: #222222;
+    font-size: 15px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.cu-close-x:hover { background: #e81123; color: #ffffff; }
+
+.cu-body {
+    padding: 8px 10px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.cu-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+/* Authentic Classic Chatty Silver Bevel Action Button */
+.cu-btn {
+    padding: 3px 6.5px;
+    border-radius: 2px;
+    border: 1px solid #5e5e5e;
+    background: linear-gradient(180deg, #fbfbfb 0%, #e5e5e5 48%, #d2d2d2 52%, #e6e6e6 100%);
+    color: #111111;
+    font-family: var(--win-font);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 #ffffff;
+    white-space: nowrap;
+}
+
+.cu-btn:hover {
+    background: linear-gradient(180deg, #f0f8ff 0%, #d4ebff 48%, #badefc 52%, #dceeff 100%);
+    border-color: #3c7fb1;
+}
+
+.cu-btn:active { background: #bfdcf5; }
+.cu-btn.cu-fired { background: linear-gradient(180deg, #bbf7d0 0%, #4ade80 100%); border-color: #15803d; }
+
+.cu-key {
+    color: #7c7c7c;
+    font-weight: 400;
+    font-size: 11px;
+    margin-left: 2px;
+}
+
+.cu-reason-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.cu-select-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.cu-select {
+    height: 24px;
+    background: #141414;
+    color: #ffffff;
+    border: 1px solid #5c5c5c;
+    border-radius: 2px;
+    padding: 0 8px;
+    font-family: var(--win-font);
+    font-size: 12px;
+    font-weight: 600;
+    outline: none;
+}
+
+.cu-pencil-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 2px;
+    border: 1px solid #5e5e5e;
+    background: linear-gradient(180deg, #fbfbfb 0%, #d6d6d6 100%);
+    color: #15803d;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.cu-pin-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #f0f0f0;
+    margin-left: 4px;
+    cursor: pointer;
+}
+
+.cu-pin-check input { width: 13px; height: 13px; }
+
+/* Dark Recessed User History Log Box (Exact #2f2f2f from Screenshot 3) */
+.cu-log-box {
+    height: 210px;
+    overflow-y: auto;
+    background: #2f2f2f;
+    border: 1px solid #4d4d4d;
+    padding: 6px 8px;
+    color: #f2f2f2;
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.44;
+    user-select: text;
+}
+
+.cu-log-date { color: #e2e2e2; font-weight: 600; margin-bottom: 2px; }
+.cu-log-line { word-break: break-word; margin-bottom: 2px; }
+.cu-log-action { color: #7dd3fc; font-weight: 600; }
+.cu-log-warn { color: #fde047; font-weight: 600; }
+.cu-log-ban { color: #fca5a5; font-weight: 600; }
+
+.cu-notes-drawer {
+    display: none;
+    padding: 6px 8px;
+    background: #242424;
+    border: 1px solid #484848;
+    font-size: 11.5px;
+    color: #d8e8ff;
+}
+.cu-notes-drawer.open { display: block; }
+
+/* Exact 2-Line Centered Metadata Footer */
+.cu-meta {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #f4f4f4;
+    line-height: 1.65;
+    padding: 2px 0 4px;
+}
+
+.cu-meta span { margin: 0 7px; display: inline-block; }
+
+/* Full-Width Classic Bottom Close Bar */
+.cu-close-full {
+    width: 100%;
+    height: 26px;
+    border: none;
+    border-top: 1px solid #555555;
+    background: linear-gradient(180deg, #fbfbfb 0%, #e4e4e4 48%, #d1d1d1 52%, #e6e6e6 100%);
+    color: #111111;
+    font-family: var(--win-font);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cu-close-full:hover { background: linear-gradient(180deg, #f0f8ff 0%, #c8e4fc 100%); }
 
 /* ==========================================================================
    404 Error Dialog
@@ -1142,10 +1700,26 @@ button, .aero-titlebar, .desktop-icon, .win-taskbar { user-select: none; }
     .sidebar-filter-tabs { flex-direction: row; flex-wrap: wrap; }
     .filter-tab { flex: 1 1 auto; width: auto; justify-content: center; }
     .explorer-content { max-height: none; overflow-y: visible; }
-    .floating-chatty-win { left: 10px; right: 10px; width: calc(100vw - 20px); }
+    .floating-chatty-win {
+        left: 8px;
+        right: 8px;
+        top: 8px;
+        transform: none;
+        width: calc(100vw - 16px);
+        height: calc(100vh - var(--taskbar-h) - 16px);
+        max-height: none;
+        min-height: 0;
+    }
+    .chatty-mobile-bar { display: flex; }
+    .chatty-hint-pill { display: none; }
+    .chatty-columns { display: flex; flex-direction: column; }
+    .chatty-col { display: none; flex: 1; }
+    .chatty-col.mob-active { display: flex; }
+    .cu-log-box { height: 150px; }
 }
 
 @media (max-width: 680px) {
+    .chatty-menu-left > span.chatty-m-btn { display: none; }
     .explorer-topbar { flex-wrap: wrap; }
     .roles-search-box { width: 100%; }
     .live-spotlight-grid, .streamers-grid { grid-template-columns: 1fr; }

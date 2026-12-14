@@ -21,7 +21,7 @@
     <link rel="icon" href="/tukL.png" type="image/png">
     <link rel="preload" href="/aero-bg.webp" as="image" type="image/webp">
     <link rel="preload" href="/logo.webp" as="image" type="image/webp">
-    <link rel="stylesheet" href="/style.css?v=208">
+    <link rel="stylesheet" href="/style.css?v=210">
 </head>
 <body>
     <div id="preloader"><div class="loader-circle"></div></div>
@@ -94,7 +94,7 @@
                             </a>
                             <button type="button" class="win-cmd-btn" data-action="open-chatty">
                                 <img src="/32.png" alt="" style="width:14px;height:14px;">
-                                <span>Chatty</span>
+                                <span>Live Chatty Setup</span>
                             </button>
                             <button type="button" class="win-cmd-btn" data-action="copy-email">
                                 <!--email_off--><span>Copy tukk<span>@</span>tuta.io</span><!--/email_off-->
@@ -136,7 +136,7 @@
                                     </a>
                                     <button type="button" class="cp-task-link" data-action="open-chatty">
                                         <img src="/32.png" alt="">
-                                        <span>Chatty Setup</span>
+                                        <span>How I Mod (Chatty)</span>
                                     </button>
                                 </div>
                             </div>
@@ -173,7 +173,7 @@
                                     <div>
                                         <div class="sys-spec-table">
                                             <span class="sys-spec-key">Role:</span><span class="sys-spec-val">Twitch Moderator &amp; Event Coordinator</span>
-                                            <span class="sys-spec-key">Chat Client:</span><span class="sys-spec-val">Chatty (Zero-Lag IRC)</span>
+                                            <span class="sys-spec-key">Chat Client:</span><span class="sys-spec-val">Chatty (Multi-Channel Mod Setup)</span>
                                             <!--email_off--><span class="sys-spec-key">Contact:</span><span class="sys-spec-val">tukk<span>@</span>tuta.io</span><!--/email_off-->
                                         </div>
                                         <div class="cta-group" style="margin-top:13px;">
@@ -260,50 +260,227 @@
 
                     <!-- Classic Windows 7 Details Pane -->
                     <div class="win-details-footer">
-                        <div class="details-chatty-strip" data-action="open-chatty" title="Open Chatty details">
+                        <div class="details-chatty-strip" data-action="open-chatty" title="Open Tuk's live Chatty moderation setup">
                             <picture>
                                 <source srcset="/alien.webp" type="image/webp">
                                 <img src="/alien.gif" alt="Alien" class="details-alien-thumb" loading="lazy" decoding="async">
                             </picture>
                             <div>
                                 <span class="details-chatty-title">I use <span class="chatty-highlight">Chatty</span> <img src="/32.png" alt="" class="chatty-inline-icon"></span>
-                                <span class="details-chatty-sub">Zero-lag Twitch client for fast chats &amp; highlights.</span>
+                                <span class="details-chatty-sub">Click to preview my real 5-column moderation setup &amp; user mod controls.</span>
                             </div>
                         </div>
-                        <button type="button" class="btn btn-secondary" data-action="open-chatty">Open Chatty</button>
+                        <button type="button" class="btn btn-primary" data-action="open-chatty">Preview Chatty Setup</button>
                     </div>
                 </div>
             </section>
         </main>
     </div>
 
-    <!-- Clean Floating Chatty Window -->
-    <div class="aero-win floating-chatty-win" id="chattyWindow" role="dialog" aria-label="Chatty">
+    <!-- 1:1 Multi-Channel Chatty Moderation Workspace -->
+    <div class="aero-win floating-chatty-win" id="chattyWindow" role="dialog" aria-label="Chatty Multi-Channel Moderation Setup">
         <div class="aero-titlebar">
             <div class="aero-titlebar-left">
                 <img src="/32.png" alt="" class="aero-title-icon">
-                <span class="aero-title-text">Chatty &mdash; Moderation Client</span>
+                <span class="aero-title-text">Chatty &mdash; Tuk's Live Multi-Channel Moderation Setup</span>
             </div>
             <div class="aero-caption-btns">
-                <button type="button" class="win-cap-btn close-btn" data-action="close-chatty" aria-label="Close Chatty">
+                <button type="button" class="win-cap-btn" data-action="maximize-chatty" title="Maximize" aria-label="Maximize Chatty">
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="1.8" width="7" height="6.4" rx="0.6"/></svg>
+                </button>
+                <button type="button" class="win-cap-btn close-btn" data-action="close-chatty" title="Close" aria-label="Close Chatty">
                     <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="1.5" y1="1.5" x2="8.5" y2="8.5"/><line x1="8.5" y1="1.5" x2="1.5" y2="8.5"/></svg>
                 </button>
             </div>
         </div>
-        <div class="aero-win-client">
-            <div class="chatty-win-body">
-                <div>
-                    <h3>I use <span class="chatty-highlight">Chatty</span> <img src="/32.png" alt="" class="chatty-inline-icon"></h3>
-                    <p>My go-to Twitch client for moderating fast-moving chats cleanly with zero lag and custom highlights.</p>
-                    <a href="https://chatty.github.io/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                        <span>Visit chatty.github.io</span>
-                    </a>
+
+        <div class="aero-win-client chatty-client-shell">
+            <!-- Exact Chatty Menu Bar -->
+            <div class="chatty-menubar">
+                <div class="chatty-menu-left">
+                    <span class="chatty-m-btn">Main</span>
+                    <span class="chatty-m-btn">View</span>
+                    <span class="chatty-m-btn">Channels</span>
+                    <span class="chatty-m-btn">Extra</span>
+                    <span class="chatty-m-btn">Help</span>
+                    <button type="button" class="chatty-m-btn live-toggle" id="chattySimToggleBtn">Live Sim: ON</button>
                 </div>
-                <picture>
-                    <source srcset="/alien.webp" type="image/webp">
-                    <img src="/alien.gif" alt="Alien Mascot" class="chatty-logo-img" loading="lazy" decoding="async">
-                </picture>
+                <div class="chatty-menu-right">
+                    <span class="chatty-hint-pill">Click any username to open Mod Dialog</span>
+                    <a href="https://chatty.github.io/" target="_blank" rel="noopener noreferrer" class="chatty-m-btn">chatty.github.io &nearr;</a>
+                    <span class="chatty-events-indicator"><span class="chatty-warn-tri">&#9888;</span> Events: <span id="chattyEventsCount">1</span></span>
+                </div>
             </div>
+
+            <!-- Mobile Column Switcher -->
+            <div class="chatty-mobile-bar" id="chattyMobileBar">
+                <button type="button" class="chatty-mob-tab" data-mob-col="0">Mentions / Highlights</button>
+                <button type="button" class="chatty-mob-tab active" data-mob-col="1">#plaqueboymax</button>
+                <button type="button" class="chatty-mob-tab" data-mob-col="2">#gleggmire</button>
+                <button type="button" class="chatty-mob-tab" data-mob-col="3">#chefstrobel</button>
+                <button type="button" class="chatty-mob-tab" data-mob-col="4">Ignored / Rep</button>
+            </div>
+
+            <!-- Exact 5-Column Chatty Layout -->
+            <div class="chatty-columns" id="chattyColumns">
+                <!-- Column 1: mentions (top) + Highlights (bottom) -->
+                <div class="chatty-col chatty-split-col" data-col-idx="0">
+                    <div class="chatty-pane pane-top">
+                        <div class="chatty-tabs">
+                            <span class="chatty-tab active" title="Catches messages containing 'mod' or 'tuk7'">mentions</span>
+                        </div>
+                        <div class="chatty-subbar" title="Messages containing 'mod' or 'tuk7'">mentions</div>
+                        <div class="chatty-feed" id="feed-mentions"></div>
+                    </div>
+                    <div class="chatty-pane pane-bottom">
+                        <div class="chatty-tabs">
+                            <span class="chatty-tab active" title="Flags toxic words, insults & CrossBanned mod actions for fast overview">Highlights</span>
+                        </div>
+                        <div class="chatty-feed" id="feed-highlights"></div>
+                    </div>
+                </div>
+
+                <!-- Column 2: #plaqueboymax | #ilikehaskell | #funnymike -->
+                <div class="chatty-col mob-active" data-col-idx="1">
+                    <div class="chatty-tabs" data-tab-group="col2">
+                        <button type="button" class="chatty-tab active" data-ch="plaqueboymax">#plaqueboymax</button>
+                        <button type="button" class="chatty-tab" data-ch="ilikehaskell">#ilikehaskell</button>
+                        <button type="button" class="chatty-tab" data-ch="funnymike">#funnymike</button>
+                    </div>
+                    <div class="chatty-feed" id="feed-col2"></div>
+                </div>
+
+                <!-- Column 3: #gleggmire* | #risukuni | #tthereal65 -->
+                <div class="chatty-col" data-col-idx="2">
+                    <div class="chatty-tabs" data-tab-group="col3">
+                        <button type="button" class="chatty-tab active" data-ch="gleggmire">#gleggmire<span class="tab-star">*</span></button>
+                        <button type="button" class="chatty-tab" data-ch="risukuni">#risukuni</button>
+                        <button type="button" class="chatty-tab" data-ch="tthereal65">#tthereal65</button>
+                    </div>
+                    <div class="chatty-feed" id="feed-col3"></div>
+                </div>
+
+                <!-- Column 4: Exact 2-Row Tabs (#chefstrobel* | #noahreyli* / #letshe* | #timgioh) -->
+                <div class="chatty-col" data-col-idx="3">
+                    <div class="chatty-tabs two-row" data-tab-group="col4">
+                        <button type="button" class="chatty-tab active" data-ch="chefstrobel">#chefstrobel<span class="tab-star">*</span></button>
+                        <button type="button" class="chatty-tab" data-ch="noahreyli">#noahreyli<span class="tab-star">*</span></button>
+                        <button type="button" class="chatty-tab tab-red" data-ch="letshe">#letshe<span class="tab-star">*</span></button>
+                        <button type="button" class="chatty-tab" data-ch="timgioh">#timgioh</button>
+                    </div>
+                    <div class="chatty-feed" id="feed-col4"></div>
+                </div>
+
+                <!-- Column 5: Ignored (top) + Rep (bottom) -->
+                <div class="chatty-col chatty-split-col" data-col-idx="4">
+                    <div class="chatty-pane pane-top">
+                        <div class="chatty-tabs">
+                            <span class="chatty-tab active" title="Custom filtered ignored words (poll spam, 111, YES/NO)">Ignored</span>
+                        </div>
+                        <div class="chatty-feed" id="feed-ignored"></div>
+                    </div>
+                    <div class="chatty-pane pane-bottom">
+                        <div class="chatty-tabs">
+                            <span class="chatty-tab active" title="Catches users spamming repeated messages (3+ times)">Rep</span>
+                        </div>
+                        <div class="chatty-subbar" title="Repeated message spam (3+ times)">Rep</div>
+                        <div class="chatty-feed" id="feed-rep"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatty Badge Hover Tooltip -->
+    <div class="chatty-badge-tip" id="chattyBadgeTip" aria-hidden="true"></div>
+
+    <!-- 1:1 Chatty User Moderation Dialog (Exact Match to Tuk's Screenshots 2 & 3) -->
+    <div class="chatty-user-backdrop" id="chattyUserBackdrop" role="dialog" aria-modal="true" aria-label="Chatty User Moderation Dialog">
+        <div class="chatty-user-dialog" id="chattyUserDialog">
+            <div class="cu-titlebar">
+                <div class="cu-titlebar-left">
+                    <img src="/32.png" alt="">
+                    <span id="cuTitleText">User: gelgcreme / #gleggmire</span>
+                </div>
+                <button type="button" class="cu-close-x" id="cuCloseX" aria-label="Close">&times;</button>
+            </div>
+
+            <div class="cu-body">
+                <!-- Exact Row 1: Ban, Unban, 30s..14d, Delete -->
+                <div class="cu-btn-row">
+                    <button type="button" class="cu-btn" data-cu-act="ban">Ban<span class="cu-key">[B]</span></button>
+                    <button type="button" class="cu-btn" data-cu-act="unban">Unban<span class="cu-key">[U]</span></button>
+                    <button type="button" class="cu-btn" data-cu-act="to" data-dur="30s">30s<span class="cu-key">[1]</span></button>
+                    <button type="button" class="cu-btn" data-cu-act="to" data-dur="2m">2m<span class="cu-key">[2]</span></button>
+                    <button type="button" class="cu-btn" data-cu-act="to" data-dur="1m">1m<span class="cu-key">[3]</span></button>
+                    <button type="button" class="cu-btn" data-cu-act="to" data-dur="10m">10m<span class="cu-key">[4]</span></button>
+                    <button type="button" class="cu-btn" data-cu-act="to" data-dur="1h">1h<span class="cu-key">[5]</span></button>
+                    <button type="button" class="cu-btn" data-cu-act="to" data-dur="1d">1d<span class="cu-key">[6]</span></button>
+                    <button type="button" class="cu-btn" data-cu-act="to" data-dur="7d">7d<span class="cu-key">[7]</span></button>
+                    <button type="button" class="cu-btn" data-cu-act="to" data-dur="14d">14d<span class="cu-key">[8]</span></button>
+                    <button type="button" class="cu-btn" data-cu-act="delete">Delete<span class="cu-key">[D]</span></button>
+                </div>
+
+                <!-- Exact Row 2: Select a Ban Reason + Green Pencil + Pin message + Notes + Pin Dialog -->
+                <div class="cu-reason-row">
+                    <div class="cu-select-group">
+                        <select class="cu-select" id="cuReasonSelect" aria-label="Select a Ban Reason">
+                            <option value="">Select a Ban Reason (optional)</option>
+                            <option value="Annoying!">Annoying!</option>
+                            <option value="Language">Language</option>
+                            <option value="Spam">Spam</option>
+                            <option value="CAPS">CAPS</option>
+                            <option value="Repeat Offender">Repeat Offender</option>
+                            <option value="Spoiler">Spoiler</option>
+                            <option value="Politics">Politics</option>
+                            <option value="Mention">Mention</option>
+                            <option value="Self-Promo / Link">Self-Promo / Link</option>
+                        </select>
+                        <button type="button" class="cu-pencil-btn" id="cuPencilBtn" title="Apply selected reason">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        </button>
+                    </div>
+                    <button type="button" class="cu-btn" id="cuPinMsgBtn">Pin message</button>
+                    <button type="button" class="cu-btn" id="cuNotesBtn">Notes</button>
+                    <label class="cu-pin-check"><input type="checkbox" id="cuPinDialogChk"> Pin Dialog</label>
+                </div>
+
+                <!-- Optional Mod Notes Drawer -->
+                <div class="cu-notes-drawer" id="cuNotesDrawer"></div>
+
+                <!-- Dark Recessed Message History Log -->
+                <div class="cu-log-box" id="cuLogBox"></div>
+
+                <!-- Exact Row 3: Tuk's 10 Custom Quick-Mod Reason Buttons -->
+                <div class="cu-btn-row">
+                    <button type="button" class="cu-btn" data-cu-reason="Annoying!" data-dur="2m">Annoying!<span class="cu-key">[F]</span></button>
+                    <button type="button" class="cu-btn" data-cu-reason="Language" data-dur="10m">Language<span class="cu-key">[R]</span></button>
+                    <button type="button" class="cu-btn" data-cu-reason="Spam" data-dur="2m">Spam<span class="cu-key">[E]</span></button>
+                    <button type="button" class="cu-btn" data-cu-reason="CAPS" data-dur="30s">CAPS<span class="cu-key">[C]</span></button>
+                    <button type="button" class="cu-btn" data-cu-reason="Repeat Offender" data-dur="1h">Repeat Offender<span class="cu-key">[T]</span></button>
+                    <button type="button" class="cu-btn" data-cu-reason="Spoiler" data-dur="10m">Spoiler<span class="cu-key">[W]</span></button>
+                    <button type="button" class="cu-btn" data-cu-reason="Politics" data-dur="10m">Politics<span class="cu-key">[V]</span></button>
+                    <button type="button" class="cu-btn" data-cu-reason="Mention" data-dur="2m">Mention<span class="cu-key">[K]</span></button>
+                    <button type="button" class="cu-btn" data-cu-act="warn">warn<span class="cu-key">[L]</span></button>
+                    <button type="button" class="cu-btn" data-cu-act="translate">Translate<span class="cu-key">[X]</span></button>
+                </div>
+
+                <!-- Exact 2-Line Centered User Info Metadata -->
+                <div class="cu-meta">
+                    <div>
+                        <span id="cuMetaMsgs">Messages: 1</span>
+                        <span id="cuMetaFirst">First seen: 35 seconds ago</span>
+                        <span id="cuMetaFollow">Followed: 357 days ago</span>
+                    </div>
+                    <div>
+                        <span id="cuMetaColor">Color: #FF2828 (Red)</span>
+                        <span id="cuMetaFollowers">Followers: 2</span>
+                        <span id="cuMetaReg">Registered: 357 days ago</span>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="cu-close-full" id="cuCloseFull">Close</button>
         </div>
     </div>
 
@@ -339,7 +516,7 @@
             </a>
             <button type="button" class="start-item" data-action="open-chatty">
                 <img src="/32.png" alt="">
-                <span>Chatty</span>
+                <span>Chatty (Live Mod Demo)</span>
             </button>
             <button type="button" class="start-item" data-action="copy-email">
                 <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -483,7 +660,7 @@
             }).catch(() => {});
         }
 
-        // Start Menu, Calendar & Clean Chatty Window
+        // Start Menu, Calendar & Chatty Controls
         const startOrbBtn = document.getElementById('startOrbBtn');
         const startMenu = document.getElementById('startMenu');
         const calendarFlyout = document.getElementById('calendarFlyout');
@@ -516,17 +693,610 @@
             if (calendarFlyout?.classList.contains('open') && !calendarFlyout.contains(e.target) && !trayClockBtn?.contains(e.target)) calendarFlyout.classList.remove('open');
         });
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                setStartMenuOpen(false);
-                calendarFlyout?.classList.remove('open');
+        // =====================================================================
+        // 1:1 CHATTY MULTI-CHANNEL SIMULATOR & USER MODERATION DIALOG
+        // =====================================================================
+        (function initChattySimulator() {
+            if (!chattyWindow) return;
+
+            const BADGE_META = {
+                mod: { cls: 'b-mod', sym: 'M', tip: 'Badge: Moderator' },
+                sub: { cls: 'b-sub', sym: 'S', tip: 'Badge: Subscriber (Local) (1 months)' },
+                vip: { cls: 'b-vip', sym: 'V', tip: 'Badge: VIP' },
+                bot: { cls: 'b-bot', sym: 'B', tip: 'Badge: Verified Bot' },
+                prime: { cls: 'b-prime', sym: 'P', tip: 'Badge: Prime Gaming' },
+                verified: { cls: 'b-verified', sym: '\u2713', tip: 'Badge: Verified Partner' }
+            };
+
+            const USER_DB = {};
+            const COLOR_NAMES = {
+                '#FF2828': 'Red', '#22C55E': 'Green', '#60A5FA': 'Sky Blue', '#C084FC': 'Purple',
+                '#FACC15': 'Gold', '#F472B6': 'Pink', '#38BDF8': 'Cyan', '#FB923C': 'Orange',
+                '#4ADE80': 'Mint', '#E879F9': 'Magenta', '#F87171': 'Coral', '#A3E635': 'Lime'
+            };
+
+            function pad2(n) { return String(n).padStart(2, '0'); }
+            function nowHMS() {
+                const d = new Date();
+                return `${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
             }
-        });
+
+            function ensureUser(name, color, badges, extra = {}) {
+                const key = name.toLowerCase();
+                if (!USER_DB[key]) {
+                    const palette = Object.keys(COLOR_NAMES);
+                    const picked = color || palette[Math.abs(key.split('').reduce((a, c) => a + c.charCodeAt(0), 0)) % palette.length];
+                    USER_DB[key] = {
+                        name,
+                        color: picked,
+                        colorName: COLOR_NAMES[picked] || 'Custom',
+                        badges: badges || ['sub'],
+                        messages: [],
+                        firstSeen: extra.firstSeen || '2 minutes ago',
+                        followedDays: extra.followedDays ?? (40 + (key.length * 47) % 620),
+                        followers: extra.followers ?? ((key.length * 19) % 240),
+                        registeredDays: extra.registeredDays ?? (320 + (key.length * 91) % 1400),
+                        note: extra.note || 'No moderator notes on this user yet.'
+                    };
+                }
+                return USER_DB[key];
+            }
+
+            function esc(s) {
+                return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            }
+
+            // Format [boxed] keywords and https:// links just like Tuk's Chatty rules
+            function formatChatText(raw) {
+                let s = esc(raw);
+                s = s.replace(/\[([^\]]+)\]/g, '<span class="c-kw-box">$1</span>');
+                s = s.replace(/(https?:\/\/[^\s]+)/g, '<span class="c-link">$1</span>');
+                return s;
+            }
+
+            const CHANNELS = {
+                plaqueboymax: { col: 'col2', list: [] },
+                ilikehaskell: { col: 'col2', list: [] },
+                funnymike: { col: 'col2', list: [] },
+                gleggmire: { col: 'col3', list: [] },
+                risukuni: { col: 'col3', list: [] },
+                tthereal65: { col: 'col3', list: [] },
+                chefstrobel: { col: 'col4', list: [] },
+                noahreyli: { col: 'col4', list: [] },
+                letshe: { col: 'col4', list: [] },
+                timgioh: { col: 'col4', list: [] }
+            };
+
+            const ACTIVE_TAB = { col2: 'plaqueboymax', col3: 'gleggmire', col4: 'chefstrobel' };
+            const SPECIAL_LISTS = { mentions: [], highlights: [], ignored: [], rep: [] };
+            let eventsCount = 1;
+            let simRunning = true;
+            let simTimer = null;
+            let activeDialogUser = null;
+            let activeDialogChannel = 'gleggmire';
+
+            function makeBadgeHtml(badges) {
+                return (badges || []).map(b => {
+                    const m = BADGE_META[b];
+                    if (!m) return '';
+                    return `<span class="c-badge ${m.cls}" data-badge-tip="${esc(m.tip)}">${m.sym}</span>`;
+                }).join('');
+            }
+
+            function buildMsgEl(entry) {
+                const div = document.createElement('div');
+                div.className = 'c-msg' + (entry.kind ? ` ${entry.kind}` : '') + (entry.deleted ? ' c-deleted' : '');
+                if (entry.userKey) div.dataset.userKey = entry.userKey;
+                if (entry.channel) div.dataset.channel = entry.channel;
+
+                if (entry.sys) {
+                    div.innerHTML = `<span class="c-time">${esc(entry.time)}</span><span class="c-sys">${formatChatText(entry.text)}</span>`;
+                    return div;
+                }
+                if (entry.modAction) {
+                    div.innerHTML = `<span class="c-time">${esc(entry.time)}</span>${makeBadgeHtml(entry.badges)}<span>${formatChatText(entry.text)}</span>`;
+                    return div;
+                }
+
+                const u = USER_DB[entry.userKey];
+                const repHtml = entry.rep ? `<span class="c-rep-count">(x${entry.rep})</span>` : '';
+                const delHtml = entry.deleted ? '<span class="c-del-tag">(deleted)</span>' : '';
+                div.innerHTML =
+                    `<span class="c-time">${esc(entry.time)}</span>` +
+                    makeBadgeHtml(entry.badges || u?.badges) +
+                    `<span class="c-user" style="color:${u?.color || '#60A5FA'}" data-open-user="${esc(entry.userKey)}" data-open-ch="${esc(entry.channel || 'gleggmire')}">${esc(u?.name || entry.userKey)}:</span> ` +
+                    `<span class="c-text">${formatChatText(entry.text)}</span>${repHtml}${delHtml}`;
+                return div;
+            }
+
+            function pushToChannel(chName, entry, liveRender = true) {
+                const ch = CHANNELS[chName];
+                if (!ch) return;
+                entry.channel = chName;
+                if (entry.userKey) {
+                    const u = USER_DB[entry.userKey];
+                    if (u) u.messages.push({ time: entry.time, text: entry.text, channel: chName, deleted: false });
+                }
+                ch.list.push(entry);
+                if (ch.list.length > 65) ch.list.shift();
+                if (liveRender && ACTIVE_TAB[ch.col] === chName) {
+                    const feed = document.getElementById(`feed-${ch.col}`);
+                    if (feed) {
+                        feed.appendChild(buildMsgEl(entry));
+                        while (feed.childNodes.length > 65) feed.removeChild(feed.firstChild);
+                        feed.scrollTop = feed.scrollHeight;
+                    }
+                }
+            }
+
+            function pushToSpecial(pane, entry, liveRender = true) {
+                const arr = SPECIAL_LISTS[pane];
+                if (!arr) return;
+                if (entry.userKey && !entry.skipHistory) {
+                    const u = USER_DB[entry.userKey];
+                    if (u) u.messages.push({ time: entry.time, text: entry.text, channel: entry.channel || pane, deleted: false });
+                }
+                arr.push(entry);
+                if (arr.length > 45) arr.shift();
+                if (liveRender) {
+                    const feed = document.getElementById(`feed-${pane}`);
+                    if (feed) {
+                        feed.appendChild(buildMsgEl(entry));
+                        while (feed.childNodes.length > 45) feed.removeChild(feed.firstChild);
+                        feed.scrollTop = feed.scrollHeight;
+                    }
+                }
+            }
+
+            function renderColumn(colId) {
+                const chName = ACTIVE_TAB[colId];
+                const feed = document.getElementById(`feed-${colId}`);
+                if (!feed || !CHANNELS[chName]) return;
+                feed.textContent = '';
+                CHANNELS[chName].list.forEach(item => feed.appendChild(buildMsgEl(item)));
+                feed.scrollTop = feed.scrollHeight;
+            }
+
+            function renderSpecial(pane) {
+                const feed = document.getElementById(`feed-${pane}`);
+                if (!feed) return;
+                feed.textContent = '';
+                SPECIAL_LISTS[pane].forEach(item => feed.appendChild(buildMsgEl(item)));
+                feed.scrollTop = feed.scrollHeight;
+            }
+
+            // Seed exact 1:1 Chatty data (100% clean English!)
+            function seedInitialChatty() {
+                const uGelg = ensureUser('gelgcreme', '#FF2828', ['sub'], { firstSeen: '35 seconds ago', followedDays: 357, followers: 2, registeredDays: 357, note: 'Regular chatter in #gleggmire.' });
+                ensureUser('TUK7', '#4ADE80', ['mod', 'vip', 'sub'], { firstSeen: '4 hours ago', followedDays: 912, followers: 1840, registeredDays: 2140, note: 'Head Moderator & Event Coordinator.' });
+                ensureUser('StreamElements', '#38BDF8', ['mod', 'bot', 'verified'], { followedDays: 1200, followers: 98000, registeredDays: 2800 });
+                ensureUser('PotatBotat', '#4ADE80', ['mod', 'bot', 'verified'], { followedDays: 840, followers: 14200, registeredDays: 1950 });
+                ensureUser('Fossabot', '#38BDF8', ['mod', 'bot', 'verified'], { followedDays: 960, followers: 42100, registeredDays: 2300 });
+                ensureUser('ModBot', '#FACC15', ['mod', 'bot'], { followedDays: 600, followers: 510, registeredDays: 1600 });
+                ensureUser('sandrowald', '#FACC15', ['sub'], { followedDays: 421, followers: 18 });
+                ensureUser('kyle_gg', '#60A5FA', ['sub', 'prime'], { followedDays: 185, followers: 64 });
+                ensureUser('imsopowerfull', '#F87171', ['sub'], { followedDays: 218, followers: 31 });
+                ensureUser('bask3t_1', '#4ADE80', ['sub'], { followedDays: 120, followers: 12 });
+                ensureUser('skill_issue101_', '#FB923C', ['prime'], { followedDays: 65, followers: 9 });
+                ensureUser('Psaiyanz', '#C084FC', ['sub'], { followedDays: 310, followers: 44 });
+                ensureUser('LeonLarp', '#A3E635', ['sub'], { followedDays: 190, followers: 27 });
+                ensureUser('fares303', '#22C55E', ['sub'], { followedDays: 275, followers: 55 });
+                ensureUser('schnack187', '#F472B6', ['sub'], { followedDays: 404, followers: 19 });
+                ensureUser('deirezzor', '#FB923C', ['prime'], { followedDays: 95, followers: 8 });
+                ensureUser('lencebert', '#F87171', ['sub'], { followedDays: 245, followers: 36 });
+                ensureUser('thelarpinglarp', '#C084FC', ['sub', 'vip'], { followedDays: 530, followers: 112 });
+                ensureUser('dome787', '#60A5FA', ['sub'], { followedDays: 140, followers: 22 });
+                ensureUser('elmexV', '#E879F9', ['sub'], { followedDays: 380, followers: 73 });
+                ensureUser('gigacrustuli', '#38BDF8', ['sub'], { followedDays: 215, followers: 41 });
+                ensureUser('flamore', '#60A5FA', ['sub', 'prime'], { followedDays: 495, followers: 88 });
+                ensureUser('Naachtara_', '#C084FC', ['sub'], { followedDays: 312, followers: 61 });
+                ensureUser('kokonutmall', '#4ADE80', ['sub'], { followedDays: 132, followers: 14 });
+                ensureUser('sandzdzak', '#F87171', ['sub'], { followedDays: 208, followers: 19 });
+                ensureUser('benchre243', '#60A5FA', ['sub'], { followedDays: 175, followers: 23 });
+                ensureUser('rukia_990', '#C084FC', ['sub', 'vip'], { followedDays: 612, followers: 155 });
+                ensureUser('xDnx77', '#60A5FA', ['sub'], { followedDays: 344, followers: 48 });
+                ensureUser('lIRueee', '#F472B6', ['sub', 'vip'], { followedDays: 720, followers: 210 });
+                ensureUser('xxmr_donutxx', '#FACC15', ['sub'], { followedDays: 289, followers: 39 });
+                ensureUser('maxiwee_', '#A3E635', ['prime'], { followedDays: 77, followers: 6 });
+
+                // Column 1 Top: mentions (Exact rule: messages with "mod" or "tuk7")
+                pushToSpecial('mentions', { time: '20:34:29', userKey: 'sandrowald', channel: 'gleggmire', kind: 'c-mention-green', text: 'Hey [mod] can you update the stream title please?' }, false);
+                pushToSpecial('mentions', { time: '20:34:50', userKey: 'sandrowald', channel: 'gleggmire', kind: 'c-mention-green', text: 'Thanks [mod] for pinning the giveaway link!' }, false);
+                pushToSpecial('mentions', { time: '20:46:21', userKey: 'kyle_gg', channel: 'gleggmire', kind: 'c-mention-blue', text: '[TUK7] can you check if predictions are open for this match?' }, false);
+                pushToSpecial('mentions', { time: '20:46:48', userKey: 'modbot', channel: 'gleggmire', kind: 'c-mention-green', text: 'Mod Alert: Schedule live until 02:00 AM - Just Chatting / Fortnite / Elden Ring · https://modcenter.app/schedule' }, false);
+
+                // Column 1 Bottom: Highlights (Exact rule: flagged insults / toxic words & CrossBanned mod actions)
+                pushToSpecial('highlights', { time: '20:50:16', modAction: true, badges: ['mod'], kind: 'c-modaction', text: '[ModAction] ModBot /ban bot_acct03 — Hate / Toxic Bait · CrossBanned Report: https://crossbanned.de/r/176278' }, false);
+                pushToSpecial('highlights', { time: '20:50:16', modAction: true, badges: ['mod'], kind: 'c-modaction', text: '[ModAction] ModBot /ban raid_spam88 — Slur / Harassment · CrossBanned Report: https://crossbanned.de/r/177154' }, false);
+                pushToSpecial('highlights', { time: '20:52:20', userKey: 'xxmr_donutxx', channel: 'gleggmire', text: 'bro this whole tournament is [rigged] and [scam]' }, false);
+                pushToSpecial('highlights', { time: '20:57:27', userKey: 'maxiwee_', channel: 'gleggmire', text: 'what a complete [idiot] lmao' }, false);
+                pushToSpecial('highlights', { time: '20:58:14', userKey: 'deirezzor', channel: 'chefstrobel', text: 'stop being [trash] and uninstall already' }, false);
+                pushToSpecial('highlights', { time: '20:59:31', userKey: 'lirueee', channel: 'gleggmire', text: 'tell him to [shut up] already omg' }, false);
+                pushToSpecial('highlights', { time: '21:00:34', sys: true, text: 'Trying to timeout maxiwee_ (2m, Language)..' }, false);
+
+                // Column 2: #plaqueboymax (Exact IRC header + bots + TUK7)
+                pushToChannel('plaqueboymax', { time: '20:11:44', sys: true, text: 'Connecting to irc.chat.twitch.tv:6697.. (secured)' }, false);
+                pushToChannel('plaqueboymax', { time: '20:11:46', sys: true, text: '-Stream offline-' }, false);
+                pushToChannel('plaqueboymax', { time: '20:11:46', sys: true, text: 'Joining #plaqueboymax..' }, false);
+                pushToChannel('plaqueboymax', { time: '20:11:46', sys: true, text: 'You have joined #plaqueboymax' }, false);
+                pushToChannel('plaqueboymax', { time: '20:38:53', userKey: 'imsopowerfull', text: '!watchtime' }, false);
+                pushToChannel('plaqueboymax', { time: '20:38:53', userKey: 'streamelements', text: 'imsopowerfull has spent 2 days 22 hours watching' }, false);
+                pushToChannel('plaqueboymax', { time: '20:38:57', userKey: 'imsopowerfull', text: '!followage' }, false);
+                pushToChannel('plaqueboymax', { time: '20:38:57', userKey: 'streamelements', text: '@imsopowerfull has been following for 7 months 4 days 4 hours' }, false);
+                pushToChannel('plaqueboymax', { time: '20:39:11', userKey: 'imsopowerfull', text: '#5star' }, false);
+                pushToChannel('plaqueboymax', { time: '20:39:11', userKey: 'potatbotat', text: '@PlaqueBoyMax is offline and was last [live] 3d, 16h, and 9m ago playing Just Chatting · Stats: https://pot.cx/a0rc' }, false);
+                pushToChannel('plaqueboymax', { time: '20:44:29', userKey: 'tuk7', text: 'W chat AlienPls' }, false);
+                pushToChannel('plaqueboymax', { time: '20:45:36', userKey: 'bask3t_1', text: 'W mod TUK7!' }, false);
+                pushToChannel('plaqueboymax', { time: '20:46:41', userKey: 'skill_issue101_', text: 'what time is stream starting tonight?' }, false);
+                pushToChannel('plaqueboymax', { time: '20:47:56', userKey: 'fossabot', text: 'JOIN THE 5STAR DISCORD: https://discord.gg/plaqueboymaxs' }, false);
+
+                pushToChannel('ilikehaskell', { time: '20:40:10', sys: true, text: 'You have joined #ilikehaskell' }, false);
+                pushToChannel('ilikehaskell', { time: '20:44:12', userKey: 'kyle_gg', text: 'yo welcome back to stream!' }, false);
+                pushToChannel('ilikehaskell', { time: '20:45:02', userKey: 'tuk7', text: 'Keep chat chill everyone!' }, false);
+
+                pushToChannel('funnymike', { time: '20:41:00', sys: true, text: 'You have joined #funnymike' }, false);
+                pushToChannel('funnymike', { time: '20:46:15', userKey: 'bask3t_1', text: 'W stream tonight!!' }, false);
+                pushToChannel('funnymike', { time: '20:47:05', userKey: 'fossabot', text: 'Follow socials with !socials in chat!' }, false);
+
+                // Column 3: #gleggmire*
+                pushToChannel('gleggmire', { time: '21:03:36', userKey: 'psaiyanz', text: 'W intro today' }, false);
+                pushToChannel('gleggmire', { time: '21:03:39', userKey: 'leonlarp', text: 'What was that goofy sound effect just now' }, false);
+                pushToChannel('gleggmire', { time: '21:03:57', userKey: 'fossabot', text: 'Discord & Twitch unban appeals are open at https://discord.gg/gleggmire' }, false);
+                pushToChannel('gleggmire', { time: '21:04:04', userKey: 'fares303', text: '@LeonLarp his 400 dollar headset mic peaking again' }, false);
+                pushToChannel('gleggmire', { time: '21:04:17', userKey: 'schnack187', text: 'yo chat how we doing' }, false);
+                pushToChannel('gleggmire', { time: '21:04:36', userKey: 'deirezzor', text: 'is this gonna be a long stream tonight?' }, false);
+                pushToChannel('gleggmire', { time: '21:04:49', userKey: 'lencebert', text: 'LMAOOOO no way' }, false);
+                pushToChannel('gleggmire', { time: '21:05:24', userKey: 'thelarpinglarp', text: 'someone clip that right now' }, false);
+                pushToChannel('gleggmire', { time: '21:05:54', userKey: 'gelgcreme', text: 'sas sos mem' }, false);
+                pushToChannel('gleggmire', { time: '21:05:54', userKey: 'fossabot', text: 'Get the 7TV browser extension (https://7tv.app/) to see custom emotes in chat!' }, false);
+                pushToChannel('gleggmire', { time: '21:06:08', userKey: 'dome787', text: 'how is everyone doing today' }, false);
+
+                pushToChannel('risukuni', { time: '21:01:12', sys: true, text: 'You have joined #risukuni' }, false);
+                pushToChannel('risukuni', { time: '21:04:50', userKey: 'psaiyanz', text: 'lets gooo huge lobby' }, false);
+
+                pushToChannel('tthereal65', { time: '21:02:05', sys: true, text: 'You have joined #tthereal65' }, false);
+                pushToChannel('tthereal65', { time: '21:05:11', userKey: 'kyle_gg', text: 'W stream as always' }, false);
+
+                // Column 4: #chefstrobel*
+                pushToChannel('chefstrobel', { time: '21:05:17', sys: true, text: '- Trying not to rage tonight (Challenge) | !discord | !specs (ELDEN RING) -' }, false);
+                pushToChannel('chefstrobel', { time: '21:05:17', sys: true, text: 'Joining #chefstrobel..' }, false);
+                pushToChannel('chefstrobel', { time: '21:05:17', sys: true, text: 'You have joined #chefstrobel' }, false);
+                pushToChannel('chefstrobel', { time: '21:05:17', userKey: 'elmexv', text: 'you already got past half the boss HP bar!' }, false);
+                pushToChannel('chefstrobel', { time: '21:05:21', userKey: 'gigacrustuli', text: '@flamore wait which attempt is this' }, false);
+                pushToChannel('chefstrobel', { time: '21:05:28', userKey: 'flamore', text: 'how long has he been stuck on this boss now' }, false);
+                pushToChannel('chefstrobel', { time: '21:06:00', userKey: 'elmexv', text: '@flamore almost two hours already lol' }, false);
+                pushToChannel('chefstrobel', { time: '21:06:07', userKey: 'naachtara_', text: 'NO WAY he rolled right off the edge' }, false);
+
+                pushToChannel('noahreyli', { time: '21:02:18', sys: true, text: 'You have joined #noahreyli' }, false);
+                pushToChannel('noahreyli', { time: '21:05:44', userKey: 'flamore', text: 'insane endgame clutch!!' }, false);
+
+                pushToChannel('letshe', { time: '21:03:02', sys: true, text: 'You have joined #letshe' }, false);
+                pushToChannel('letshe', { time: '21:05:51', userKey: 'elmexv', text: 'W duo cash cup run' }, false);
+
+                pushToChannel('timgioh', { time: '21:03:40', sys: true, text: 'You have joined #timgioh' }, false);
+                pushToChannel('timgioh', { time: '21:06:01', userKey: 'dome787', text: 'good vibes in here tonight' }, false);
+
+                // Column 5 Top: Ignored (Custom filtered noisy words: 1, 1111, NOOOOO, YES)
+                pushToSpecial('ignored', { time: '20:31:39', userKey: 'kokonutmall', channel: 'gleggmire', text: '1' }, false);
+                pushToSpecial('ignored', { time: '20:31:41', userKey: 'kokonutmall', channel: 'gleggmire', text: '11111111', rep: 3 }, false);
+                pushToSpecial('ignored', { time: '20:31:43', userKey: 'kokonutmall', channel: 'gleggmire', text: '11' }, false);
+                pushToSpecial('ignored', { time: '20:31:49', userKey: 'kokonutmall', channel: 'gleggmire', text: '111111111111', rep: 3 }, false);
+                pushToSpecial('ignored', { time: '20:32:21', userKey: 'sandzdzak', channel: 'gleggmire', text: '[NOOOOOOO]' }, false);
+                pushToSpecial('ignored', { time: '20:32:45', userKey: 'benchre243', channel: 'gleggmire', text: '[NOOOOOOO]' }, false);
+                pushToSpecial('ignored', { time: '20:34:30', userKey: 'rukia_990', channel: 'gleggmire', text: '[YES]' }, false);
+
+                // Column 5 Bottom: Rep (Users spamming 3+ repeated messages)
+                pushToSpecial('rep', { time: '20:41:53', userKey: 'xdnx77', channel: 'gleggmire', text: 'W STREAM', rep: 4 }, false);
+                pushToSpecial('rep', { time: '20:44:15', userKey: 'lirueee', channel: 'gleggmire', text: 'HAHAH', rep: 9 }, false);
+                pushToSpecial('rep', { time: '20:47:49', userKey: 'xxmr_donutxx', channel: 'gleggmire', text: 'CLIP IT', rep: 5 }, false);
+                pushToSpecial('rep', { time: '20:50:33', userKey: 'lirueee', channel: 'gleggmire', text: 'HAHAH', rep: 10 }, false);
+                pushToSpecial('rep', { time: '20:55:37', userKey: 'xdnx77', channel: 'gleggmire', text: 'W MODS', rep: 6 }, false);
+                pushToSpecial('rep', { time: '21:02:22', userKey: 'lirueee', channel: 'gleggmire', text: 'HAHAH', rep: 11 }, false);
+
+                // Keep gelgcreme cleanly focused as the screenshot example
+                uGelg.messages = [{ time: '21:05:54', text: 'sas sos mem', channel: 'gleggmire', deleted: false }];
+
+                renderSpecial('mentions');
+                renderSpecial('highlights');
+                renderColumn('col2');
+                renderColumn('col3');
+                renderColumn('col4');
+                renderSpecial('ignored');
+                renderSpecial('rep');
+            }
+            seedInitialChatty();
+
+            // Tab switching inside Columns 2, 3, 4
+            document.querySelectorAll('.chatty-tabs[data-tab-group]').forEach(group => {
+                const colId = group.getAttribute('data-tab-group');
+                group.addEventListener('click', (e) => {
+                    const tab = e.target.closest('.chatty-tab[data-ch]');
+                    if (!tab) return;
+                    group.querySelectorAll('.chatty-tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    ACTIVE_TAB[colId] = tab.getAttribute('data-ch');
+                    renderColumn(colId);
+                });
+            });
+
+            // Mobile column switcher
+            document.getElementById('chattyMobileBar')?.addEventListener('click', (e) => {
+                const btn = e.target.closest('.chatty-mob-tab[data-mob-col]');
+                if (!btn) return;
+                const idx = btn.getAttribute('data-mob-col');
+                document.querySelectorAll('.chatty-mob-tab').forEach(b => b.classList.toggle('active', b === btn));
+                document.querySelectorAll('#chattyColumns .chatty-col').forEach(c => c.classList.toggle('mob-active', c.getAttribute('data-col-idx') === idx));
+            });
+
+            // Badge Hover Tooltip (Exact Chatty dark tooltip box)
+            const badgeTip = document.getElementById('chattyBadgeTip');
+            chattyWindow.addEventListener('mouseover', (e) => {
+                const b = e.target.closest('.c-badge[data-badge-tip]');
+                if (!b || !badgeTip) return;
+                badgeTip.textContent = b.getAttribute('data-badge-tip');
+                badgeTip.style.display = 'block';
+                const r = b.getBoundingClientRect();
+                badgeTip.style.left = `${Math.min(window.innerWidth - 210, Math.max(8, r.left))}px`;
+                badgeTip.style.top = `${Math.max(8, r.top - 28)}px`;
+            });
+            chattyWindow.addEventListener('mouseout', (e) => {
+                if (e.target.closest('.c-badge[data-badge-tip]') && badgeTip) badgeTip.style.display = 'none';
+            });
+
+            // Live Simulated English Twitch Chat Stream (follows Tuk's exact filter rules!)
+            const SIM_POOL = [
+                { ch: 'gleggmire', user: 'psaiyanz', text: 'no way that actually worked lmao' },
+                { ch: 'gleggmire', user: 'leonlarp', text: 'W stream today honestly' },
+                { ch: 'gleggmire', user: 'gelgcreme', text: 'Wait did anyone clip that?' },
+                { ch: 'gleggmire', user: 'maxiwee_', text: 'bro you are actual [trash] at this game', highlight: true },
+                { ch: 'plaqueboymax', user: 'bask3t_1', text: '5star in the building!!' },
+                { ch: 'plaqueboymax', user: 'skill_issue101_', text: 'cant wait for the next subathon' },
+                { ch: 'plaqueboymax', user: 'imsopowerfull', text: 'W [mod] team keeping offline chat clean', mentionGreen: true },
+                { ch: 'chefstrobel', user: 'elmexv', text: 'dodge left on phase 2!!' },
+                { ch: 'chefstrobel', user: 'flamore', text: 'bro was literally 1 hit away from beating it' },
+                { ch: 'chefstrobel', user: 'naachtara_', text: 'Next attempt is the run for sure' },
+                { ch: 'gleggmire', user: 'kyle_gg', text: '[TUK7] quick question, is song request enabled today?', mentionBlue: true },
+                { ch: 'gleggmire', user: 'sandrowald', text: 'Hey [mod] can you pin the discord link?', mentionGreen: true },
+                { ch: 'gleggmire', user: 'xdnx77', text: 'LETS GOOO', repPane: true, rep: 5 },
+                { ch: 'gleggmire', user: 'kokonutmall', text: '[NOOOOOOO]', ignoredPane: true },
+                { ch: 'chefstrobel', user: 'xxmr_donutxx', text: 'what an [idiot] play lmao [toxic]', highlight: true },
+                { ch: 'gleggmire', user: 'lirueee', text: 'W STREAM', repPane: true, rep: 4 },
+                { ch: 'plaqueboymax', user: 'tuk7', text: 'Welcome in everyone, keep it chill!' }
+            ];
+            let simIdx = 0;
+
+            function stepChattySim() {
+                if (!simRunning || !chattyWindow.classList.contains('is-open')) return;
+                const item = SIM_POOL[simIdx % SIM_POOL.length];
+                simIdx++;
+                const t = nowHMS();
+                const entry = { time: t, userKey: item.user, text: item.text, rep: item.rep };
+                if (item.mentionBlue) {
+                    pushToSpecial('mentions', { ...entry, channel: item.ch, kind: 'c-mention-blue' });
+                    pushToChannel(item.ch, { ...entry, skipHistory: true });
+                } else if (item.mentionGreen) {
+                    pushToSpecial('mentions', { ...entry, channel: item.ch, kind: 'c-mention-green' });
+                } else if (item.ignoredPane) {
+                    pushToSpecial('ignored', { ...entry, channel: item.ch });
+                } else if (item.repPane) {
+                    pushToSpecial('rep', { ...entry, channel: item.ch });
+                } else {
+                    pushToChannel(item.ch, entry);
+                    if (item.highlight) pushToSpecial('highlights', { ...entry, channel: item.ch, skipHistory: true });
+                }
+            }
+
+            function startSimLoop() {
+                clearInterval(simTimer);
+                simTimer = setInterval(stepChattySim, 2300);
+            }
+            function stopSimLoop() { clearInterval(simTimer); simTimer = null; }
+
+            const simToggleBtn = document.getElementById('chattySimToggleBtn');
+            simToggleBtn?.addEventListener('click', () => {
+                simRunning = !simRunning;
+                simToggleBtn.textContent = simRunning ? 'Live Sim: ON' : 'Live Sim: PAUSED';
+                simToggleBtn.classList.toggle('paused', !simRunning);
+            });
+
+            // 1:1 User Moderation Dialog Logic
+            const backdrop = document.getElementById('chattyUserBackdrop');
+            const cuTitleText = document.getElementById('cuTitleText');
+            const cuLogBox = document.getElementById('cuLogBox');
+            const cuNotesDrawer = document.getElementById('cuNotesDrawer');
+            const cuReasonSelect = document.getElementById('cuReasonSelect');
+            const cuPinDialogChk = document.getElementById('cuPinDialogChk');
+
+            function renderUserDialog() {
+                if (!activeDialogUser) return;
+                const u = USER_DB[activeDialogUser];
+                if (!u) return;
+                if (cuTitleText) cuTitleText.textContent = `User: ${u.name} / #${activeDialogChannel}`;
+                if (cuLogBox) {
+                    cuLogBox.textContent = '';
+                    const dateEl = document.createElement('div');
+                    dateEl.className = 'cu-log-date';
+                    const todayStr = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+                    dateEl.textContent = `- ${todayStr} -`;
+                    cuLogBox.appendChild(dateEl);
+
+                    u.messages.forEach(m => {
+                        const row = document.createElement('div');
+                        row.className = 'cu-log-line' + (m.actionClass ? ` ${m.actionClass}` : '');
+                        if (m.isAction) {
+                            row.textContent = m.text;
+                        } else {
+                            row.textContent = `>[${m.time}] ${m.text}` + (m.deleted ? ' (deleted)' : '');
+                        }
+                        cuLogBox.appendChild(row);
+                    });
+                    cuLogBox.scrollTop = cuLogBox.scrollHeight;
+                }
+                const realMsgs = u.messages.filter(m => !m.isAction).length;
+                document.getElementById('cuMetaMsgs').textContent = `Messages: ${realMsgs}`;
+                document.getElementById('cuMetaFirst').textContent = `First seen: ${u.firstSeen}`;
+                document.getElementById('cuMetaFollow').textContent = `Followed: ${u.followedDays} days ago`;
+                document.getElementById('cuMetaColor').textContent = `Color: ${u.color} (${u.colorName})`;
+                document.getElementById('cuMetaFollowers').textContent = `Followers: ${u.followers}`;
+                document.getElementById('cuMetaReg').textContent = `Registered: ${u.registeredDays} days ago`;
+                if (cuNotesDrawer) cuNotesDrawer.textContent = `Mod Note (${u.name}): ${u.note}`;
+            }
+
+            function openUserDialog(userKey, chName) {
+                const key = (userKey || '').toLowerCase();
+                if (!USER_DB[key]) return;
+                activeDialogUser = key;
+                activeDialogChannel = chName || 'gleggmire';
+                if (cuNotesDrawer) cuNotesDrawer.classList.remove('open');
+                if (cuReasonSelect) cuReasonSelect.value = '';
+                renderUserDialog();
+                backdrop?.classList.add('open');
+            }
+
+            function closeUserDialog(force = false) {
+                if (!force && cuPinDialogChk?.checked) return;
+                backdrop?.classList.remove('open');
+                activeDialogUser = null;
+            }
+
+            function markUserDeletedInFeeds(userKey) {
+                const u = USER_DB[userKey];
+                if (u) u.messages.forEach(m => { if (!m.isAction) m.deleted = true; });
+                Object.values(CHANNELS).forEach(ch => ch.list.forEach(item => { if (item.userKey === userKey) item.deleted = true; }));
+                Object.values(SPECIAL_LISTS).forEach(arr => arr.forEach(item => { if (item.userKey === userKey) item.deleted = true; }));
+                chattyWindow.querySelectorAll(`.c-msg[data-user-key="${userKey}"]`).forEach(el => {
+                    if (!el.classList.contains('c-deleted')) {
+                        el.classList.add('c-deleted');
+                        const tag = document.createElement('span');
+                        tag.className = 'c-del-tag';
+                        tag.textContent = '(deleted)';
+                        el.appendChild(tag);
+                    }
+                });
+            }
+
+            function executeModAction(label, detail, cssClass = 'cu-log-action', deleteMsgs = true) {
+                if (!activeDialogUser) return;
+                const u = USER_DB[activeDialogUser];
+                if (!u) return;
+                const t = nowHMS();
+                if (deleteMsgs) markUserDeletedInFeeds(activeDialogUser);
+
+                u.messages.push({ time: t, text: `[${t}] ${label}: ${detail}`, isAction: true, actionClass: cssClass });
+                eventsCount++;
+                const evEl = document.getElementById('chattyEventsCount');
+                if (evEl) evEl.textContent = String(eventsCount);
+
+                pushToSpecial('highlights', {
+                    time: t,
+                    modAction: true,
+                    badges: ['mod'],
+                    kind: 'c-modaction',
+                    text: `[ModAction] TUK7 ${detail} (#${activeDialogChannel})`
+                });
+                renderUserDialog();
+            }
+
+            // Click any username anywhere inside Chatty to open the 1:1 User Moderation Dialog
+            chattyWindow.addEventListener('click', (e) => {
+                const userEl = e.target.closest('[data-open-user]');
+                if (!userEl) return;
+                e.preventDefault();
+                openUserDialog(userEl.getAttribute('data-open-user'), userEl.getAttribute('data-open-ch'));
+            });
+
+            // Dialog buttons
+            document.getElementById('chattyUserDialog')?.addEventListener('click', (e) => {
+                const btn = e.target.closest('button');
+                if (!btn) return;
+                const reasonVal = cuReasonSelect?.value || '';
+
+                if (btn.hasAttribute('data-cu-reason')) {
+                    const r = btn.getAttribute('data-cu-reason');
+                    const dur = btn.getAttribute('data-dur') || '2m';
+                    executeModAction('Timeout', `/timeout ${USER_DB[activeDialogUser].name} ${dur} (${r})`, 'cu-log-action', true);
+                } else if (btn.hasAttribute('data-cu-act')) {
+                    const act = btn.getAttribute('data-cu-act');
+                    const uname = USER_DB[activeDialogUser]?.name || 'user';
+                    if (act === 'ban') {
+                        executeModAction('Ban', `/ban ${uname}` + (reasonVal ? ` (${reasonVal})` : ''), 'cu-log-ban', true);
+                    } else if (act === 'unban') {
+                        executeModAction('Unban', `/unban ${uname}`, 'cu-log-action', false);
+                    } else if (act === 'to') {
+                        const dur = btn.getAttribute('data-dur') || '2m';
+                        executeModAction('Timeout', `/timeout ${uname} ${dur}` + (reasonVal ? ` (${reasonVal})` : ''), 'cu-log-action', true);
+                    } else if (act === 'delete') {
+                        executeModAction('Delete', `/delete message from ${uname}`, 'cu-log-action', true);
+                    } else if (act === 'warn') {
+                        executeModAction('Warn', `/warn ${uname} ${reasonVal || 'Please follow channel rules.'}`, 'cu-log-warn', false);
+                    } else if (act === 'translate') {
+                        const lastMsg = [...(USER_DB[activeDialogUser]?.messages || [])].reverse().find(m => !m.isAction);
+                        executeModAction('Translate', `Detected English: "${lastMsg ? lastMsg.text : 'No messages'}"`, 'cu-log-action', false);
+                    }
+                }
+            });
+
+            document.getElementById('cuPencilBtn')?.addEventListener('click', () => {
+                const r = cuReasonSelect?.value;
+                if (!r || !activeDialogUser) return;
+                executeModAction('Timeout', `/timeout ${USER_DB[activeDialogUser].name} 2m (${r})`, 'cu-log-action', true);
+            });
+
+            document.getElementById('cuPinMsgBtn')?.addEventListener('click', () => {
+                if (!activeDialogUser) return;
+                executeModAction('Pin', `Pinned latest message by ${USER_DB[activeDialogUser].name} in #${activeDialogChannel}`, 'cu-log-warn', false);
+            });
+
+            document.getElementById('cuNotesBtn')?.addEventListener('click', () => {
+                cuNotesDrawer?.classList.toggle('open');
+            });
+
+            document.getElementById('cuCloseX')?.addEventListener('click', () => closeUserDialog(true));
+            document.getElementById('cuCloseFull')?.addEventListener('click', () => closeUserDialog(true));
+            backdrop?.addEventListener('click', (e) => { if (e.target === backdrop) closeUserDialog(false); });
+
+            // Authentic Chatty Keyboard Hotkeys while User Dialog is open
+            const HOTKEY_MAP = {
+                b: '[data-cu-act="ban"]', u: '[data-cu-act="unban"]',
+                '1': '[data-dur="30s"]', '2': '[data-dur="2m"][data-cu-act="to"]', '3': '[data-dur="1m"]',
+                '4': '[data-dur="10m"][data-cu-act="to"]', '5': '[data-dur="1h"]', '6': '[data-dur="1d"]',
+                '7': '[data-dur="7d"]', '8': '[data-dur="14d"]', d: '[data-cu-act="delete"]',
+                f: '[data-cu-reason="Annoying!"]', r: '[data-cu-reason="Language"]', e: '[data-cu-reason="Spam"]',
+                c: '[data-cu-reason="CAPS"]', t: '[data-cu-reason="Repeat Offender"]', w: '[data-cu-reason="Spoiler"]',
+                v: '[data-cu-reason="Politics"]', k: '[data-cu-reason="Mention"]', l: '[data-cu-act="warn"]', x: '[data-cu-act="translate"]'
+            };
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (backdrop?.classList.contains('open')) { closeUserDialog(true); return; }
+                    setStartMenuOpen(false);
+                    calendarFlyout?.classList.remove('open');
+                    return;
+                }
+                if (!backdrop?.classList.contains('open')) return;
+                const tag = (document.activeElement?.tagName || '').toLowerCase();
+                if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+                const sel = HOTKEY_MAP[e.key.toLowerCase()];
+                if (sel) {
+                    const targetBtn = document.querySelector(`#chattyUserDialog ${sel}`);
+                    if (targetBtn) { e.preventDefault(); targetBtn.click(); }
+                }
+            });
+
+            window.__setChattyOpen = (open) => {
+                chattyWindow.classList.toggle('is-open', open);
+                chattyTaskbarBtn?.classList.toggle('active', open);
+                if (open) {
+                    startSimLoop();
+                } else {
+                    stopSimLoop();
+                    closeUserDialog(true);
+                }
+            };
+        })();
 
         function setChattyOpen(open) {
-            if (!chattyWindow) return;
-            chattyWindow.classList.toggle('is-open', open);
-            chattyTaskbarBtn?.classList.toggle('active', open);
+            if (window.__setChattyOpen) window.__setChattyOpen(open);
         }
 
         function getMainWindow() { return document.querySelector('#page-wrapper .aero-win'); }
@@ -557,11 +1327,15 @@
                 const dy = baseY + (e.clientY - startY);
                 winEl.dataset.dragX = String(dx);
                 winEl.dataset.dragY = String(dy);
-                winEl.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+                if (winEl.id === 'chattyWindow') {
+                    winEl.style.transform = `translate3d(calc(-50% + ${dx}px), ${dy}px, 0)`;
+                } else {
+                    winEl.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+                }
             });
             window.addEventListener('mouseup', () => { if (isDragging) { isDragging = false; winEl.style.transition = ''; } });
             bar.addEventListener('dblclick', (e) => {
-                if (e.target.closest('.aero-caption-btns') || winEl.id === 'chattyWindow') return;
+                if (e.target.closest('.aero-caption-btns')) return;
                 winEl.classList.toggle('is-maximized');
                 winEl.dataset.dragX = '0'; winEl.dataset.dragY = '0'; winEl.style.transform = '';
             });
@@ -584,6 +1358,14 @@
             } else if (act === 'close-chatty') {
                 e.preventDefault();
                 setChattyOpen(false);
+            } else if (act === 'maximize-chatty') {
+                e.preventDefault();
+                if (chattyWindow) {
+                    chattyWindow.classList.toggle('is-maximized');
+                    chattyWindow.dataset.dragX = '0';
+                    chattyWindow.dataset.dragY = '0';
+                    chattyWindow.style.transform = '';
+                }
             } else if (act === 'copy-email') {
                 e.preventDefault();
                 setStartMenuOpen(false);
@@ -615,12 +1397,10 @@
                 if (win) {
                     win.classList.remove('is-minimized');
                     win.classList.toggle('is-maximized');
-                    win.dataset.dragX = '0'; winElReset(win);
+                    win.dataset.dragX = '0'; win.dataset.dragY = '0'; win.style.transform = '';
                 }
             }
         });
-
-        function winElReset(win) { win.dataset.dragX = '0'; win.dataset.dragY = '0'; win.style.transform = ''; }
 
         // Twitch & roles.tv Live Sync
         const VERIFIED_BADGE_URL = 'https://static-cdn.jtvnw.net/badges/v1/d12a2e27-16f6-41d0-ab77-b780518f00a3/2';
@@ -1022,7 +1802,7 @@
             }
         }
 
-        // Smooth Window Router (Instant Switching Between About Tuk & Roles Explorer)
+        // Instant OS Window Router
         const pageCache = {}; let isNavigating = false;
         function normalizeRoute(pathname) { return pathname.split('?')[0].replace(/\/index\.html$/, '').replace(/\/+$/, '') || '/'; }
 
@@ -1043,6 +1823,7 @@
         async function navigateTo(targetPath, pushState = true) {
             setStartMenuOpen(false);
             calendarFlyout?.classList.remove('open');
+            setChattyOpen(false);
             const targetRoute = normalizeRoute(targetPath), currentRoute = normalizeRoute(window.location.pathname);
             const queryStr = targetPath.includes('?') ? targetPath.split('?')[1] : '';
             const filterParam = new URLSearchParams(queryStr).get('filter');
