@@ -558,7 +558,7 @@ body.is-desktop-selecting { user-select: none !important; -webkit-user-select: n
 .cp-task-link:hover { background: linear-gradient(180deg, #f6fbff 0%, #d8ecfc 100%); border-color: #8abfe6; text-decoration: underline; }
 .cp-task-link img { width: 15px; height: 15px; object-fit: contain; flex-shrink: 0; }
 
-.win-system-sheet { padding: 18px 22px 16px; background: #ffffff; display: flex; flex-direction: column; gap: 18px; }
+.win-system-sheet { padding: 15px 22px 14px; background: #ffffff; display: flex; flex-direction: column; gap: 14px; }
 
 .sys-aurora-banner {
     padding: 15px 18px;
@@ -644,6 +644,75 @@ body.is-desktop-selecting { user-select: none !important; -webkit-user-select: n
 .creator-chip.is-live .creator-chip-live-tag { display: inline-block; }
 .creator-chip.is-live .creator-chip-verified { display: none; }
 .creator-chip-name { font-size: 11.5px; font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Events & Coordination Showcase Card (Colors Cup) */
+.event-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #ffffff 0%, #f5faff 100%);
+    border: 1px solid #bfd7ec;
+    box-shadow: inset 0 1px 0 #ffffff;
+    text-decoration: none;
+    color: var(--text-primary);
+}
+.event-card:hover {
+    background: linear-gradient(180deg, #f6fbff 0%, #dff0fe 100%);
+    border-color: #6eaee0;
+    box-shadow: inset 0 1px 0 #ffffff, 0 2px 6px rgba(14, 72, 134, 0.12);
+}
+.event-card-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid rgba(15, 42, 72, 0.25);
+    box-shadow: 0 2px 6px rgba(10, 32, 62, 0.18);
+}
+.event-card-body { flex: 1; min-width: 0; }
+.event-card-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 3px;
+}
+.event-card-title { font-size: 13.5px; font-weight: 700; color: #0a2a4c; }
+.event-card-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 3px;
+    color: #9d174d;
+    background: #fce7f3;
+    border: 1px solid #f9a8d4;
+}
+.event-card-role {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #0b4c8c;
+}
+.event-card-desc {
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: #36526e;
+    margin-bottom: 6px;
+}
+.event-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.event-tag {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #1a4772;
+    background: linear-gradient(180deg, #f3f9ff 0%, #dfeefc 100%);
+    border: 1px solid #aecbe6;
+    border-radius: 3px;
+    padding: 1px 6px;
+}
+.event-card-arrow { color: #6e92b4; flex-shrink: 0; }
+.event-card:hover .event-card-arrow { color: #0055aa; }
 
 .win-details-footer {
     display: flex;
