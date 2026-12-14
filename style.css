@@ -896,7 +896,7 @@ button, .aero-titlebar, .desktop-icon, .win-taskbar { user-select: none; }
     overflow: hidden;
 }
 
-/* Chatty Dark Top Menu Bar (Main View Channels Extra Help + Events) */
+/* Chatty Dark Top Menu Bar (Main View Channels Extra Help) */
 .chatty-menubar {
     height: 25px;
     padding: 0 8px;
@@ -939,19 +939,6 @@ button, .aero-titlebar, .desktop-icon, .win-taskbar { user-select: none; }
     padding: 0 6px;
     white-space: nowrap;
 }
-
-.chatty-events-indicator {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    color: #f4f4f4;
-    font-size: 11.5px;
-    font-weight: 600;
-    padding-left: 6px;
-    border-left: 1px solid #333;
-}
-
-.chatty-warn-tri { color: #ef4444; font-size: 12px; }
 
 /* Mobile Channel Switcher (hidden on desktop) */
 .chatty-mobile-bar {

@@ -21,7 +21,7 @@
     <link rel="icon" href="/tukL.png" type="image/png">
     <link rel="preload" href="/aero-bg.webp" as="image" type="image/webp">
     <link rel="preload" href="/logo.webp" as="image" type="image/webp">
-    <link rel="stylesheet" href="/style.css?v=211">
+    <link rel="stylesheet" href="/style.css?v=212">
 </head>
 <body>
     <div id="preloader"><div class="loader-circle"></div></div>
@@ -308,7 +308,6 @@
                 <div class="chatty-menu-right">
                     <span class="chatty-hint-pill">Click any username to open Mod Dialog</span>
                     <a href="https://chatty.github.io/" target="_blank" rel="noopener noreferrer" class="chatty-m-btn">chatty.github.io &nearr;</a>
-                    <span class="chatty-events-indicator"><span class="chatty-warn-tri">&#9888;</span> Events: <span id="chattyEventsCount">1</span></span>
                 </div>
             </div>
 
@@ -773,7 +772,6 @@
 
             const ACTIVE_TAB = { col2: 'plaqueboymax', col3: 'gleggmire', col4: 'chefstrobel' };
             const SPECIAL_LISTS = { mentions: [], highlights: [], ignored: [], rep: [] };
-            let eventsCount = 1;
             let simRunning = true;
             let simTimer = null;
             let activeDialogUser = null;
@@ -1186,9 +1184,6 @@
                 if (deleteMsgs) markUserDeletedInFeeds(activeDialogUser);
 
                 u.messages.push({ time: t, text: `[${t}] ${label}: ${detail}`, isAction: true, actionClass: cssClass });
-                eventsCount++;
-                const evEl = document.getElementById('chattyEventsCount');
-                if (evEl) evEl.textContent = String(eventsCount);
 
                 pushToSpecial('highlights', {
                     time: t,
