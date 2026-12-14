@@ -8,45 +8,19 @@
     <meta name="theme-color" content="#104e8b">
     <link rel="icon" href="/tukL.png" type="image/png">
     <link rel="preload" href="/aero-bg.webp" as="image" type="image/webp">
-    <link rel="stylesheet" href="/style.css?v=206">
+    <link rel="stylesheet" href="/style.css?v=208">
 </head>
 <body>
-    <!-- Optional Fast Windows 7 Welcome Boot Splash (Once per session or via Restart) -->
-    <div class="win-boot-screen" id="winBootScreen" aria-hidden="true">
-        <div class="boot-welcome-row">
-            <div class="boot-spinner"></div>
-            <span class="boot-welcome-text">Welcome</span>
-        </div>
-        <span class="boot-edition-tag">TukOS 7 Ultimate</span>
-    </div>
-
     <div class="aero-bg" aria-hidden="true"></div>
     <div class="monitor-vignette" aria-hidden="true"></div>
-    <div class="crt-overlay" aria-hidden="true"></div>
-    <div class="desktop-marquee" id="desktopMarquee" aria-hidden="true"></div>
 
-    <!-- Clickable Poppable Frutiger Aero Water Bubbles (Behind Windows) -->
-    <div class="aero-bubbles" aria-hidden="true">
-        <span class="aero-bubble b1" title="Pop!"></span>
-        <span class="aero-bubble b2" title="Pop!"></span>
-        <span class="aero-bubble b3" title="Pop!"></span>
-        <span class="aero-bubble b4" title="Pop!"></span>
-        <span class="aero-bubble b5" title="Pop!"></span>
-    </div>
-
-    <!-- Authentic Windows 7 Desktop Icons (Left Column) -->
-    <aside class="desktop-icons" id="desktopIcons" aria-label="Desktop shortcuts">
-        <button type="button" class="desktop-icon" data-open-app="computer">
-            <span class="desktop-icon-art icon-computer">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            </span>
-            <span>Computer</span>
-        </button>
+    <!-- Clean Windows 7 Desktop Shortcuts (Only Real, Useful Links) -->
+    <aside class="desktop-icons" aria-label="Desktop shortcuts">
         <a href="/" class="desktop-icon" data-open-win="home">
             <span class="desktop-icon-art icon-about">
                 <img src="/tukL.png" alt="">
             </span>
-            <span>Tuk</span>
+            <span>About Tuk</span>
         </a>
         <a href="/roles" class="desktop-icon" data-open-win="roles">
             <span class="desktop-icon-art icon-roles">
@@ -55,123 +29,25 @@
             </span>
             <span>Roles</span>
         </a>
-        <button type="button" class="desktop-icon" data-open-app="chatty">
+        <button type="button" class="desktop-icon" data-action="open-chatty">
             <span class="desktop-icon-art icon-chatty">
                 <img src="/32.png" alt="">
             </span>
             <span>Chatty</span>
         </button>
-        <button type="button" class="desktop-icon" data-open-app="mines">
-            <span class="desktop-icon-art icon-mines">
-                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5" fill="currentColor"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="7.1" y2="7.1"/><line x1="16.9" y1="16.9" x2="19.1" y2="19.1"/><line x1="19.1" y1="4.9" x2="16.9" y2="7.1"/><line x1="7.1" y1="16.9" x2="4.9" y2="19.1"/></svg>
+        <a href="https://twitch.tv/tuk7" target="_blank" rel="noopener noreferrer" class="desktop-icon">
+            <span class="desktop-icon-art icon-twitch">
+                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
             </span>
-            <span>Minesweeper</span>
-        </button>
-        <button type="button" class="desktop-icon" data-open-app="cmd">
-            <span class="desktop-icon-art icon-cmd">
-                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            <span>Twitch</span>
+        </a>
+        <a href="https://discord.gg/vnYaYtHwxq" target="_blank" rel="noopener noreferrer" class="desktop-icon">
+            <span class="desktop-icon-art icon-discord">
+                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
             </span>
-            <span>cmd.exe</span>
-        </button>
-        <button type="button" class="desktop-icon" data-open-app="paint">
-            <span class="desktop-icon-art icon-paint">
-                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 0 0 20 2.5 2.5 0 0 0 2.5-2.5c0-.6-.2-1.1-.6-1.5-.4-.4-.6-.9-.6-1.5a2.5 2.5 0 0 1 2.5-2.5H18a4 4 0 0 0 4-4c0-4.4-4.5-8-10-8z"/><circle cx="7.5" cy="10.5" r="1.2" fill="currentColor"/><circle cx="11.5" cy="7.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="9.5" r="1.2" fill="currentColor"/></svg>
-            </span>
-            <span>Paint</span>
-        </button>
-        <button type="button" class="desktop-icon" data-open-app="notepad">
-            <span class="desktop-icon-art icon-notepad">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
-            </span>
-            <span>readme.txt</span>
-        </button>
+            <span>Discord</span>
+        </a>
     </aside>
-
-    <!-- Windows 7 Right-Side Desktop Gadgets + Editable Sticky Note -->
-    <aside class="desktop-gadgets" id="desktopGadgets" aria-label="Desktop gadgets">
-        <div class="desktop-gadget clock-gadget" title="Windows 7 Clock Gadget">
-            <svg class="analog-clock-svg" viewBox="0 0 120 120" aria-label="Analog clock">
-                <defs>
-                    <radialGradient id="clockFaceGrad" cx="50%" cy="32%" r="68%">
-                        <stop offset="0%" stop-color="#ffffff"/>
-                        <stop offset="78%" stop-color="#e3f3ff"/>
-                        <stop offset="100%" stop-color="#b4dcf7"/>
-                    </radialGradient>
-                </defs>
-                <circle cx="60" cy="60" r="54" fill="url(#clockFaceGrad)" stroke="rgba(255,255,255,0.92)" stroke-width="2.5"/>
-                <path d="M 16 54 A 46 46 0 0 1 104 54 Q 60 66 16 54 Z" fill="rgba(255,255,255,0.52)"/>
-                <g stroke="#1b4d78" stroke-linecap="round">
-                    <line x1="60" y1="12" x2="60" y2="19" stroke-width="2.6"/>
-                    <line x1="108" y1="60" x2="101" y2="60" stroke-width="2.6"/>
-                    <line x1="60" y1="108" x2="60" y2="101" stroke-width="2.6"/>
-                    <line x1="12" y1="60" x2="19" y2="60" stroke-width="2.6"/>
-                    <line x1="84" y1="18.4" x2="81.5" y2="22.8" stroke-width="1.6"/>
-                    <line x1="101.6" y1="36" x2="97.2" y2="38.5" stroke-width="1.6"/>
-                    <line x1="101.6" y1="84" x2="97.2" y2="81.5" stroke-width="1.6"/>
-                    <line x1="84" y1="101.6" x2="81.5" y2="97.2" stroke-width="1.6"/>
-                    <line x1="36" y1="101.6" x2="38.5" y2="97.2" stroke-width="1.6"/>
-                    <line x1="18.4" y1="84" x2="22.8" y2="81.5" stroke-width="1.6"/>
-                    <line x1="18.4" y1="36" x2="22.8" y2="38.5" stroke-width="1.6"/>
-                    <line x1="36" y1="18.4" x2="38.5" y2="22.8" stroke-width="1.6"/>
-                </g>
-                <line id="analogHour" x1="60" y1="60" x2="60" y2="33" stroke="#0d2a48" stroke-width="3.4" stroke-linecap="round"/>
-                <line id="analogMinute" x1="60" y1="60" x2="60" y2="22" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round"/>
-                <line id="analogSecond" x1="60" y1="66" x2="60" y2="18" stroke="#ef3b42" stroke-width="1.3" stroke-linecap="round"/>
-                <circle cx="60" cy="60" r="3.4" fill="#0d2a48" stroke="#ffffff" stroke-width="1.2"/>
-            </svg>
-        </div>
-
-        <div class="desktop-gadget radio-gadget">
-            <div class="gadget-header">
-                <span>Aero Monitor</span>
-                <span class="live-dot-indicator"></span>
-            </div>
-            <a href="/roles?filter=live" class="gadget-live-meter" title="Jump to live channels">
-                <div>
-                    <span class="gadget-meter-val" id="gadgetLiveCount">0</span>
-                    <span class="gadget-meter-sub">Live</span>
-                </div>
-                <span class="gadget-meter-sub">Twitch &rarr;</span>
-            </a>
-            <div class="aero-radio-screen" id="radioViz" aria-hidden="true">
-                <span class="viz-bar"></span><span class="viz-bar"></span><span class="viz-bar"></span><span class="viz-bar"></span><span class="viz-bar"></span>
-                <span class="viz-bar"></span><span class="viz-bar"></span><span class="viz-bar"></span><span class="viz-bar"></span><span class="viz-bar"></span>
-            </div>
-            <div class="radio-controls">
-                <button type="button" class="radio-play-btn" id="radioPlayBtn" title="Play Frutiger Aero Synth Radio" aria-label="Play Aero Radio">
-                    <svg id="radioPlayIcon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                </button>
-                <div class="radio-track-info">
-                    <span class="radio-track-name" id="radioTrackName">Aero Chill FM</span>
-                    <span class="radio-track-sub" id="radioTrackSub">Click play</span>
-                </div>
-            </div>
-            <input type="range" class="radio-vol-slider" id="radioVolSlider" min="0" max="100" value="35" aria-label="Radio volume">
-        </div>
-
-        <!-- Classic Windows 7 Yellow Sticky Note -->
-        <div class="sticky-note-widget" id="stickyNoteWidget" aria-label="Sticky Note">
-            <div class="sticky-note-bar">
-                <span>Sticky Note</span>
-                <span>Tuk's PC</span>
-            </div>
-            <textarea class="sticky-note-area" id="stickyNoteArea" aria-label="Desktop sticky note">- 150+ channels
-- tukk@tuta.io
-- right-click desktop
-- play Minesweeper!</textarea>
-        </div>
-    </aside>
-
-    <!-- Classic Bottom-Right Recycle Bin Shortcut -->
-    <div class="desktop-recycle-corner">
-        <button type="button" class="desktop-icon" data-open-app="recycle" id="recycleDesktopBtn">
-            <span class="desktop-icon-art icon-recycle">
-                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
-                <span class="desktop-icon-badge" id="recycleBadgeCount">5</span>
-            </span>
-            <span>Recycle Bin</span>
-        </button>
-    </div>
 
     <div id="page-wrapper" class="page-wrapper">
         <main class="desktop-stage">
@@ -179,7 +55,7 @@
                 <div class="aero-titlebar">
                     <div class="aero-titlebar-left">
                         <img src="/tukL.png" alt="" class="aero-title-icon">
-                        <span class="aero-title-text">Windows Explorer &mdash; Location Not Available</span>
+                        <span class="aero-title-text">Windows Explorer &mdash; Page Not Found</span>
                     </div>
                 <div class="aero-caption-btns">
                     <button type="button" class="win-cap-btn" data-action="minimize-win" title="Minimize" aria-label="Minimize">
@@ -199,14 +75,13 @@
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                         </div>
                         <h1 class="not-found-code">404</h1>
-                        <h2 class="not-found-title">Location is not available</h2>
+                        <h2 class="not-found-title">Page not found</h2>
                         <p class="not-found-desc">
-                            The path you requested could not be found on TukOS 7. Check the spelling or return to Desktop.
+                            The page you're looking for doesn't exist or has been moved.
                         </p>
                         <div class="cta-group" style="justify-content:center;">
                             <a href="/" class="btn btn-primary"><span>Back to Home</span></a>
                             <a href="/roles" class="btn btn-secondary"><span>Open Roles</span></a>
-                            <button type="button" class="btn btn-secondary" data-action="trigger-bsod"><span>Blue Screen</span></button>
                         </div>
                     </div>
                 </div>
@@ -214,137 +89,15 @@
         </main>
     </div>
 
-    <!-- Floating App 1: My Computer (Drives C: D: E: F:) -->
-    <div class="aero-win os-app-win floating-computer-win" id="app-computer" data-app="computer" role="dialog" aria-label="Computer">
-        <div class="aero-titlebar">
-            <div class="aero-titlebar-left">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0c4a8a" stroke-width="2.1"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                <span class="aero-title-text">Computer</span>
-            </div>
-            <div class="aero-caption-btns">
-                <button type="button" class="win-cap-btn close-btn" data-close-app="computer" aria-label="Close Computer">
-                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="1.5" y1="1.5" x2="8.5" y2="8.5"/><line x1="8.5" y1="1.5" x2="1.5" y2="8.5"/></svg>
-                </button>
-            </div>
-        </div>
-        <div class="aero-win-client">
-            <div class="win-commandbar">
-                <div class="win-cmd-group">
-                    <button type="button" class="win-cmd-btn" data-open-app="personalize">System properties</button>
-                    <a href="/roles" class="win-cmd-btn">Open Roles</a>
-                    <button type="button" class="win-cmd-btn" data-open-app="recycle">Recycle Bin</button>
-                </div>
-            </div>
-            <div class="computer-drives-body">
-                <div class="win7-section-head">
-                    <span class="win7-section-title">Hard Disk Drives (4)</span>
-                    <span class="win7-section-line"></span>
-                </div>
-                <div class="drives-grid">
-                    <a href="/" class="drive-tile">
-                        <span class="drive-icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="15" x2="10" y2="15"/></svg></span>
-                        <span class="drive-info">
-                            <span class="drive-name">TukOS 7 (C:)</span>
-                            <span class="drive-bar-track"><span class="drive-bar-fill" style="width:62%;"></span></span>
-                            <span class="drive-meta">148 GB free of 384 GB</span>
-                        </span>
-                    </a>
-                    <a href="/roles" class="drive-tile">
-                        <span class="drive-icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="15" x2="10" y2="15"/></svg></span>
-                        <span class="drive-info">
-                            <span class="drive-name">Twitch Roles (D:)</span>
-                            <span class="drive-bar-track"><span class="drive-bar-fill" style="width:84%;"></span></span>
-                            <span class="drive-meta">150+ channels &middot; 15.4M+ reach</span>
-                        </span>
-                    </a>
-                    <button type="button" class="drive-tile" data-open-app="chatty">
-                        <span class="drive-icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="15" x2="10" y2="15"/></svg></span>
-                        <span class="drive-info">
-                            <span class="drive-name">Chatty Client (E:)</span>
-                            <span class="drive-bar-track"><span class="drive-bar-fill" style="width:38%;"></span></span>
-                            <span class="drive-meta">Zero-lag mod setup</span>
-                        </span>
-                    </button>
-                    <button type="button" class="drive-tile" data-open-app="mines">
-                        <span class="drive-icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="15" x2="10" y2="15"/></svg></span>
-                        <span class="drive-info">
-                            <span class="drive-name">Games &amp; Tools (F:)</span>
-                            <span class="drive-bar-track"><span class="drive-bar-fill full-warn" style="width:91%;"></span></span>
-                            <span class="drive-meta">Minesweeper, Paint, cmd.exe</span>
-                        </span>
-                    </button>
-                </div>
-            </div>
-            <div class="win-statusbar">
-                <span>4 items</span>
-                <span>TukOS 7 Ultimate (Build 7601)</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- Floating App 2: Recycle Bin -->
-    <div class="aero-win os-app-win floating-recycle-win" id="app-recycle" data-app="recycle" role="dialog" aria-label="Recycle Bin">
-        <div class="aero-titlebar">
-            <div class="aero-titlebar-left">
-                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16446b" stroke-width="2.1"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
-                <span class="aero-title-text">Recycle Bin</span>
-            </div>
-            <div class="aero-caption-btns">
-                <button type="button" class="win-cap-btn close-btn" data-close-app="recycle" aria-label="Close Recycle Bin">
-                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="1.5" y1="1.5" x2="8.5" y2="8.5"/><line x1="8.5" y1="1.5" x2="1.5" y2="8.5"/></svg>
-                </button>
-            </div>
-        </div>
-        <div class="aero-win-client">
-            <div class="win-commandbar">
-                <div class="win-cmd-group">
-                    <button type="button" class="win-cmd-btn primary-cmd" id="emptyRecycleBtn">Empty the Recycle Bin</button>
-                    <button type="button" class="win-cmd-btn" id="restoreRecycleBtn">Restore items</button>
-                </div>
-            </div>
-            <div class="recycle-list" id="recycleList"></div>
-            <div class="win-statusbar">
-                <span id="recycleStatusCount">5 items</span>
-                <span>Twitch Mod Cleanup</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- Floating App 3: Playable Windows 7 Minesweeper -->
-    <div class="aero-win os-app-win floating-mines-win" id="app-mines" data-app="mines" role="dialog" aria-label="Minesweeper">
-        <div class="aero-titlebar">
-            <div class="aero-titlebar-left">
-                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
-                <span class="aero-title-text">Minesweeper</span>
-            </div>
-            <div class="aero-caption-btns">
-                <button type="button" class="win-cap-btn close-btn" data-close-app="mines" aria-label="Close Minesweeper">
-                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="1.5" y1="1.5" x2="8.5" y2="8.5"/><line x1="8.5" y1="1.5" x2="1.5" y2="8.5"/></svg>
-                </button>
-            </div>
-        </div>
-        <div class="aero-win-client">
-            <div class="mines-body">
-                <div class="mines-hud">
-                    <div class="mines-lcd" id="minesLeftLcd" title="Mines remaining">010</div>
-                    <button type="button" class="mines-reset-btn" id="minesResetBtn">New Game</button>
-                    <div class="mines-lcd" id="minesTimerLcd" title="Elapsed seconds">000</div>
-                </div>
-                <div class="mines-grid" id="minesGrid"></div>
-                <span class="mines-hint" id="minesStatusText">Left-click reveal &middot; Right-click flag</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- Floating App 4: Clean Chatty Info Window (NO fake chat input!) -->
-    <div class="aero-win os-app-win floating-chatty-win" id="app-chatty" data-app="chatty" role="dialog" aria-label="Chatty">
+    <!-- Clean Floating Chatty Window -->
+    <div class="aero-win floating-chatty-win" id="chattyWindow" role="dialog" aria-label="Chatty">
         <div class="aero-titlebar">
             <div class="aero-titlebar-left">
                 <img src="/32.png" alt="" class="aero-title-icon">
                 <span class="aero-title-text">Chatty &mdash; Moderation Client</span>
             </div>
             <div class="aero-caption-btns">
-                <button type="button" class="win-cap-btn close-btn" data-close-app="chatty" aria-label="Close Chatty">
+                <button type="button" class="win-cap-btn close-btn" data-action="close-chatty" aria-label="Close Chatty">
                     <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="1.5" y1="1.5" x2="8.5" y2="8.5"/><line x1="8.5" y1="1.5" x2="1.5" y2="8.5"/></svg>
                 </button>
             </div>
@@ -366,166 +119,7 @@
         </div>
     </div>
 
-    <!-- Floating App 5: TukOS Command Prompt (cmd.exe) -->
-    <div class="aero-win os-app-win floating-cmd-win" id="app-cmd" data-app="cmd" role="dialog" aria-label="Command Prompt">
-        <div class="aero-titlebar">
-            <div class="aero-titlebar-left">
-                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-                <span class="aero-title-text">C:\Windows\system32\cmd.exe</span>
-            </div>
-            <div class="aero-caption-btns">
-                <button type="button" class="win-cap-btn close-btn" data-close-app="cmd" aria-label="Close Terminal">
-                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="1.5" y1="1.5" x2="8.5" y2="8.5"/><line x1="8.5" y1="1.5" x2="1.5" y2="8.5"/></svg>
-                </button>
-            </div>
-        </div>
-        <div class="aero-win-client">
-            <div class="cmd-screen" id="cmdScreen">
-                <div class="cmd-output" id="cmdOutput"></div>
-                <form class="cmd-input-line" id="cmdForm">
-                    <span class="cmd-prompt">C:\Users\Tuk&gt;</span>
-                    <input type="text" id="cmdInput" autocomplete="off" spellcheck="false" aria-label="Terminal command">
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- Floating App 6: MS Paint -->
-    <div class="aero-win os-app-win floating-paint-win" id="app-paint" data-app="paint" role="dialog" aria-label="Paint">
-        <div class="aero-titlebar">
-            <div class="aero-titlebar-left">
-                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#db2777" stroke-width="2.2"><path d="M12 2a10 10 0 0 0 0 20 2.5 2.5 0 0 0 2.5-2.5c0-.6-.2-1.1-.6-1.5-.4-.4-.6-.9-.6-1.5a2.5 2.5 0 0 1 2.5-2.5H18a4 4 0 0 0 4-4c0-4.4-4.5-8-10-8z"/></svg>
-                <span class="aero-title-text">untitled.png &mdash; Paint</span>
-            </div>
-            <div class="aero-caption-btns">
-                <button type="button" class="win-cap-btn close-btn" data-close-app="paint" aria-label="Close Paint">
-                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="1.5" y1="1.5" x2="8.5" y2="8.5"/><line x1="8.5" y1="1.5" x2="1.5" y2="8.5"/></svg>
-                </button>
-            </div>
-        </div>
-        <div class="aero-win-client">
-            <div class="paint-toolbar">
-                <div class="paint-colors" id="paintColors">
-                    <button type="button" class="paint-swatch active" data-color="#0ea5e9" style="background:#0ea5e9;" title="Aero Blue"></button>
-                    <button type="button" class="paint-swatch" data-color="#16a34a" style="background:#16a34a;" title="Emerald"></button>
-                    <button type="button" class="paint-swatch" data-color="#9333ea" style="background:#9333ea;" title="Twitch Purple"></button>
-                    <button type="button" class="paint-swatch" data-color="#ef4444" style="background:#ef4444;" title="Ruby"></button>
-                    <button type="button" class="paint-swatch" data-color="#f59e0b" style="background:#f59e0b;" title="Amber"></button>
-                    <button type="button" class="paint-swatch" data-color="#0d2238" style="background:#0d2238;" title="Ink"></button>
-                    <button type="button" class="paint-swatch" data-color="#ffffff" style="background:#ffffff;" title="Eraser"></button>
-                </div>
-                <div class="win-cmd-group">
-                    <input type="range" id="paintSize" min="2" max="24" value="5" style="width:64px;accent-color:#0284c7;" title="Brush size">
-                    <button type="button" class="win-cmd-btn" id="paintClearBtn">Clear</button>
-                    <button type="button" class="win-cmd-btn primary-cmd" id="paintSaveBtn">Save PNG</button>
-                </div>
-            </div>
-            <div class="paint-canvas-wrap">
-                <canvas id="paintCanvas" width="484" height="256"></canvas>
-            </div>
-        </div>
-    </div>
-
-    <!-- Floating App 7: Windows 7 Personalize (Wallpapers + Glass Color + Effects) -->
-    <div class="aero-win os-app-win floating-personalize-win" id="app-personalize" data-app="personalize" role="dialog" aria-label="Personalize">
-        <div class="aero-titlebar">
-            <div class="aero-titlebar-left">
-                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4"/></svg>
-                <span class="aero-title-text">Control Panel &mdash; Personalization</span>
-            </div>
-            <div class="aero-caption-btns">
-                <button type="button" class="win-cap-btn close-btn" data-close-app="personalize" aria-label="Close Personalize">
-                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="1.5" y1="1.5" x2="8.5" y2="8.5"/><line x1="8.5" y1="1.5" x2="1.5" y2="8.5"/></svg>
-                </button>
-            </div>
-        </div>
-        <div class="aero-win-client">
-            <div class="personalize-body">
-                <div>
-                    <div class="personalize-section-title">Desktop Background</div>
-                    <div class="wallpaper-grid">
-                        <button type="button" class="theme-swatch-btn active" data-set-wallpaper="hills"><span class="theme-chip" style="background:linear-gradient(180deg,#28a9f0 55%,#5cc44c 100%);"></span>Frutiger Hills</button>
-                        <button type="button" class="theme-swatch-btn" data-set-wallpaper="aurora"><span class="theme-chip" style="background:linear-gradient(135deg,#073366,#1396b8,#3ee8a8);"></span>Win7 Aurora</button>
-                        <button type="button" class="theme-swatch-btn" data-set-wallpaper="teal2000"><span class="theme-chip" style="background:#007777;"></span>Classic 2000 Teal</button>
-                        <button type="button" class="theme-swatch-btn" data-set-wallpaper="midnight"><span class="theme-chip" style="background:linear-gradient(135deg,#051126,#0e3a6e);"></span>2008 Midnight</button>
-                    </div>
-                </div>
-                <div>
-                    <div class="personalize-section-title">Window Color (Aero Glass)</div>
-                    <div class="theme-swatches-grid">
-                        <button type="button" class="theme-swatch-btn active" data-set-theme="classic"><span class="theme-chip" style="background:linear-gradient(135deg,#94c8f2,#103868);"></span>Win7 Default</button>
-                        <button type="button" class="theme-swatch-btn" data-set-theme="sky"><span class="theme-chip" style="background:linear-gradient(135deg,#8ae9ff,#0d8fd4);"></span>Aqua Sky</button>
-                        <button type="button" class="theme-swatch-btn" data-set-theme="emerald"><span class="theme-chip" style="background:linear-gradient(135deg,#9cf6b6,#159947);"></span>Emerald</button>
-                        <button type="button" class="theme-swatch-btn" data-set-theme="graphite"><span class="theme-chip" style="background:linear-gradient(135deg,#aeb8c6,#232b38);"></span>Vista Dark</button>
-                        <button type="button" class="theme-swatch-btn" data-set-theme="violet"><span class="theme-chip" style="background:linear-gradient(135deg,#d8b4fe,#5b21b6);"></span>Twitch</button>
-                        <button type="button" class="theme-swatch-btn" data-set-theme="ruby"><span class="theme-chip" style="background:linear-gradient(135deg,#fda4af,#be123c);"></span>Ruby</button>
-                    </div>
-                </div>
-                <div>
-                    <div class="personalize-section-title">PC Display &amp; Audio</div>
-                    <div class="personalize-toggles">
-                        <label class="aero-toggle-row"><span>2008 Monitor Scanlines (CRT)</span><input type="checkbox" id="toggleCrt"></label>
-                        <label class="aero-toggle-row"><span>Desktop Gadgets</span><input type="checkbox" id="toggleGadgets" checked></label>
-                        <label class="aero-toggle-row"><span>Desktop Sticky Note</span><input type="checkbox" id="toggleSticky" checked></label>
-                        <label class="aero-toggle-row"><span>Floating Water Bubbles</span><input type="checkbox" id="toggleBubbles" checked></label>
-                        <label class="aero-toggle-row"><span>Windows Aero Sound Effects</span><input type="checkbox" id="toggleSounds" checked></label>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Floating App 8: Classic Notepad (readme.txt) -->
-    <div class="aero-win os-app-win floating-notepad-win" id="app-notepad" data-app="notepad" role="dialog" aria-label="Notepad">
-        <div class="aero-titlebar">
-            <div class="aero-titlebar-left">
-                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                <span class="aero-title-text">readme.txt &mdash; Notepad</span>
-            </div>
-            <div class="aero-caption-btns">
-                <button type="button" class="win-cap-btn close-btn" data-close-app="notepad" aria-label="Close Notepad">
-                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="1.5" y1="1.5" x2="8.5" y2="8.5"/><line x1="8.5" y1="1.5" x2="1.5" y2="8.5"/></svg>
-                </button>
-            </div>
-        </div>
-        <div class="aero-win-client">
-            <div class="notepad-menubar">
-                <span>File</span><span>Edit</span><span>Format</span><span>View</span><span>Help</span>
-            </div>
-            <textarea class="notepad-textarea" id="notepadArea" aria-label="readme.txt contents">====================================
-  TUK7.XYZ // TukOS 7 Ultimate
-====================================
-
-Welcome to Tuk's PC.
-
-- Twitch Moderator & Event Coordinator
-- Trusted by 150+ streamers (15.4M+ total reach)
-- Daily driver: Chatty + custom bot setups
-- Contact: tukk@tuta.io
-
-[Things on this PC]
-* Computer      -> browse drives C: D: E: F:
-* Roles         -> 161 modded channels + live tracker
-* Minesweeper   -> playable Windows 7 classic!
-* Recycle Bin   -> banned bots & deleted spam
-* Personalize   -> switch wallpapers, Aero Glass & CRT
-* cmd.exe       -> try neofetch, live, or bsod ;)</textarea>
-        </div>
-    </div>
-    <!-- Right-Click Desktop Context Menu -->
-    <div class="desktop-ctx-menu" id="desktopCtxMenu" role="menu">
-        <button type="button" class="ctx-item" data-open-app="computer"><span>Open Computer</span></button>
-        <button type="button" class="ctx-item" data-ctx-nav="/roles"><span>Open Roles Explorer</span><span class="ctx-hint">161</span></button>
-        <button type="button" class="ctx-item" data-open-app="mines"><span>Play Minesweeper</span></button>
-        <button type="button" class="ctx-item" data-open-app="cmd"><span>Command Prompt</span><span class="ctx-hint">cmd</span></button>
-        <button type="button" class="ctx-item" data-open-app="paint"><span>Open Paint</span></button>
-        <div class="ctx-sep"></div>
-        <button type="button" class="ctx-item" data-open-app="personalize"><span>Personalize</span></button>
-        <button type="button" class="ctx-item" data-action="toggle-sound"><span>Toggle Sound FX</span></button>
-        <button type="button" class="ctx-item" data-action="refresh-desktop"><span>Refresh</span><span class="ctx-hint">F5</span></button>
-    </div>
-
-    <!-- Windows 7 Calendar Flyout -->
+    <!-- Clean Windows 7 Calendar Flyout -->
     <div class="calendar-flyout" id="calendarFlyout" aria-label="Calendar">
         <div class="calendar-inner">
             <div class="calendar-head">
@@ -536,50 +130,33 @@ Welcome to Tuk's PC.
         </div>
     </div>
 
-    <!-- Authentic Windows 7 Aero Glass Start Menu -->
+    <!-- Clean Windows 7 Start Menu -->
     <div class="start-menu" id="startMenu" role="menu" aria-label="Start Menu">
         <div class="start-menu-left">
-            <div class="start-items-list" id="startItemsList">
-                <a href="/" class="start-item" data-open-win="home" data-search="about tuk home profile system">
-                    <img src="/tukL.png" alt="">
-                    <span>About Tuk</span>
-                </a>
-                <a href="/roles" class="start-item" data-open-win="roles" data-search="roles explorer channels streamers">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="#eab308"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
-                    <span>Roles Explorer</span>
-                </a>
-                <button type="button" class="start-item" data-open-app="computer" data-search="computer drives hard disk pc">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0c5aa6" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                    <span>Computer</span>
-                </button>
-                <button type="button" class="start-item" data-open-app="mines" data-search="minesweeper game bombs classic">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
-                    <span>Minesweeper</span>
-                </button>
-                <button type="button" class="start-item" data-open-app="chatty" data-search="chatty mod client">
-                    <img src="/32.png" alt="">
-                    <span>Chatty</span>
-                </button>
-                <button type="button" class="start-item" data-open-app="cmd" data-search="terminal cmd command prompt console bsod neofetch">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.4"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-                    <span>Command Prompt</span>
-                </button>
-                <button type="button" class="start-item" data-open-app="paint" data-search="paint draw canvas sketch">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#db2777" stroke-width="2"><path d="M12 2a10 10 0 0 0 0 20 2.5 2.5 0 0 0 2.5-2.5c0-.6-.2-1.1-.6-1.5-.4-.4-.6-.9-.6-1.5a2.5 2.5 0 0 1 2.5-2.5H18a4 4 0 0 0 4-4c0-4.4-4.5-8-10-8z"/></svg>
-                    <span>Paint</span>
-                </button>
-                <button type="button" class="start-item" data-open-app="notepad" data-search="readme txt notepad notes">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                    <span>Notepad (readme.txt)</span>
-                </button>
-                <button type="button" class="start-item" data-open-app="recycle" data-search="recycle bin trash deleted">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3b6b94" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
-                    <span>Recycle Bin</span>
-                </button>
-            </div>
-            <div class="start-search-wrap">
-                <input type="text" class="start-search-input" id="startSearchInput" placeholder="Search programs and files" autocomplete="off">
-            </div>
+            <a href="/" class="start-item" data-open-win="home">
+                <img src="/tukL.png" alt="">
+                <span>About Tuk</span>
+            </a>
+            <a href="/roles" class="start-item" data-open-win="roles">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="#eab308"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+                <span>Roles Explorer</span>
+            </a>
+            <a href="/roles?filter=partners" class="start-item" data-open-win="roles">
+                <img src="https://static-cdn.jtvnw.net/badges/v1/d12a2e27-16f6-41d0-ab77-b780518f00a3/2" alt="">
+                <span>Twitch Partners</span>
+            </a>
+            <a href="/roles?filter=live" class="start-item" data-open-win="roles">
+                <span style="width:18px;display:inline-flex;justify-content:center;"><span class="live-dot-indicator"></span></span>
+                <span>Live Streams Now</span>
+            </a>
+            <button type="button" class="start-item" data-action="open-chatty">
+                <img src="/32.png" alt="">
+                <span>Chatty</span>
+            </button>
+            <button type="button" class="start-item" data-action="copy-email">
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+                <!--email_off--><span>Copy tukk<span>@</span>tuta.io</span><!--/email_off-->
+            </button>
         </div>
         <div class="start-menu-right">
             <div class="start-user-card">
@@ -587,48 +164,12 @@ Welcome to Tuk's PC.
                     <img src="/tukL.png" alt="Tuk">
                 </div>
                 <span class="start-user-name">Tuk</span>
-                <span class="start-user-role">TukOS 7 Ultimate</span>
+                <span class="start-user-role">Twitch Moderator</span>
             </div>
-            <button type="button" class="start-right-link" data-open-app="computer">Computer</button>
-            <button type="button" class="start-right-link" data-open-app="personalize">Control Panel</button>
-            <a href="/roles?filter=live" class="start-right-link">Live Channels</a>
             <a href="https://twitch.tv/tuk7" target="_blank" rel="noopener noreferrer" class="start-right-link">Twitch (@tuk7)</a>
-            <a href="https://discord.gg/vnYaYtHwxq" target="_blank" rel="noopener noreferrer" class="start-right-link">Discord Server</a>
             <a href="https://x.com/tukk7_" target="_blank" rel="noopener noreferrer" class="start-right-link">X (@tukk7_)</a>
-            <div class="start-power-row">
-                <button type="button" class="start-power-btn" data-action="lock-pc">Lock</button>
-                <button type="button" class="start-power-btn" data-action="restart-pc">Restart</button>
-            </div>
+            <a href="https://discord.gg/vnYaYtHwxq" target="_blank" rel="noopener noreferrer" class="start-right-link">Discord Server</a>
         </div>
-    </div>
-
-    <!-- Windows 7 Lock Screen -->
-    <div class="win-lock-screen" id="winLockScreen" role="dialog" aria-label="Locked">
-        <div class="lock-avatar-frame">
-            <img src="/tukL.png" alt="Tuk">
-        </div>
-        <div class="lock-name">Tuk</div>
-        <div class="lock-hint">TukOS 7 Ultimate &middot; Click anywhere or press any key to log on</div>
-    </div>
-
-    <!-- Easter Egg BSOD Screen -->
-    <div class="bsod-screen" id="bsodScreen" role="alert">
-<pre>A problem has been detected and TukOS 7 has been shut down to prevent
-damage to your nostalgia.
-
-DRIVER_IRQL_NOT_LESS_OR_EQUAL (TUK7_AERO_GLASS.SYS)
-
-Technical information:
-
-*** STOP: 0x000000D1 (0x0000000000000161, 0x0000000000000002, 0x0000000000000000)
-*** TUK7_AERO_GLASS.SYS - Address FFFFF8800192A777 base at FFFFF88001920000
-
-Collecting data for crash dump ...
-Initializing disk for crash dump ...
-Dumping physical memory to disk: 100%
-Physical memory dump complete.
-
-Click anywhere or press any key to restart TukOS 7...</pre>
     </div>
 
     <!-- Tray Balloon Notification -->
@@ -636,7 +177,7 @@ Click anywhere or press any key to restart TukOS 7...</pre>
         <strong id="balloonTitle">Copied to clipboard</strong>
         <span id="balloonBody">tukk@tuta.io</span>
     </div>
-    <!-- Authentic Windows 7 Smoky Dark-Glass Taskbar -->
+    <!-- Clean Windows 7 Smoky Dark-Glass Taskbar -->
     <nav class="win-taskbar" aria-label="Taskbar">
         <div class="taskbar-left">
             <button type="button" class="start-orb-btn" id="startOrbBtn" aria-label="Start Menu" aria-expanded="false">
@@ -651,37 +192,9 @@ Click anywhere or press any key to restart TukOS 7...</pre>
                     <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="#fde047"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
                     <span>Roles</span>
                 </a>
-                <button type="button" class="taskbar-tab" data-app-tab="chatty" data-open-app="chatty">
+                <button type="button" class="taskbar-tab" id="chattyTaskbarBtn" data-action="toggle-chatty">
                     <img src="/32.png" alt="">
                     <span class="tab-hide-sm">Chatty</span>
-                </button>
-                <button type="button" class="taskbar-tab" data-app-tab="computer" data-open-app="computer" hidden>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#93dcff" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
-                    <span class="tab-hide-sm">Computer</span>
-                </button>
-                <button type="button" class="taskbar-tab" data-app-tab="mines" data-open-app="mines" hidden>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#7dd3fc" stroke="#7dd3fc" stroke-width="2"><circle cx="12" cy="12" r="5"/></svg>
-                    <span class="tab-hide-sm">Minesweeper</span>
-                </button>
-                <button type="button" class="taskbar-tab" data-app-tab="recycle" data-open-app="recycle" hidden>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
-                    <span class="tab-hide-sm">Recycle Bin</span>
-                </button>
-                <button type="button" class="taskbar-tab" data-app-tab="cmd" data-open-app="cmd" hidden>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.6"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-                    <span class="tab-hide-sm">cmd.exe</span>
-                </button>
-                <button type="button" class="taskbar-tab" data-app-tab="paint" data-open-app="paint" hidden>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f9a8d4" stroke-width="2.2"><path d="M12 2a10 10 0 0 0 0 20 2.5 2.5 0 0 0 2.5-2.5c0-.6-.2-1.1-.6-1.5-.4-.4-.6-.9-.6-1.5a2.5 2.5 0 0 1 2.5-2.5H18a4 4 0 0 0 4-4c0-4.4-4.5-8-10-8z"/></svg>
-                    <span class="tab-hide-sm">Paint</span>
-                </button>
-                <button type="button" class="taskbar-tab" data-app-tab="personalize" data-open-app="personalize" hidden>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7ee8ff" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4"/></svg>
-                    <span class="tab-hide-sm">Personalize</span>
-                </button>
-                <button type="button" class="taskbar-tab" data-app-tab="notepad" data-open-app="notepad" hidden>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#bae6fd" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                    <span class="tab-hide-sm">readme.txt</span>
                 </button>
             </div>
         </div>
@@ -700,21 +213,15 @@ Click anywhere or press any key to restart TukOS 7...</pre>
                 <a href="https://discord.gg/vnYaYtHwxq" target="_blank" rel="noopener noreferrer" class="tray-icon-link" aria-label="Discord">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
                 </a>
-                <button type="button" class="tray-icon-btn" id="soundToggleBtn" data-action="toggle-sound" title="Toggle Windows Sound FX" aria-label="Toggle Sound FX">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-                </button>
             </div>
             <button type="button" class="tray-clock" id="trayClockBtn" aria-label="Open Calendar">
                 <span id="trayTime">12:00</span>
                 <span id="trayDate">14.12.2026</span>
             </button>
-            <button type="button" class="show-desktop-sliver" id="showDesktopSliver" data-action="show-desktop" title="Show Desktop (Hover for Aero Peek)" aria-label="Show Desktop"></button>
         </div>
     </nav>
     <script>
-        // =====================================================================
-        // 1. Preloader, Fast Windows 7 Boot Splash & Aero Web Audio FX
-        // =====================================================================
+        // Preloader
         const preloader = document.getElementById('preloader');
         let loaderTimeout = setTimeout(() => { if (preloader) preloader.classList.add('show'); }, 150);
         window.addEventListener('load', () => {
@@ -725,78 +232,7 @@ Click anywhere or press any key to restart TukOS 7...</pre>
             }
         });
 
-        const winBootScreen = document.getElementById('winBootScreen');
-        function runBootSplash(force = false) {
-            if (!winBootScreen) return;
-            if (!force && sessionStorage.getItem('tuk_booted_v2')) return;
-            sessionStorage.setItem('tuk_booted_v2', '1');
-            winBootScreen.classList.remove('fade-out');
-            winBootScreen.classList.add('active');
-            const finish = () => {
-                winBootScreen.classList.add('fade-out');
-                setTimeout(() => {
-                    winBootScreen.classList.remove('active', 'fade-out');
-                }, 460);
-            };
-            const t = setTimeout(finish, force ? 1100 : 750);
-            winBootScreen.onclick = () => { clearTimeout(t); finish(); };
-        }
-        runBootSplash(false);
-
-        let audioCtx = null;
-        let soundEnabled = localStorage.getItem('tuk_sound_fx') !== 'off';
-
-        function ensureAudio() {
-            if (!audioCtx) {
-                const AC = window.AudioContext || window.webkitAudioContext;
-                if (AC) audioCtx = new AC();
-            }
-            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-            return audioCtx;
-        }
-
-        function playTone(freq, duration, type = 'sine', vol = 0.05, slideTo = null, delay = 0) {
-            if (!soundEnabled) return;
-            const ctx = ensureAudio();
-            if (!ctx) return;
-            const t0 = ctx.currentTime + delay;
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = type;
-            osc.frequency.setValueAtTime(freq, t0);
-            if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t0 + duration);
-            gain.gain.setValueAtTime(0.0001, t0);
-            gain.gain.linearRampToValueAtTime(vol, t0 + 0.015);
-            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(t0);
-            osc.stop(t0 + duration + 0.02);
-        }
-
-        function playAeroSound(kind) {
-            if (!soundEnabled) return;
-            if (kind === 'click') playTone(880, 0.055, 'sine', 0.032, 1180);
-            else if (kind === 'open') { playTone(523.25, 0.13, 'sine', 0.042); playTone(783.99, 0.17, 'triangle', 0.038, null, 0.05); }
-            else if (kind === 'close') playTone(620, 0.10, 'sine', 0.032, 420);
-            else if (kind === 'chime') { playTone(587.33, 0.22, 'sine', 0.042); playTone(880, 0.26, 'sine', 0.038, null, 0.07); playTone(1174.66, 0.32, 'triangle', 0.032, null, 0.14); }
-            else if (kind === 'pop') playTone(420, 0.09, 'sine', 0.055, 1280);
-            else if (kind === 'trash') { playTone(320, 0.14, 'triangle', 0.05, 110); playTone(180, 0.18, 'sine', 0.04, 80, 0.06); }
-            else if (kind === 'login') [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.42, 'sine', 0.045, null, i * 0.09));
-            else if (kind === 'error') playTone(210, 0.24, 'sawtooth', 0.035, 155);
-        }
-
-        function syncSoundUI() {
-            const btn = document.getElementById('soundToggleBtn');
-            const chk = document.getElementById('toggleSounds');
-            if (btn) btn.classList.toggle('muted', !soundEnabled);
-            if (chk) chk.checked = soundEnabled;
-        }
-        syncSoundUI();
-
-        // =====================================================================
-        // 2. Live Clock, Analog Gadget & Windows 7 Calendar Flyout
-        // =====================================================================
+        // Live Taskbar Clock & Calendar Flyout
         function updateClocks() {
             const now = new Date();
             const timeEl = document.getElementById('trayTime');
@@ -809,13 +245,6 @@ Click anywhere or press any key to restart TukOS 7...</pre>
                 const mm = String(now.getMonth() + 1).padStart(2, '0');
                 dateEl.textContent = `${dd}.${mm}.${now.getFullYear()}`;
             }
-
-            const s = now.getSeconds();
-            const m = now.getMinutes() + s / 60;
-            const h = (now.getHours() % 12) + m / 60;
-            document.getElementById('analogHour')?.setAttribute('transform', `rotate(${h * 30} 60 60)`);
-            document.getElementById('analogMinute')?.setAttribute('transform', `rotate(${m * 6} 60 60)`);
-            document.getElementById('analogSecond')?.setAttribute('transform', `rotate(${s * 6} 60 60)`);
         }
         updateClocks();
         setInterval(updateClocks, 1000);
@@ -825,15 +254,11 @@ Click anywhere or press any key to restart TukOS 7...</pre>
             const label = document.getElementById('calMonthLabel');
             if (!grid || !label) return;
             const now = new Date();
-            const year = now.getFullYear();
-            const month = now.getMonth();
+            const year = now.getFullYear(), month = now.getMonth();
             label.textContent = now.toLocaleString('en-US', { month: 'long', year: 'numeric' });
             grid.textContent = '';
             ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].forEach(d => {
-                const el = document.createElement('span');
-                el.className = 'cal-dow';
-                el.textContent = d;
-                grid.appendChild(el);
+                const el = document.createElement('span'); el.className = 'cal-dow'; el.textContent = d; grid.appendChild(el);
             });
             const firstDow = (new Date(year, month, 1).getDay() + 6) % 7;
             const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -847,74 +272,7 @@ Click anywhere or press any key to restart TukOS 7...</pre>
         }
         buildCalendar();
 
-        // =====================================================================
-        // 3. Aero Chill Synth Radio Gadget (Pure Web Audio API)
-        // =====================================================================
-        let radioPlaying = false, radioTimer = null, radioVizTimer = null, radioStep = 0;
-        const radioChords = [
-            [261.63, 329.63, 392.00, 493.88, 587.33],
-            [220.00, 261.63, 329.63, 392.00, 493.88],
-            [174.61, 220.00, 261.63, 329.63, 392.00],
-            [196.00, 246.94, 293.66, 392.00, 440.00]
-        ];
-
-        function playRadioStep() {
-            if (!radioPlaying) return;
-            const ctx = ensureAudio();
-            if (!ctx) return;
-            const vol = (parseInt(document.getElementById('radioVolSlider')?.value || '35', 10) / 100) * 0.052;
-            const chord = radioChords[Math.floor(radioStep / 4) % radioChords.length];
-            const sub = radioStep % 4;
-            const now = ctx.currentTime;
-
-            if (sub === 0 && vol > 0.001) {
-                chord.slice(0, 4).forEach(freq => {
-                    const osc = ctx.createOscillator(), gain = ctx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(freq, now);
-                    gain.gain.setValueAtTime(0.0001, now);
-                    gain.gain.linearRampToValueAtTime(vol * 0.65, now + 0.35);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.35);
-                    osc.connect(gain); gain.connect(ctx.destination);
-                    osc.start(now); osc.stop(now + 2.4);
-                });
-            }
-            if (vol > 0.001) {
-                const osc = ctx.createOscillator(), gain = ctx.createGain();
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(chord[(sub + 1) % chord.length] * 2, now);
-                gain.gain.setValueAtTime(0.0001, now);
-                gain.gain.linearRampToValueAtTime(vol * 0.45, now + 0.02);
-                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
-                osc.connect(gain); gain.connect(ctx.destination);
-                osc.start(now); osc.stop(now + 0.6);
-            }
-            radioStep++;
-        }
-
-        function setRadioPlaying(next) {
-            radioPlaying = next;
-            const btn = document.getElementById('radioPlayBtn');
-            const icon = document.getElementById('radioPlayIcon');
-            const sub = document.getElementById('radioTrackSub');
-            const bars = document.querySelectorAll('#radioViz .viz-bar');
-            if (btn) btn.classList.toggle('playing', radioPlaying);
-            if (icon) icon.innerHTML = radioPlaying ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>' : '<polygon points="6 4 20 12 6 20 6 4"/>';
-            if (sub) sub.textContent = radioPlaying ? 'Playing 2008 Synth' : 'Click play';
-            clearInterval(radioTimer); clearInterval(radioVizTimer);
-            if (radioPlaying) {
-                playRadioStep();
-                radioTimer = setInterval(playRadioStep, 560);
-                radioVizTimer = setInterval(() => bars.forEach(b => { b.style.height = `${18 + Math.round(Math.random() * 76)}%`; }), 140);
-            } else {
-                bars.forEach(b => { b.style.height = '18%'; });
-            }
-        }
-        document.getElementById('radioPlayBtn')?.addEventListener('click', () => setRadioPlaying(!radioPlaying));
-
-        // =====================================================================
-        // 4. Personalize (Wallpapers + Glass + Effects), Sticky Note & Bubbles
-        // =====================================================================
+        // Tray Balloon Notification
         let balloonTimer;
         function showAeroBalloon(title, body) {
             const el = document.getElementById('aeroBalloon');
@@ -923,13 +281,12 @@ Click anywhere or press any key to restart TukOS 7...</pre>
             document.getElementById('balloonBody').textContent = body;
             el.classList.add('show');
             clearTimeout(balloonTimer);
-            balloonTimer = setTimeout(() => el.classList.remove('show'), 2500);
+            balloonTimer = setTimeout(() => el.classList.remove('show'), 2600);
         }
 
         function copyTukEmail(btnEl = null) {
             const addr = 'tukk' + '@' + 'tuta.io';
             navigator.clipboard.writeText(addr).then(() => {
-                playAeroSound('chime');
                 showAeroBalloon('Copied to clipboard', addr);
                 if (btnEl) {
                     btnEl.classList.add('copied-effect');
@@ -938,112 +295,62 @@ Click anywhere or press any key to restart TukOS 7...</pre>
             }).catch(() => {});
         }
 
-        function applyAeroTheme(name) {
-            const valid = ['classic', 'sky', 'emerald', 'graphite', 'violet', 'ruby'];
-            const t = valid.includes(name) ? name : 'classic';
-            if (t === 'classic') document.body.removeAttribute('data-aero-theme');
-            else document.body.setAttribute('data-aero-theme', t);
-            localStorage.setItem('tuk_aero_theme_v2', t);
-            document.querySelectorAll('[data-set-theme]').forEach(b => b.classList.toggle('active', b.getAttribute('data-set-theme') === t));
+        // Start Menu, Calendar & Clean Chatty Window
+        const startOrbBtn = document.getElementById('startOrbBtn');
+        const startMenu = document.getElementById('startMenu');
+        const calendarFlyout = document.getElementById('calendarFlyout');
+        const trayClockBtn = document.getElementById('trayClockBtn');
+        const chattyWindow = document.getElementById('chattyWindow');
+        const chattyTaskbarBtn = document.getElementById('chattyTaskbarBtn');
+
+        function setStartMenuOpen(open) {
+            if (!startMenu || !startOrbBtn) return;
+            startMenu.classList.toggle('open', open);
+            startOrbBtn.classList.toggle('active', open);
+            startOrbBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (open) calendarFlyout?.classList.remove('open');
         }
 
-        function applyWallpaper(name) {
-            const valid = ['hills', 'aurora', 'teal2000', 'midnight'];
-            const w = valid.includes(name) ? name : 'hills';
-            if (w === 'hills') document.body.removeAttribute('data-wallpaper');
-            else document.body.setAttribute('data-wallpaper', w);
-            localStorage.setItem('tuk_wallpaper', w);
-            document.querySelectorAll('[data-set-wallpaper]').forEach(b => b.classList.toggle('active', b.getAttribute('data-set-wallpaper') === w));
-        }
-
-        applyAeroTheme(localStorage.getItem('tuk_aero_theme_v2') || 'classic');
-        applyWallpaper(localStorage.getItem('tuk_wallpaper') || 'hills');
-
-        if (localStorage.getItem('tuk_bubbles') === 'off') { document.body.classList.add('bubbles-off'); const c = document.getElementById('toggleBubbles'); if (c) c.checked = false; }
-        if (localStorage.getItem('tuk_gadgets') === 'off') { document.body.classList.add('gadgets-off'); const c = document.getElementById('toggleGadgets'); if (c) c.checked = false; }
-        if (localStorage.getItem('tuk_sticky') === 'off') { document.body.classList.add('sticky-off'); const c = document.getElementById('toggleSticky'); if (c) c.checked = false; }
-        if (localStorage.getItem('tuk_crt') === 'on') { document.body.classList.add('crt-enabled'); const c = document.getElementById('toggleCrt'); if (c) c.checked = true; }
-
-        document.querySelectorAll('[data-set-theme]').forEach(btn => btn.addEventListener('click', () => { applyAeroTheme(btn.getAttribute('data-set-theme')); playAeroSound('chime'); }));
-        document.querySelectorAll('[data-set-wallpaper]').forEach(btn => btn.addEventListener('click', () => { applyWallpaper(btn.getAttribute('data-set-wallpaper')); playAeroSound('chime'); }));
-
-        document.getElementById('toggleBubbles')?.addEventListener('change', (e) => { document.body.classList.toggle('bubbles-off', !e.target.checked); localStorage.setItem('tuk_bubbles', e.target.checked ? 'on' : 'off'); playAeroSound('click'); });
-        document.getElementById('toggleGadgets')?.addEventListener('change', (e) => { document.body.classList.toggle('gadgets-off', !e.target.checked); localStorage.setItem('tuk_gadgets', e.target.checked ? 'on' : 'off'); playAeroSound('click'); });
-        document.getElementById('toggleSticky')?.addEventListener('change', (e) => { document.body.classList.toggle('sticky-off', !e.target.checked); localStorage.setItem('tuk_sticky', e.target.checked ? 'on' : 'off'); playAeroSound('click'); });
-        document.getElementById('toggleCrt')?.addEventListener('change', (e) => { document.body.classList.toggle('crt-enabled', e.target.checked); localStorage.setItem('tuk_crt', e.target.checked ? 'on' : 'off'); playAeroSound('click'); });
-        document.getElementById('toggleSounds')?.addEventListener('change', (e) => { soundEnabled = e.target.checked; localStorage.setItem('tuk_sound_fx', soundEnabled ? 'on' : 'off'); syncSoundUI(); if (soundEnabled) playAeroSound('chime'); });
-
-        // Persist user edits to Sticky Note & Notepad in localStorage
-        const stickyArea = document.getElementById('stickyNoteArea');
-        if (stickyArea) {
-            const savedSticky = localStorage.getItem('tuk_sticky_text');
-            if (savedSticky !== null) stickyArea.value = savedSticky;
-            stickyArea.addEventListener('input', () => { try { localStorage.setItem('tuk_sticky_text', stickyArea.value); } catch (e) {} });
-        }
-        const notepadArea = document.getElementById('notepadArea');
-        if (notepadArea) {
-            const savedNotes = localStorage.getItem('tuk_notepad_text');
-            if (savedNotes !== null) notepadArea.value = savedNotes;
-            notepadArea.addEventListener('input', () => { try { localStorage.setItem('tuk_notepad_text', notepadArea.value); } catch (e) {} });
-        }
-
-        // Interactive Poppable Bubbles
-        let poppedCount = 0;
-        document.querySelectorAll('.aero-bubble').forEach(bubble => {
-            bubble.addEventListener('click', (e) => {
-                e.stopPropagation();
-                if (bubble.classList.contains('popping')) return;
-                bubble.classList.add('popping');
-                playAeroSound('pop');
-                poppedCount++;
-                if (poppedCount === 5 || poppedCount === 15) showAeroBalloon('Bubble Popper', `Popped ${poppedCount} desktop bubbles!`);
-                setTimeout(() => bubble.classList.remove('popping'), 2800);
-            });
+        startOrbBtn?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setStartMenuOpen(!startMenu.classList.contains('open'));
         });
 
-        // =====================================================================
-        // 5. Multi-Window OS Manager, Menus, Marquee & Overlays
-        // =====================================================================
-        let topZ = 105;
-        function focusWindow(winEl) {
-            if (!winEl) return;
-            topZ++;
-            winEl.style.zIndex = String(topZ);
+        trayClockBtn?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setStartMenuOpen(false);
+            buildCalendar();
+            calendarFlyout?.classList.toggle('open');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (startMenu?.classList.contains('open') && !startMenu.contains(e.target) && !startOrbBtn?.contains(e.target)) setStartMenuOpen(false);
+            if (calendarFlyout?.classList.contains('open') && !calendarFlyout.contains(e.target) && !trayClockBtn?.contains(e.target)) calendarFlyout.classList.remove('open');
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                setStartMenuOpen(false);
+                calendarFlyout?.classList.remove('open');
+            }
+        });
+
+        function setChattyOpen(open) {
+            if (!chattyWindow) return;
+            chattyWindow.classList.toggle('is-open', open);
+            chattyTaskbarBtn?.classList.toggle('active', open);
         }
+
         function getMainWindow() { return document.querySelector('#page-wrapper .aero-win'); }
         function restoreMainWindow() {
             const win = getMainWindow();
-            if (win) { win.classList.remove('is-minimized'); focusWindow(win); }
+            if (win) win.classList.remove('is-minimized');
         }
 
-        function openOsApp(appName, allowToggle = false) {
-            const win = document.getElementById(`app-${appName}`);
-            const tab = document.querySelector(`[data-app-tab="${appName}"]`);
-            if (!win) return;
-            const alreadyOpen = win.classList.contains('is-open');
-            if (allowToggle && alreadyOpen && Number(win.style.zIndex || 0) >= topZ) {
-                closeOsApp(appName);
-                return;
-            }
-            win.classList.add('is-open');
-            focusWindow(win);
-            if (tab) { tab.hidden = false; tab.classList.add('active'); }
-            if (!alreadyOpen) playAeroSound('open');
-            if (appName === 'cmd') setTimeout(() => document.getElementById('cmdInput')?.focus(), 40);
-        }
-
-        function closeOsApp(appName) {
-            const win = document.getElementById(`app-${appName}`);
-            const tab = document.querySelector(`[data-app-tab="${appName}"]`);
-            if (win) win.classList.remove('is-open');
-            if (tab) { tab.classList.remove('active'); if (appName !== 'chatty') tab.hidden = true; }
-            playAeroSound('close');
-        }
-
+        // Smooth Titlebar Dragging (Desktop)
         function bindDraggable(winEl) {
             if (!winEl || winEl.dataset.dragBound) return;
             winEl.dataset.dragBound = 'true';
-            winEl.addEventListener('mousedown', () => focusWindow(winEl));
             const bar = winEl.querySelector('.aero-titlebar');
             if (!bar) return;
 
@@ -1066,486 +373,68 @@ Click anywhere or press any key to restart TukOS 7...</pre>
             });
             window.addEventListener('mouseup', () => { if (isDragging) { isDragging = false; winEl.style.transition = ''; } });
             bar.addEventListener('dblclick', (e) => {
-                if (e.target.closest('.aero-caption-btns') || winEl.classList.contains('os-app-win')) return;
+                if (e.target.closest('.aero-caption-btns') || winEl.id === 'chattyWindow') return;
                 winEl.classList.toggle('is-maximized');
                 winEl.dataset.dragX = '0'; winEl.dataset.dragY = '0'; winEl.style.transform = '';
-                playAeroSound('click');
             });
         }
-        document.querySelectorAll('.os-app-win').forEach(bindDraggable);
-
-        const startOrbBtn = document.getElementById('startOrbBtn');
-        const startMenu = document.getElementById('startMenu');
-        const startSearchInput = document.getElementById('startSearchInput');
-        const calendarFlyout = document.getElementById('calendarFlyout');
-        const trayClockBtn = document.getElementById('trayClockBtn');
-        const desktopCtxMenu = document.getElementById('desktopCtxMenu');
-        const winLockScreen = document.getElementById('winLockScreen');
-        const bsodScreen = document.getElementById('bsodScreen');
-
-        function setStartMenuOpen(open) {
-            if (!startMenu || !startOrbBtn) return;
-            startMenu.classList.toggle('open', open);
-            startOrbBtn.classList.toggle('active', open);
-            startOrbBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-            if (open) {
-                calendarFlyout?.classList.remove('open');
-                desktopCtxMenu?.classList.remove('open');
-                playAeroSound('click');
-                if (startSearchInput) { startSearchInput.value = ''; filterStartMenu(''); }
-            }
-        }
-
-        function filterStartMenu(q) {
-            const query = q.trim().toLowerCase();
-            document.querySelectorAll('#startItemsList .start-item').forEach(item => {
-                const hay = ((item.getAttribute('data-search') || '') + ' ' + (item.textContent || '')).toLowerCase();
-                item.style.display = (!query || hay.includes(query)) ? 'flex' : 'none';
-            });
-        }
-
-        startSearchInput?.addEventListener('input', (e) => filterStartMenu(e.target.value));
-        startSearchInput?.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                const firstVisible = Array.from(document.querySelectorAll('#startItemsList .start-item')).find(el => el.style.display !== 'none');
-                if (firstVisible) firstVisible.click();
-            }
-        });
-        startOrbBtn?.addEventListener('click', (e) => { e.stopPropagation(); setStartMenuOpen(!startMenu.classList.contains('open')); });
-        trayClockBtn?.addEventListener('click', (e) => {
-            e.stopPropagation();
-            setStartMenuOpen(false);
-            desktopCtxMenu?.classList.remove('open');
-            buildCalendar();
-            calendarFlyout?.classList.toggle('open');
-            playAeroSound('click');
-        });
-
-        const showDesktopSliver = document.getElementById('showDesktopSliver');
-        showDesktopSliver?.addEventListener('mouseenter', () => document.body.classList.add('aero-peek'));
-        showDesktopSliver?.addEventListener('mouseleave', () => document.body.classList.remove('aero-peek'));
-
-        document.addEventListener('contextmenu', (e) => {
-            if (e.target.closest('.aero-win, .win-taskbar, .start-menu, .desktop-gadget, .sticky-note-widget, .calendar-flyout, input, textarea, a')) return;
-            e.preventDefault();
-            setStartMenuOpen(false);
-            calendarFlyout?.classList.remove('open');
-            if (!desktopCtxMenu) return;
-            desktopCtxMenu.classList.add('open');
-            const mw = desktopCtxMenu.offsetWidth || 210, mh = desktopCtxMenu.offsetHeight || 240;
-            desktopCtxMenu.style.left = `${Math.max(8, Math.min(e.clientX, window.innerWidth - mw - 10))}px`;
-            desktopCtxMenu.style.top = `${Math.max(8, Math.min(e.clientY, window.innerHeight - mh - 50))}px`;
-        });
-
-        // Desktop Marquee Box
-        const marqueeEl = document.getElementById('desktopMarquee');
-        let marqueeActive = false, mqX = 0, mqY = 0;
-        document.addEventListener('mousedown', (e) => {
-            if (e.button !== 0 || window.innerWidth <= 1020) return;
-            if (e.target.closest('.aero-win, .desktop-icon, .desktop-gadget, .sticky-note-widget, .win-taskbar, .start-menu, .desktop-ctx-menu, .calendar-flyout, .aero-bubble')) return;
-            document.querySelectorAll('.desktop-icon.selected').forEach(ic => ic.classList.remove('selected'));
-            marqueeActive = true; mqX = e.clientX; mqY = e.clientY;
-            if (marqueeEl) { marqueeEl.style.left = `${mqX}px`; marqueeEl.style.top = `${mqY}px`; marqueeEl.style.width = '0px'; marqueeEl.style.height = '0px'; marqueeEl.style.display = 'block'; }
-        });
-        window.addEventListener('mousemove', (e) => {
-            if (!marqueeActive || !marqueeEl) return;
-            const x1 = Math.min(mqX, e.clientX), y1 = Math.min(mqY, e.clientY);
-            const w = Math.abs(e.clientX - mqX), h = Math.abs(e.clientY - mqY);
-            marqueeEl.style.left = `${x1}px`; marqueeEl.style.top = `${y1}px`; marqueeEl.style.width = `${w}px`; marqueeEl.style.height = `${h}px`;
-            const box = { left: x1, top: y1, right: x1 + w, bottom: y1 + h };
-            document.querySelectorAll('.desktop-icon').forEach(icon => {
-                const r = icon.getBoundingClientRect();
-                icon.classList.toggle('selected', !(r.right < box.left || r.left > box.right || r.bottom < box.top || r.top > box.bottom));
-            });
-        });
-        window.addEventListener('mouseup', () => { if (marqueeActive) { marqueeActive = false; if (marqueeEl) marqueeEl.style.display = 'none'; } });
+        if (chattyWindow) bindDraggable(chattyWindow);
 
         document.addEventListener('click', (e) => {
-            if (startMenu?.classList.contains('open') && !startMenu.contains(e.target) && !startOrbBtn?.contains(e.target)) setStartMenuOpen(false);
-            if (calendarFlyout?.classList.contains('open') && !calendarFlyout.contains(e.target) && !trayClockBtn?.contains(e.target)) calendarFlyout.classList.remove('open');
-            if (desktopCtxMenu?.classList.contains('open') && !desktopCtxMenu.contains(e.target)) desktopCtxMenu.classList.remove('open');
-        });
-
-        function unlockAllOverlays() {
-            if (winLockScreen?.classList.contains('open')) { winLockScreen.classList.remove('open'); playAeroSound('login'); }
-            if (bsodScreen?.classList.contains('open')) { bsodScreen.classList.remove('open'); playAeroSound('login'); showAeroBalloon('TukOS 7 Recovered', 'System restarted cleanly.'); }
-        }
-        winLockScreen?.addEventListener('click', unlockAllOverlays);
-        bsodScreen?.addEventListener('click', unlockAllOverlays);
-        document.addEventListener('keydown', (e) => {
-            if (winLockScreen?.classList.contains('open') || bsodScreen?.classList.contains('open')) { unlockAllOverlays(); return; }
-            if (e.key === 'Escape') { setStartMenuOpen(false); calendarFlyout?.classList.remove('open'); desktopCtxMenu?.classList.remove('open'); }
-        });
-
-        document.addEventListener('click', (e) => {
-            const openAppEl = e.target.closest('[data-open-app]');
-            if (openAppEl) {
-                e.preventDefault();
-                setStartMenuOpen(false);
-                desktopCtxMenu?.classList.remove('open');
-                openOsApp(openAppEl.getAttribute('data-open-app'), openAppEl.hasAttribute('data-app-tab'));
-                return;
-            }
-            const closeAppEl = e.target.closest('[data-close-app]');
-            if (closeAppEl) { e.preventDefault(); closeOsApp(closeAppEl.getAttribute('data-close-app')); return; }
-            const ctxNav = e.target.closest('[data-ctx-nav]');
-            if (ctxNav) { e.preventDefault(); desktopCtxMenu?.classList.remove('open'); navigateTo(ctxNav.getAttribute('data-ctx-nav'), true); return; }
-
             const actionEl = e.target.closest('[data-action]');
             if (!actionEl) return;
             const act = actionEl.getAttribute('data-action');
-            desktopCtxMenu?.classList.remove('open');
 
-            if (act === 'copy-email') { e.preventDefault(); setStartMenuOpen(false); copyTukEmail(actionEl.classList.contains('copy-btn') ? actionEl : null); }
-            else if (act === 'minimize-win' || act === 'close-win') {
+            if (act === 'open-chatty') {
+                e.preventDefault();
+                setStartMenuOpen(false);
+                setChattyOpen(true);
+            } else if (act === 'toggle-chatty') {
+                e.preventDefault();
+                setStartMenuOpen(false);
+                setChattyOpen(!chattyWindow?.classList.contains('is-open'));
+            } else if (act === 'close-chatty') {
+                e.preventDefault();
+                setChattyOpen(false);
+            } else if (act === 'copy-email') {
+                e.preventDefault();
+                setStartMenuOpen(false);
+                copyTukEmail(actionEl.classList.contains('copy-btn') ? actionEl : null);
+            } else if (act === 'minimize-win') {
                 e.preventDefault();
                 const win = getMainWindow();
-                if (win) { win.classList.remove('is-maximized'); win.classList.add('is-minimized'); playAeroSound('close'); }
+                if (win) {
+                    win.classList.remove('is-maximized');
+                    win.classList.add('is-minimized');
+                    showAeroBalloon('Window minimized', 'Click About Tuk or Roles in the taskbar to reopen.');
+                }
+            } else if (act === 'close-win') {
+                e.preventDefault();
+                const cur = normalizeRoute(window.location.pathname);
+                if (cur === '/roles') {
+                    navigateTo('/', true);
+                } else {
+                    const win = getMainWindow();
+                    if (win) {
+                        win.classList.remove('is-maximized');
+                        win.classList.add('is-minimized');
+                        showAeroBalloon('Window closed', 'Click About Tuk in the taskbar to reopen.');
+                    }
+                }
             } else if (act === 'maximize-win') {
                 e.preventDefault();
                 const win = getMainWindow();
-                if (win) { win.classList.remove('is-minimized'); win.classList.toggle('is-maximized'); win.dataset.dragX = '0'; win.dataset.dragY = '0'; win.style.transform = ''; playAeroSound('click'); }
-            } else if (act === 'show-desktop') {
-                e.preventDefault();
-                document.body.classList.remove('aero-peek');
-                setStartMenuOpen(false);
-                const win = getMainWindow();
-                const openApps = Array.from(document.querySelectorAll('.os-app-win.is-open'));
-                const anyVisible = (win && !win.classList.contains('is-minimized')) || openApps.length > 0;
-                if (anyVisible) { if (win) win.classList.add('is-minimized'); openApps.forEach(a => closeOsApp(a.getAttribute('data-app'))); }
-                else restoreMainWindow();
-                playAeroSound('click');
-            } else if (act === 'toggle-sound') {
-                e.preventDefault();
-                soundEnabled = !soundEnabled;
-                localStorage.setItem('tuk_sound_fx', soundEnabled ? 'on' : 'off');
-                syncSoundUI();
-                if (soundEnabled) playAeroSound('chime');
-                showAeroBalloon('Audio Settings', soundEnabled ? 'Windows Sound FX enabled' : 'Windows Sound FX muted');
-            } else if (act === 'refresh-desktop') {
-                e.preventDefault();
-                const icons = document.getElementById('desktopIcons');
-                if (icons) { icons.classList.remove('refresh-blink'); void icons.offsetWidth; icons.classList.add('refresh-blink'); }
-                playAeroSound('click');
-            } else if (act === 'lock-pc') { e.preventDefault(); setStartMenuOpen(false); playAeroSound('close'); winLockScreen?.classList.add('open'); }
-            else if (act === 'restart-pc') { e.preventDefault(); setStartMenuOpen(false); playAeroSound('login'); runBootSplash(true); }
-            else if (act === 'trigger-bsod') { e.preventDefault(); playAeroSound('error'); bsodScreen?.classList.add('open'); }
-        });
-
-        // =====================================================================
-        // 6. Recycle Bin Logic
-        // =====================================================================
-        const DEFAULT_TRASH = [
-            { name: 'spam_bot_99.ban', loc: 'C:\\Twitch\\Bans', size: '4 KB' },
-            { name: 'follow_bot_raid_2025.log', loc: 'C:\\Twitch\\Logs', size: '182 KB' },
-            { name: 'old_dark_theme_v1.css', loc: 'C:\\tuk7.xyz', size: '24 KB' },
-            { name: 'unverified_scam_link.exe', loc: 'C:\\Mod\\Quarantine', size: '16 KB' },
-            { name: 'copypasta_wall.txt', loc: 'C:\\Chatty\\Timeout', size: '12 KB' }
-        ];
-        let trashItems = localStorage.getItem('tuk_trash_empty') === '1' ? [] : [...DEFAULT_TRASH];
-
-        function renderRecycleBin() {
-            const list = document.getElementById('recycleList');
-            const st = document.getElementById('recycleStatusCount');
-            const badge = document.getElementById('recycleBadgeCount');
-            if (!list) return;
-            list.textContent = '';
-            if (trashItems.length === 0) {
-                const empty = document.createElement('div');
-                empty.style.cssText = 'padding:38px 12px;text-align:center;color:#5c748c;font-size:12px;';
-                empty.textContent = 'The Recycle Bin is empty.';
-                list.appendChild(empty);
-            } else {
-                trashItems.forEach(item => {
-                    const row = document.createElement('div');
-                    row.className = 'recycle-row';
-                    row.innerHTML = `<span class="recycle-row-name">${item.name}</span><span class="recycle-row-loc">${item.loc}</span><span class="recycle-row-size">${item.size}</span>`;
-                    list.appendChild(row);
-                });
-            }
-            if (st) st.textContent = `${trashItems.length} ${trashItems.length === 1 ? 'item' : 'items'}`;
-            if (badge) {
-                badge.textContent = String(trashItems.length);
-                badge.style.display = trashItems.length > 0 ? 'inline-block' : 'none';
-            }
-        }
-        renderRecycleBin();
-
-        document.getElementById('emptyRecycleBtn')?.addEventListener('click', () => {
-            if (trashItems.length === 0) return;
-            trashItems = [];
-            localStorage.setItem('tuk_trash_empty', '1');
-            renderRecycleBin();
-            playAeroSound('trash');
-            showAeroBalloon('Recycle Bin', 'Cleared all deleted items.');
-        });
-        document.getElementById('restoreRecycleBtn')?.addEventListener('click', () => {
-            trashItems = [...DEFAULT_TRASH];
-            localStorage.removeItem('tuk_trash_empty');
-            renderRecycleBin();
-            playAeroSound('chime');
-        });
-
-        // =====================================================================
-        // 7. Playable Windows 7 Minesweeper (9x9, 10 Mines)
-        // =====================================================================
-        const minesGridEl = document.getElementById('minesGrid');
-        const minesLeftLcd = document.getElementById('minesLeftLcd');
-        const minesTimerLcd = document.getElementById('minesTimerLcd');
-        const minesStatusText = document.getElementById('minesStatusText');
-        const M_SIZE = 9, M_TOTAL = 10;
-        let mBoard = [], mOver = false, mStarted = false, mTimer = null, mSecs = 0;
-
-        function initMinesweeper() {
-            if (!minesGridEl) return;
-            clearInterval(mTimer);
-            mOver = false; mStarted = false; mSecs = 0;
-            if (minesTimerLcd) minesTimerLcd.textContent = '000';
-            if (minesLeftLcd) minesLeftLcd.textContent = String(M_TOTAL).padStart(3, '0');
-            if (minesStatusText) minesStatusText.textContent = 'Left-click reveal \u00b7 Right-click flag';
-
-            mBoard = Array.from({ length: M_SIZE * M_SIZE }, () => ({ mine: false, rev: false, flag: false, count: 0 }));
-            let placed = 0;
-            while (placed < M_TOTAL) {
-                const idx = Math.floor(Math.random() * mBoard.length);
-                if (!mBoard[idx].mine) { mBoard[idx].mine = true; placed++; }
-            }
-            for (let i = 0; i < mBoard.length; i++) {
-                if (mBoard[i].mine) continue;
-                const r = Math.floor(i / M_SIZE), c = i % M_SIZE;
-                let cnt = 0;
-                for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
-                    const nr = r + dr, nc = c + dc;
-                    if (nr >= 0 && nr < M_SIZE && nc >= 0 && nc < M_SIZE && mBoard[nr * M_SIZE + nc].mine) cnt++;
-                }
-                mBoard[i].count = cnt;
-            }
-            renderMinesBoard();
-        }
-
-        function startMinesTimer() {
-            if (mStarted) return;
-            mStarted = true;
-            mTimer = setInterval(() => {
-                mSecs = Math.min(999, mSecs + 1);
-                if (minesTimerLcd) minesTimerLcd.textContent = String(mSecs).padStart(3, '0');
-            }, 1000);
-        }
-
-        function revealCell(idx) {
-            if (mOver) return;
-            const cell = mBoard[idx];
-            if (!cell || cell.rev || cell.flag) return;
-            startMinesTimer();
-            cell.rev = true;
-            if (cell.mine) {
-                mOver = true;
-                clearInterval(mTimer);
-                mBoard.forEach(b => { if (b.mine) b.rev = true; });
-                if (minesStatusText) minesStatusText.textContent = 'Boom! Click New Game to try again.';
-                playAeroSound('error');
-                renderMinesBoard(idx);
-                return;
-            }
-            if (cell.count === 0) {
-                const r = Math.floor(idx / M_SIZE), c = idx % M_SIZE;
-                for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
-                    const nr = r + dr, nc = c + dc;
-                    if (nr >= 0 && nr < M_SIZE && nc >= 0 && nc < M_SIZE) revealCell(nr * M_SIZE + nc);
+                if (win) {
+                    win.classList.remove('is-minimized');
+                    win.classList.toggle('is-maximized');
+                    win.dataset.dragX = '0'; winElReset(win);
                 }
             }
-            const unrevSafe = mBoard.filter(b => !b.mine && !b.rev).length;
-            if (unrevSafe === 0) {
-                mOver = true;
-                clearInterval(mTimer);
-                if (minesStatusText) minesStatusText.textContent = `You won in ${mSecs}s!`;
-                playAeroSound('login');
-            } else {
-                playAeroSound('click');
-            }
-            renderMinesBoard();
-        }
-
-        function renderMinesBoard(boomIdx = -1) {
-            if (!minesGridEl) return;
-            minesGridEl.textContent = '';
-            const flags = mBoard.filter(b => b.flag).length;
-            if (minesLeftLcd) minesLeftLcd.textContent = String(Math.max(0, M_TOTAL - flags)).padStart(3, '0');
-            mBoard.forEach((cell, idx) => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'mine-cell' + (cell.rev ? ' revealed' : '') + (idx === boomIdx ? ' mine-boom' : '');
-                if (cell.rev) {
-                    if (cell.mine) btn.textContent = '\u2739';
-                    else if (cell.count > 0) { btn.textContent = String(cell.count); btn.classList.add(`mine-c${Math.min(5, cell.count)}`); }
-                } else if (cell.flag) {
-                    btn.textContent = '\u2691';
-                }
-                btn.addEventListener('click', () => revealCell(idx));
-                btn.addEventListener('contextmenu', (e) => {
-                    e.preventDefault();
-                    if (mOver || cell.rev) return;
-                    cell.flag = !cell.flag;
-                    playAeroSound('click');
-                    renderMinesBoard();
-                });
-                minesGridEl.appendChild(btn);
-            });
-        }
-
-        initMinesweeper();
-        document.getElementById('minesResetBtn')?.addEventListener('click', () => { playAeroSound('click'); initMinesweeper(); });
-
-        // =====================================================================
-        // 8. Interactive Command Prompt (cmd.exe)
-        // =====================================================================
-        function escHtml(s) { return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-        const cmdOutput = document.getElementById('cmdOutput');
-        const cmdScreen = document.getElementById('cmdScreen');
-        const cmdHistory = [];
-        let cmdHistIdx = -1;
-        window.__tukLiveList = [];
-
-        function cmdPrint(html) {
-            if (!cmdOutput) return;
-            const line = document.createElement('div');
-            line.innerHTML = html;
-            cmdOutput.appendChild(line);
-            if (cmdScreen) cmdScreen.scrollTop = cmdScreen.scrollHeight;
-        }
-
-        if (cmdOutput && !cmdOutput.dataset.init) {
-            cmdOutput.dataset.init = 'true';
-            cmdPrint('<span class="cmd-cyan">Microsoft Windows [Version 6.1.7601 - TukOS 7 Ultimate]</span>');
-            cmdPrint('<span class="cmd-muted">Type "help" for commands, or try "neofetch".</span>\n');
-        }
-        cmdScreen?.addEventListener('click', () => document.getElementById('cmdInput')?.focus());
-
-        document.getElementById('cmdInput')?.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowUp' && cmdHistory.length > 0) { e.preventDefault(); cmdHistIdx = Math.max(0, cmdHistIdx - 1); e.target.value = cmdHistory[cmdHistIdx] || ''; }
-            else if (e.key === 'ArrowDown' && cmdHistory.length > 0) { e.preventDefault(); cmdHistIdx = Math.min(cmdHistory.length, cmdHistIdx + 1); e.target.value = cmdHistory[cmdHistIdx] || ''; }
         });
 
-        document.getElementById('cmdForm')?.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const input = document.getElementById('cmdInput');
-            const raw = (input?.value || '').trim();
-            if (!raw) return;
-            input.value = '';
-            cmdHistory.push(raw);
-            cmdHistIdx = cmdHistory.length;
-            cmdPrint(`<span class="cmd-cyan">C:\\Users\\Tuk&gt;</span> ${escHtml(raw)}`);
-            playAeroSound('click');
+        function winElReset(win) { win.dataset.dragX = '0'; win.dataset.dragY = '0'; win.style.transform = ''; }
 
-            const parts = raw.split(/\s+/);
-            const cmd = parts[0].toLowerCase();
-            const arg = (parts[1] || '').toLowerCase();
-
-            if (cmd === 'help') {
-                cmdPrint('<span class="cmd-green">Available commands:</span>');
-                cmdPrint('  neofetch        - System specs &amp; ASCII badge');
-                cmdPrint('  whoami          - About Tuk');
-                cmdPrint('  stats           - Reach &amp; live count');
-                cmdPrint('  live            - Currently live modded channels');
-                cmdPrint('  theme &lt;name&gt;    - classic|sky|emerald|graphite|violet|ruby');
-                cmdPrint('  wallpaper &lt;id&gt;  - hills|aurora|teal2000|midnight');
-                cmdPrint('  minesweeper     - Play Minesweeper');
-                cmdPrint('  computer        - Open Computer');
-                cmdPrint('  paint / chatty  - Open apps');
-                cmdPrint('  contact / cls / bsod');
-            } else if (cmd === 'cls' || cmd === 'clear') { cmdOutput.textContent = ''; }
-            else if (cmd === 'whoami') cmdPrint('<span class="cmd-green">tuk7</span> &mdash; Twitch Moderator &amp; Event Coordinator (150+ streamers, 15.4M+ reach)');
-            else if (cmd === 'stats') {
-                const liveNow = document.getElementById('globalLiveCount')?.textContent || '0';
-                const totalCh = document.getElementById('desktopRolesBadge')?.textContent || '161';
-                cmdPrint(`  Channels tracked : <span class="cmd-cyan">${totalCh}</span> (150+ streamers)`);
-                cmdPrint(`  Combined reach   : <span class="cmd-green">15.4M+</span> Twitch followers`);
-                cmdPrint(`  Currently live   : <span class="cmd-pink">${liveNow}</span> streams online`);
-            } else if (cmd === 'live') {
-                if (window.__tukLiveList.length > 0) {
-                    cmdPrint(`<span class="cmd-green">${window.__tukLiveList.length} channels live right now:</span>`);
-                    window.__tukLiveList.slice(0, 10).forEach(item => {
-                        cmdPrint(`  <span class="cmd-pink">[LIVE]</span> ${escHtml(item.displayName)} &mdash; ${escHtml(item.game || 'Twitch')} (${formatViewers(item.viewers || 0)} viewers)`);
-                    });
-                } else {
-                    const liveNow = document.getElementById('globalLiveCount')?.textContent || '0';
-                    cmdPrint(`<span class="cmd-yellow">${liveNow} live detected.</span> Open Roles Explorer for full details.`);
-                }
-            } else if (cmd === 'neofetch') {
-                const theme = localStorage.getItem('tuk_aero_theme_v2') || 'classic';
-                cmdPrint(
-`<span class="cmd-green">      .-""""-.      </span>  <span class="cmd-cyan">tuk@tuk7.xyz</span>
-<span class="cmd-green">     /  o  o  \\     </span>  ----------------
-<span class="cmd-green">    |   \\__/   |    </span>  <span class="cmd-yellow">OS:</span> TukOS 7 Ultimate (Build 7601)
-<span class="cmd-green">   _\\__________/_   </span>  <span class="cmd-yellow">Glass:</span> ${escHtml(theme)}
-<span class="cmd-green">  /___/======\\___\\  </span>  <span class="cmd-yellow">Client:</span> Chatty
-<span class="cmd-cyan">      ~~~~~~~~      </span>  <span class="cmd-yellow">Reach:</span> 150+ Channels / 15.4M+ Followers`
-                );
-            } else if (cmd === 'theme') {
-                if (['classic', 'sky', 'emerald', 'graphite', 'violet', 'ruby'].includes(arg)) { applyAeroTheme(arg); playAeroSound('chime'); cmdPrint(`<span class="cmd-green">Applied glass theme:</span> ${arg}`); }
-                else cmdPrint('<span class="cmd-yellow">Usage:</span> theme classic | sky | emerald | graphite | violet | ruby');
-            } else if (cmd === 'wallpaper') {
-                if (['hills', 'aurora', 'teal2000', 'midnight'].includes(arg)) { applyWallpaper(arg); playAeroSound('chime'); cmdPrint(`<span class="cmd-green">Applied wallpaper:</span> ${arg}`); }
-                else cmdPrint('<span class="cmd-yellow">Usage:</span> wallpaper hills | aurora | teal2000 | midnight');
-            } else if (cmd === 'minesweeper' || cmd === 'mines') { openOsApp('mines'); cmdPrint('<span class="cmd-green">Launched Minesweeper.</span>'); }
-            else if (cmd === 'computer') { openOsApp('computer'); cmdPrint('<span class="cmd-green">Opened Computer.</span>'); }
-            else if (cmd === 'chatty') { openOsApp('chatty'); cmdPrint('<span class="cmd-green">Opened Chatty.</span>'); }
-            else if (cmd === 'paint') { openOsApp('paint'); cmdPrint('<span class="cmd-green">Launched Paint.</span>'); }
-            else if (cmd === 'contact') { copyTukEmail(); cmdPrint('<span class="cmd-green">Copied tukk@tuta.io to clipboard.</span>'); }
-            else if (cmd === 'bsod') { playAeroSound('error'); bsodScreen?.classList.add('open'); }
-            else cmdPrint(`<span class="cmd-muted">'${escHtml(cmd)}' is not recognized. Type "help".</span>`);
-        });
-
-        // =====================================================================
-        // 9. MS Paint Canvas
-        // =====================================================================
-        const paintCanvas = document.getElementById('paintCanvas');
-        if (paintCanvas) {
-            const pCtx = paintCanvas.getContext('2d');
-            pCtx.fillStyle = '#ffffff';
-            pCtx.fillRect(0, 0, paintCanvas.width, paintCanvas.height);
-            let painting = false, paintColor = '#0ea5e9', paintSize = 5;
-
-            function getPaintPos(ev) {
-                const rect = paintCanvas.getBoundingClientRect();
-                const cx = ev.touches ? ev.touches[0].clientX : ev.clientX;
-                const cy = ev.touches ? ev.touches[0].clientY : ev.clientY;
-                return { x: (cx - rect.left) * (paintCanvas.width / rect.width), y: (cy - rect.top) * (paintCanvas.height / rect.height) };
-            }
-            function startDraw(ev) { painting = true; const p = getPaintPos(ev); pCtx.beginPath(); pCtx.moveTo(p.x, p.y); }
-            function moveDraw(ev) {
-                if (!painting) return;
-                ev.preventDefault();
-                const p = getPaintPos(ev);
-                pCtx.lineTo(p.x, p.y); pCtx.strokeStyle = paintColor; pCtx.lineWidth = paintSize; pCtx.lineCap = 'round'; pCtx.lineJoin = 'round'; pCtx.stroke();
-            }
-            function endDraw() { painting = false; pCtx.closePath(); }
-            paintCanvas.addEventListener('mousedown', startDraw);
-            paintCanvas.addEventListener('mousemove', moveDraw);
-            window.addEventListener('mouseup', endDraw);
-            paintCanvas.addEventListener('touchstart', startDraw, { passive: false });
-            paintCanvas.addEventListener('touchmove', moveDraw, { passive: false });
-            paintCanvas.addEventListener('touchend', endDraw);
-
-            document.querySelectorAll('#paintColors .paint-swatch').forEach(sw => {
-                sw.addEventListener('click', () => {
-                    document.querySelectorAll('#paintColors .paint-swatch').forEach(s => s.classList.remove('active'));
-                    sw.classList.add('active');
-                    paintColor = sw.getAttribute('data-color') || '#0ea5e9';
-                    playAeroSound('click');
-                });
-            });
-            document.getElementById('paintSize')?.addEventListener('input', (e) => { paintSize = parseInt(e.target.value, 10) || 5; });
-            document.getElementById('paintClearBtn')?.addEventListener('click', () => { pCtx.fillStyle = '#ffffff'; pCtx.fillRect(0, 0, paintCanvas.width, paintCanvas.height); playAeroSound('click'); });
-            document.getElementById('paintSaveBtn')?.addEventListener('click', () => {
-                const a = document.createElement('a'); a.download = 'tuk7-paint.png'; a.href = paintCanvas.toDataURL('image/png'); a.click();
-                playAeroSound('chime'); showAeroBalloon('Saved drawing', 'tuk7-paint.png');
-            });
-        }
-
-        // =====================================================================
-        // 10. Twitch & roles.tv Live Sync + Roles Explorer
-        // =====================================================================
+        // Twitch & roles.tv Live Sync
         const VERIFIED_BADGE_URL = 'https://static-cdn.jtvnw.net/badges/v1/d12a2e27-16f6-41d0-ab77-b780518f00a3/2';
         const TWITCH_GQL_URL = 'https://gql.twitch.tv/gql';
         const TWITCH_CLIENT_ID = 'kimne78kx3ncx6brgo4mv6wki5h1ko';
@@ -1554,9 +443,7 @@ Click anywhere or press any key to restart TukOS 7...</pre>
         function formatViewers(num) { return num >= 1000 ? (num / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : num.toString(); }
         function setGlobalLiveCount(count) {
             const el = document.getElementById('globalLiveCount');
-            const gEl = document.getElementById('gadgetLiveCount');
             if (el) el.textContent = String(count);
-            if (gEl) gEl.textContent = String(count);
         }
         function setCardHeading(h3, displayName, isPartner) {
             if (!h3) return;
@@ -1657,23 +544,20 @@ Click anywhere or press any key to restart TukOS 7...</pre>
                 const mods = await fetchRolesTvMods();
                 if (!Array.isArray(mods) || mods.length === 0) return;
                 const logins = mods.map(m => m.login.toLowerCase());
-                let liveCount = 0; const liveList = []; const chunkPromises = [];
+                let liveCount = 0; const chunkPromises = [];
                 for (let i = 0; i < logins.length; i += 80) {
                     const chunk = logins.slice(i, i + 80);
                     chunkPromises.push(
                         fetch(TWITCH_GQL_URL, {
                             method: 'POST',
                             headers: { 'Client-ID': TWITCH_CLIENT_ID, 'Content-Type': 'application/json' },
-                            body: JSON.stringify([{ operationName: 'CountLiveStreams', query: 'query CountLiveStreams($logins: [String!]) { users(logins: $logins) { login displayName stream { id viewersCount game { name } } } }', variables: { logins: chunk } }])
+                            body: JSON.stringify([{ operationName: 'CountLiveStreams', query: 'query CountLiveStreams($logins: [String!]) { users(logins: $logins) { login stream { id } } }', variables: { logins: chunk } }])
                         }).then(r => r.ok ? r.json() : null).then(data => {
-                            (data?.[0]?.data?.users || []).forEach(u => {
-                                if (u && u.stream) { liveCount++; liveList.push({ displayName: u.displayName || u.login, viewers: u.stream.viewersCount || 0, game: u.stream.game?.name || 'Twitch' }); }
-                            });
+                            (data?.[0]?.data?.users || []).forEach(u => { if (u && u.stream) liveCount++; });
                         }).catch(() => {})
                     );
                 }
                 await Promise.all(chunkPromises);
-                window.__tukLiveList = liveList.sort((a, b) => b.viewers - a.viewers);
                 setGlobalLiveCount(liveCount);
                 try { const prev = JSON.parse(localStorage.getItem(summaryKey) || '{}'); localStorage.setItem(summaryKey, JSON.stringify({ ...prev, ts: Date.now(), liveCount })); } catch (e) {}
             }
@@ -1759,12 +643,11 @@ Click anywhere or press any key to restart TukOS 7...</pre>
                 document.querySelectorAll('[data-sort-mode]').forEach(btn => btn.addEventListener('click', () => {
                     sortMode = btn.getAttribute('data-sort-mode') || 'followers';
                     document.querySelectorAll('[data-sort-mode]').forEach(b => b.classList.toggle('active-toggle', b === btn));
-                    sortCardsInDom(); playAeroSound('click');
+                    sortCardsInDom();
                 }));
                 document.querySelectorAll('[data-view-mode]').forEach(btn => btn.addEventListener('click', () => {
                     streamersGrid.classList.toggle('list-view', btn.getAttribute('data-view-mode') === 'list');
                     document.querySelectorAll('[data-view-mode]').forEach(b => b.classList.toggle('active-toggle', b === btn));
-                    playAeroSound('click');
                 }));
                 document.getElementById('crumbResetRoles')?.addEventListener('click', () => { if (searchInput) { searchInput.value = ''; syncClearBtn(); } setActiveFilter('all'); });
 
@@ -1775,10 +658,9 @@ Click anywhere or press any key to restart TukOS 7...</pre>
 
                 function renderSpotlight(entries) {
                     latestLiveEntries = entries;
-                    window.__tukLiveList = [...entries].sort((a, b) => b.viewers - a.viewers);
                     if (!spotlightGrid || !spotlightPanel) return;
                     spotlightGrid.textContent = '';
-                    window.__tukLiveList.slice(0, 3).forEach(item => {
+                    [...entries].sort((a, b) => b.viewers - a.viewers).slice(0, 3).forEach(item => {
                         const a = document.createElement('a');
                         a.href = `https://twitch.tv/${item.login}`; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'spotlight-card';
                         const av = document.createElement('img'); av.src = item.avatar; av.alt = item.displayName; av.className = 'spotlight-avatar';
@@ -1819,7 +701,7 @@ Click anywhere or press any key to restart TukOS 7...</pre>
                     setActiveFilter(nextFilter === 'toggle-live' ? (activeFilter === 'live' ? 'all' : 'live') : nextFilter);
                     document.querySelector('.explorer-content')?.scrollTo({ top: 0, behavior: 'smooth' });
                 };
-                filterTabs.forEach(tab => tab.addEventListener('click', () => { setActiveFilter(tab.getAttribute('data-filter') || 'all'); playAeroSound('click'); }));
+                filterTabs.forEach(tab => tab.addEventListener('click', () => setActiveFilter(tab.getAttribute('data-filter') || 'all')));
                 spotlightAllBtn?.addEventListener('click', () => setActiveFilter('live'));
 
                 function syncClearBtn() { if (clearSearchBtn && searchInput) clearSearchBtn.hidden = searchInput.value.length === 0; }
@@ -1952,9 +834,7 @@ Click anywhere or press any key to restart TukOS 7...</pre>
             }
         }
 
-        // =====================================================================
-        // 11. Smooth OS Window Router
-        // =====================================================================
+        // Smooth Window Router (Instant Switching Between About Tuk & Roles Explorer)
         const pageCache = {}; let isNavigating = false;
         function normalizeRoute(pathname) { return pathname.split('?')[0].replace(/\/index\.html$/, '').replace(/\/+$/, '') || '/'; }
 
@@ -1975,7 +855,6 @@ Click anywhere or press any key to restart TukOS 7...</pre>
         async function navigateTo(targetPath, pushState = true) {
             setStartMenuOpen(false);
             calendarFlyout?.classList.remove('open');
-            desktopCtxMenu?.classList.remove('open');
             const targetRoute = normalizeRoute(targetPath), currentRoute = normalizeRoute(window.location.pathname);
             const queryStr = targetPath.includes('?') ? targetPath.split('?')[1] : '';
             const filterParam = new URLSearchParams(queryStr).get('filter');
@@ -1983,28 +862,21 @@ Click anywhere or press any key to restart TukOS 7...</pre>
             if (targetRoute === currentRoute && pushState) {
                 restoreMainWindow();
                 if (targetRoute === '/roles' && filterParam && window.__setRolesFilter) window.__setRolesFilter(filterParam === 'live' ? 'toggle-live' : filterParam);
-                playAeroSound('click');
                 return;
             }
             if (isNavigating) return;
             isNavigating = true;
-            playAeroSound('open');
             document.querySelectorAll('.taskbar-apps a.taskbar-tab').forEach(tab => tab.classList.toggle('active', normalizeRoute(tab.getAttribute('href') || '') === targetRoute));
 
             const wrapper = document.getElementById('page-wrapper');
             if (!wrapper) { window.location.href = targetPath; return; }
             try {
-                wrapper.classList.add('page-leave');
-                const [pageData] = await Promise.all([fetchPageData(targetRoute), new Promise(r => setTimeout(r, 110))]);
+                const pageData = await fetchPageData(targetRoute);
                 if (pushState) history.pushState({ route: targetRoute }, pageData.title, queryStr ? `${targetRoute}?${queryStr}` : targetRoute);
                 document.title = pageData.title;
                 window.scrollTo({ top: 0, behavior: 'instant' });
                 wrapper.innerHTML = pageData.content;
-                wrapper.classList.remove('page-leave');
-                wrapper.classList.add('page-enter');
                 initPageFeatures(filterParam);
-                void wrapper.offsetWidth;
-                wrapper.classList.remove('page-enter');
                 isNavigating = false;
             } catch (e) { window.location.href = targetPath; }
         }
