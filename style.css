@@ -1865,6 +1865,188 @@ body.is-desktop-selecting { user-select: none !important; -webkit-user-select: n
 .dp-copy-btn:hover { background: #43464e; border-color: #5c606c; }
 
 /* ==========================================================================
+   Windows 7 Aero Floating Twitch Channel Preview Window
+   ========================================================================== */
+.floating-twitch-win {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -52%);
+    width: min(444px, calc(100vw - 24px));
+    max-width: none;
+    z-index: 345;
+    display: none;
+}
+
+.floating-twitch-win.is-open { display: flex; }
+
+.twitch-preview-shell {
+    background: #0e0e10;
+    color: #efeff1;
+    overflow: hidden;
+    border-radius: 2px;
+}
+
+.tp-banner {
+    height: 82px;
+    padding: 10px 12px;
+    background-color: #4c1d95;
+    background-image:
+        linear-gradient(180deg, rgba(14, 14, 16, 0.45) 0%, rgba(14, 14, 16, 0.22) 55%, rgba(14, 14, 16, 0.72) 100%),
+        url('https://static-cdn.jtvnw.net/jtv_user_pictures/3d1bf9d5-4c48-4282-96d5-37a930875065-profile_banner-480.png');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    position: relative;
+}
+
+.tp-status-pill {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #dedee3;
+    background: rgba(14, 14, 16, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 2px 8px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.tp-status-pill.is-live {
+    color: #ffffff;
+    background: #eb0400;
+    border-color: #ff6b6b;
+    box-shadow: 0 0 10px rgba(235, 4, 0, 0.55);
+}
+
+.tp-status-dot { width: 6px; height: 6px; border-radius: 50%; background: #8e8e98; }
+.tp-status-pill.is-live .tp-status-dot { background: #ffffff; }
+
+.tp-content { padding: 0 16px 16px; }
+
+.tp-header-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 2;
+}
+
+.tp-avatar {
+    width: 68px;
+    height: 68px;
+    margin-top: -28px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #18181b;
+    border: 4px solid #0e0e10;
+    box-shadow: 0 0 0 2px #9146ff, 0 4px 14px rgba(0, 0, 0, 0.52);
+    flex-shrink: 0;
+}
+
+.tp-avatar.is-live { box-shadow: 0 0 0 2px #eb0400, 0 4px 14px rgba(0, 0, 0, 0.52); }
+
+.tp-title-col { padding-top: 6px; min-width: 0; }
+
+.tp-name-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.tp-display-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+.tp-verified-icon { width: 15px; height: 15px; flex-shrink: 0; }
+
+.tp-partner-badge {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #e9d5ff;
+    background: rgba(145, 70, 255, 0.25);
+    border: 1px solid rgba(168, 85, 247, 0.55);
+    border-radius: 4px;
+    padding: 1px 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.tp-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    font-size: 12px;
+    color: #adadb8;
+    font-variant-numeric: tabular-nums;
+}
+
+.tp-meta-row strong { color: #efeff1; }
+
+.tp-bio-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 6px;
+    background: #18181b;
+    border: 1px solid #2c2c32;
+    margin-bottom: 11px;
+}
+
+.tp-bio-text {
+    font-size: 12.5px;
+    color: #efeff1;
+    line-height: 1.35;
+}
+
+.tp-live-box {
+    display: none;
+    padding: 8px 11px;
+    border-radius: 6px;
+    background: rgba(235, 4, 0, 0.14);
+    border: 1px solid rgba(235, 4, 0, 0.45);
+    margin-bottom: 11px;
+}
+
+.tp-live-box.show { display: block; }
+.tp-live-title { font-size: 12px; font-weight: 700; color: #ffffff; margin-bottom: 2px; }
+.tp-live-game { font-size: 11px; color: #fca5a5; font-weight: 600; }
+
+.tp-open-btn {
+    height: 36px;
+    border-radius: 4px;
+    border: 1px solid #6b21a8;
+    background: linear-gradient(180deg, #a970ff 0%, #9146ff 55%, #772ce8 100%);
+    color: #ffffff;
+    font-family: var(--win-font);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 8px rgba(0, 0, 0, 0.32);
+    cursor: pointer;
+}
+
+.tp-open-btn:hover {
+    background: linear-gradient(180deg, #b884ff 0%, #9f5aff 55%, #843cf2 100%);
+}
+
+/* ==========================================================================
    404 Error Dialog
    ========================================================================== */
 .error-dialog-body { padding: 26px 24px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; background: #ffffff; }
