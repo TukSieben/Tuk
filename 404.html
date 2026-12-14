@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#104e8b">
     <link rel="icon" href="/tukL.png" type="image/png">
     <link rel="preload" href="/aero-bg.webp" as="image" type="image/webp">
-    <link rel="stylesheet" href="/style.css?v=216">
+    <link rel="stylesheet" href="/style.css?v=217">
 </head>
 <body>
     <div class="aero-bg" aria-hidden="true"></div>
@@ -1759,7 +1759,7 @@
         if (chattyWindow) bindDraggable(chattyWindow);
 
         // =====================================================================
-        // WINDOWS 7 DESKTOP BLUE DRAG-SELECT BOX & FREELY DRAGGABLE APPS
+        // WINDOWS 7 DESKTOP BLUE DRAG-SELECT BOX & SNAP-TO-GRID APPS
         // =====================================================================
         (function initDesktopIconsAndMarquee() {
             const iconContainer = document.getElementById('desktopIcons');
@@ -1768,13 +1768,54 @@
 
             const icons = Array.from(iconContainer.querySelectorAll('.desktop-icon'));
             const POS_KEY = 'tuk_win7_icon_pos_v1';
-            const DEFAULTS = {
-                about: { x: 14, y: 16 },
-                roles: { x: 14, y: 102 },
-                chatty: { x: 14, y: 188 },
-                twitch: { x: 14, y: 274 },
-                discord: { x: 14, y: 360 }
+            const GRID_X0 = 14;
+            const GRID_Y0 = 16;
+            const CELL_W = 88;
+            const CELL_H = 86;
+            const DEFAULT_CELLS = {
+                about: { col: 0, row: 0 },
+                roles: { col: 0, row: 1 },
+                chatty: { col: 0, row: 2 },
+                twitch: { col: 0, row: 3 },
+                discord: { col: 0, row: 4 }
             };
+
+            function getGridBounds() {
+                const cols = Math.max(1, Math.floor((window.innerWidth - GRID_X0 - 8) / CELL_W));
+                const rows = Math.max(1, Math.floor((window.innerHeight - 44 - GRID_Y0 - 8) / CELL_H));
+                return { cols, rows };
+            }
+
+            function cellToPos(col, row) {
+                return { x: GRID_X0 + col * CELL_W, y: GRID_Y0 + row * CELL_H };
+            }
+
+            function posToCell(x, y) {
+                return {
+                    col: Math.round((x - GRID_X0) / CELL_W),
+                    row: Math.round((y - GRID_Y0) / CELL_H)
+                };
+            }
+
+            function findNearestFreeCell(targetCol, targetRow, occupied) {
+                const { cols, rows } = getGridBounds();
+                const tc = Math.min(cols - 1, Math.max(0, targetCol));
+                const tr = Math.min(rows - 1, Math.max(0, targetRow));
+                if (!occupied.has(`${tc},${tr}`)) return { col: tc, row: tr };
+                let best = null;
+                let bestDist = Infinity;
+                for (let c = 0; c < cols; c++) {
+                    for (let r = 0; r < rows; r++) {
+                        if (occupied.has(`${c},${r}`)) continue;
+                        const d = (c - tc) * (c - tc) + (r - tr) * (r - tr);
+                        if (d < bestDist) {
+                            bestDist = d;
+                            best = { col: c, row: r };
+                        }
+                    }
+                }
+                return best || { col: tc, row: tr };
+            }
 
             function clampIconPos(el, x, y) {
                 const w = el.offsetWidth || 78;
@@ -1795,18 +1836,37 @@
                 el.dataset.posY = String(p.y);
             }
 
+            function setIconCell(el, col, row, animate = false) {
+                const p = cellToPos(col, row);
+                if (animate) {
+                    el.classList.add('is-snapping');
+                    setTimeout(() => el.classList.remove('is-snapping'), 170);
+                }
+                el.style.left = `${p.x}px`;
+                el.style.top = `${p.y}px`;
+                el.dataset.posX = String(p.x);
+                el.dataset.posY = String(p.y);
+                el.dataset.gridCol = String(col);
+                el.dataset.gridRow = String(row);
+            }
+
             function loadIconPositions() {
                 let saved = {};
                 try { saved = JSON.parse(localStorage.getItem(POS_KEY) || '{}') || {}; } catch (e) {}
+                const occupied = new Set();
                 icons.forEach((el, idx) => {
                     const id = el.getAttribute('data-icon-id') || String(idx);
-                    const def = DEFAULTS[id] || { x: 14, y: 16 + idx * 86 };
+                    const def = DEFAULT_CELLS[id] || { col: 0, row: idx };
                     const p = saved[id];
-                    if (p && typeof p.x === 'number' && typeof p.y === 'number') {
-                        setIconPos(el, p.x, p.y);
-                    } else {
-                        setIconPos(el, def.x, def.y);
+                    let target = def;
+                    if (p && typeof p.col === 'number' && typeof p.row === 'number') {
+                        target = { col: p.col, row: p.row };
+                    } else if (p && typeof p.x === 'number' && typeof p.y === 'number') {
+                        target = posToCell(p.x, p.y);
                     }
+                    const free = findNearestFreeCell(target.col, target.row, occupied);
+                    occupied.add(`${free.col},${free.row}`);
+                    setIconCell(el, free.col, free.row, false);
                 });
             }
 
@@ -1814,7 +1874,14 @@
                 const out = {};
                 icons.forEach(el => {
                     const id = el.getAttribute('data-icon-id');
-                    if (id) out[id] = { x: parseFloat(el.dataset.posX || '14'), y: parseFloat(el.dataset.posY || '16') };
+                    if (id) {
+                        out[id] = {
+                            col: parseInt(el.dataset.gridCol || '0', 10),
+                            row: parseInt(el.dataset.gridRow || '0', 10),
+                            x: parseFloat(el.dataset.posX || '14'),
+                            y: parseFloat(el.dataset.posY || '16')
+                        };
+                    }
                 });
                 try { localStorage.setItem(POS_KEY, JSON.stringify(out)); } catch (e) {}
             }
@@ -1826,8 +1893,13 @@
             loadIconPositions();
             window.addEventListener('resize', () => {
                 if (window.innerWidth <= 1020) return;
+                const occupied = new Set();
                 icons.forEach(el => {
-                    setIconPos(el, parseFloat(el.dataset.posX || '14'), parseFloat(el.dataset.posY || '16'));
+                    const tc = parseInt(el.dataset.gridCol || '0', 10);
+                    const tr = parseInt(el.dataset.gridRow || '0', 10);
+                    const free = findNearestFreeCell(tc, tr, occupied);
+                    occupied.add(`${free.col},${free.row}`);
+                    setIconCell(el, free.col, free.row, false);
                 });
             });
 
@@ -1945,6 +2017,21 @@
                     dragState.items.forEach(item => item.el.classList.remove('is-dragging'));
                     document.body.classList.remove('is-desktop-selecting');
                     if (wasMoved) {
+                        const movingSet = new Set(dragState.items.map(it => it.el));
+                        const occupied = new Set();
+                        icons.forEach(ic => {
+                            if (!movingSet.has(ic)) {
+                                occupied.add(`${ic.dataset.gridCol || '0'},${ic.dataset.gridRow || '0'}`);
+                            }
+                        });
+                        dragState.items.forEach(item => {
+                            const curX = parseFloat(item.el.dataset.posX || '14');
+                            const curY = parseFloat(item.el.dataset.posY || '16');
+                            const target = posToCell(curX, curY);
+                            const free = findNearestFreeCell(target.col, target.row, occupied);
+                            occupied.add(`${free.col},${free.row}`);
+                            setIconCell(item.el, free.col, free.row, true);
+                        });
                         suppressIconClickUntil = performance.now() + 260;
                         saveIconPositions();
                         playAeroSound('tab');
