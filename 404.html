@@ -5,20 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>404 | Tuk</title>
     <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#28a9f0">
+    <meta name="theme-color" content="#104e8b">
     <link rel="icon" href="/tukL.png" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="preload" href="/aero-bg.webp" as="image" type="image/webp">
-    <link rel="stylesheet" href="/style.css?v=204">
+    <link rel="stylesheet" href="/style.css?v=206">
 </head>
 <body>
+    <!-- Optional Fast Windows 7 Welcome Boot Splash (Once per session or via Restart) -->
+    <div class="win-boot-screen" id="winBootScreen" aria-hidden="true">
+        <div class="boot-welcome-row">
+            <div class="boot-spinner"></div>
+            <span class="boot-welcome-text">Welcome</span>
+        </div>
+        <span class="boot-edition-tag">TukOS 7 Ultimate</span>
+    </div>
+
     <div class="aero-bg" aria-hidden="true"></div>
+    <div class="monitor-vignette" aria-hidden="true"></div>
     <div class="crt-overlay" aria-hidden="true"></div>
     <div class="desktop-marquee" id="desktopMarquee" aria-hidden="true"></div>
 
-    <!-- Clickable Poppable Frutiger Aero Water Bubbles -->
+    <!-- Clickable Poppable Frutiger Aero Water Bubbles (Behind Windows) -->
     <div class="aero-bubbles" aria-hidden="true">
         <span class="aero-bubble b1" title="Pop!"></span>
         <span class="aero-bubble b2" title="Pop!"></span>
@@ -27,17 +34,23 @@
         <span class="aero-bubble b5" title="Pop!"></span>
     </div>
 
-    <!-- Classic Left-Side Windows 7 Desktop Icons -->
+    <!-- Authentic Windows 7 Desktop Icons (Left Column) -->
     <aside class="desktop-icons" id="desktopIcons" aria-label="Desktop shortcuts">
+        <button type="button" class="desktop-icon" data-open-app="computer">
+            <span class="desktop-icon-art icon-computer">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </span>
+            <span>Computer</span>
+        </button>
         <a href="/" class="desktop-icon" data-open-win="home">
             <span class="desktop-icon-art icon-about">
                 <img src="/tukL.png" alt="">
             </span>
-            <span>About Tuk</span>
+            <span>Tuk</span>
         </a>
         <a href="/roles" class="desktop-icon" data-open-win="roles">
             <span class="desktop-icon-art icon-roles">
-                <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
                 <span class="desktop-icon-badge" id="desktopRolesBadge">161</span>
             </span>
             <span>Roles</span>
@@ -48,33 +61,33 @@
             </span>
             <span>Chatty</span>
         </button>
+        <button type="button" class="desktop-icon" data-open-app="mines">
+            <span class="desktop-icon-art icon-mines">
+                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5" fill="currentColor"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="7.1" y2="7.1"/><line x1="16.9" y1="16.9" x2="19.1" y2="19.1"/><line x1="19.1" y1="4.9" x2="16.9" y2="7.1"/><line x1="7.1" y1="16.9" x2="4.9" y2="19.1"/></svg>
+            </span>
+            <span>Minesweeper</span>
+        </button>
         <button type="button" class="desktop-icon" data-open-app="cmd">
             <span class="desktop-icon-art icon-cmd">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
             </span>
-            <span>Terminal</span>
+            <span>cmd.exe</span>
         </button>
         <button type="button" class="desktop-icon" data-open-app="paint">
             <span class="desktop-icon-art icon-paint">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 0 0 20 2.5 2.5 0 0 0 2.5-2.5c0-.6-.2-1.1-.6-1.5-.4-.4-.6-.9-.6-1.5a2.5 2.5 0 0 1 2.5-2.5H18a4 4 0 0 0 4-4c0-4.4-4.5-8-10-8z"/><circle cx="7.5" cy="10.5" r="1.2" fill="currentColor"/><circle cx="11.5" cy="7.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="9.5" r="1.2" fill="currentColor"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 0 0 20 2.5 2.5 0 0 0 2.5-2.5c0-.6-.2-1.1-.6-1.5-.4-.4-.6-.9-.6-1.5a2.5 2.5 0 0 1 2.5-2.5H18a4 4 0 0 0 4-4c0-4.4-4.5-8-10-8z"/><circle cx="7.5" cy="10.5" r="1.2" fill="currentColor"/><circle cx="11.5" cy="7.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="9.5" r="1.2" fill="currentColor"/></svg>
             </span>
             <span>Paint</span>
         </button>
-        <button type="button" class="desktop-icon" data-open-app="personalize">
-            <span class="desktop-icon-art icon-personalize">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4"/><path d="M12 12L5.6 18.4"/></svg>
-            </span>
-            <span>Personalize</span>
-        </button>
         <button type="button" class="desktop-icon" data-open-app="notepad">
             <span class="desktop-icon-art icon-notepad">
-                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
             </span>
             <span>readme.txt</span>
         </button>
     </aside>
 
-    <!-- Windows 7 Right-Side Desktop Gadgets (Analog Clock + Live Gauge / Aero Synth Radio) -->
+    <!-- Windows 7 Right-Side Desktop Gadgets + Editable Sticky Note -->
     <aside class="desktop-gadgets" id="desktopGadgets" aria-label="Desktop gadgets">
         <div class="desktop-gadget clock-gadget" title="Windows 7 Clock Gadget">
             <svg class="analog-clock-svg" viewBox="0 0 120 120" aria-label="Analog clock">
@@ -126,7 +139,7 @@
             </div>
             <div class="radio-controls">
                 <button type="button" class="radio-play-btn" id="radioPlayBtn" title="Play Frutiger Aero Synth Radio" aria-label="Play Aero Radio">
-                    <svg id="radioPlayIcon" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    <svg id="radioPlayIcon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
                 </button>
                 <div class="radio-track-info">
                     <span class="radio-track-name" id="radioTrackName">Aero Chill FM</span>
@@ -135,7 +148,30 @@
             </div>
             <input type="range" class="radio-vol-slider" id="radioVolSlider" min="0" max="100" value="35" aria-label="Radio volume">
         </div>
+
+        <!-- Classic Windows 7 Yellow Sticky Note -->
+        <div class="sticky-note-widget" id="stickyNoteWidget" aria-label="Sticky Note">
+            <div class="sticky-note-bar">
+                <span>Sticky Note</span>
+                <span>Tuk's PC</span>
+            </div>
+            <textarea class="sticky-note-area" id="stickyNoteArea" aria-label="Desktop sticky note">- 150+ channels
+- tukk@tuta.io
+- right-click desktop
+- play Minesweeper!</textarea>
+        </div>
     </aside>
+
+    <!-- Classic Bottom-Right Recycle Bin Shortcut -->
+    <div class="desktop-recycle-corner">
+        <button type="button" class="desktop-icon" data-open-app="recycle" id="recycleDesktopBtn">
+            <span class="desktop-icon-art icon-recycle">
+                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                <span class="desktop-icon-badge" id="recycleBadgeCount">5</span>
+            </span>
+            <span>Recycle Bin</span>
+        </button>
+    </div>
 
     <div id="page-wrapper" class="page-wrapper">
         <main class="desktop-stage">
@@ -143,7 +179,7 @@
                 <div class="aero-titlebar">
                     <div class="aero-titlebar-left">
                         <img src="/tukL.png" alt="" class="aero-title-icon">
-                        <span class="aero-title-text">tuk7.xyz &mdash; Error 404</span>
+                        <span class="aero-title-text">Windows Explorer &mdash; Location Not Available</span>
                     </div>
                 <div class="aero-caption-btns">
                     <button type="button" class="win-cap-btn" data-action="minimize-win" title="Minimize" aria-label="Minimize">
@@ -160,24 +196,17 @@
                 <div class="aero-win-client">
                     <div class="error-dialog-body">
                         <div class="error-aero-orb" aria-hidden="true">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                         </div>
                         <h1 class="not-found-code">404</h1>
-                        <h2 class="not-found-title">Page not found</h2>
+                        <h2 class="not-found-title">Location is not available</h2>
                         <p class="not-found-desc">
-                            The path you requested could not be located on TukOS 7.
+                            The path you requested could not be found on TukOS 7. Check the spelling or return to Desktop.
                         </p>
                         <div class="cta-group" style="justify-content:center;">
-                            <a href="/" class="btn btn-primary">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-                                <span>Back to Home</span>
-                            </a>
-                            <a href="/roles" class="btn btn-secondary">
-                                <span>Open Roles</span>
-                            </a>
-                            <button type="button" class="btn btn-secondary" data-action="trigger-bsod">
-                                <span>Blue Screen</span>
-                            </button>
+                            <a href="/" class="btn btn-primary"><span>Back to Home</span></a>
+                            <a href="/roles" class="btn btn-secondary"><span>Open Roles</span></a>
+                            <button type="button" class="btn btn-secondary" data-action="trigger-bsod"><span>Blue Screen</span></button>
                         </div>
                     </div>
                 </div>
@@ -185,7 +214,129 @@
         </main>
     </div>
 
-    <!-- Floating App 1: Clean Chatty Info Window -->
+    <!-- Floating App 1: My Computer (Drives C: D: E: F:) -->
+    <div class="aero-win os-app-win floating-computer-win" id="app-computer" data-app="computer" role="dialog" aria-label="Computer">
+        <div class="aero-titlebar">
+            <div class="aero-titlebar-left">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0c4a8a" stroke-width="2.1"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                <span class="aero-title-text">Computer</span>
+            </div>
+            <div class="aero-caption-btns">
+                <button type="button" class="win-cap-btn close-btn" data-close-app="computer" aria-label="Close Computer">
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="1.5" y1="1.5" x2="8.5" y2="8.5"/><line x1="8.5" y1="1.5" x2="1.5" y2="8.5"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="aero-win-client">
+            <div class="win-commandbar">
+                <div class="win-cmd-group">
+                    <button type="button" class="win-cmd-btn" data-open-app="personalize">System properties</button>
+                    <a href="/roles" class="win-cmd-btn">Open Roles</a>
+                    <button type="button" class="win-cmd-btn" data-open-app="recycle">Recycle Bin</button>
+                </div>
+            </div>
+            <div class="computer-drives-body">
+                <div class="win7-section-head">
+                    <span class="win7-section-title">Hard Disk Drives (4)</span>
+                    <span class="win7-section-line"></span>
+                </div>
+                <div class="drives-grid">
+                    <a href="/" class="drive-tile">
+                        <span class="drive-icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="15" x2="10" y2="15"/></svg></span>
+                        <span class="drive-info">
+                            <span class="drive-name">TukOS 7 (C:)</span>
+                            <span class="drive-bar-track"><span class="drive-bar-fill" style="width:62%;"></span></span>
+                            <span class="drive-meta">148 GB free of 384 GB</span>
+                        </span>
+                    </a>
+                    <a href="/roles" class="drive-tile">
+                        <span class="drive-icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="15" x2="10" y2="15"/></svg></span>
+                        <span class="drive-info">
+                            <span class="drive-name">Twitch Roles (D:)</span>
+                            <span class="drive-bar-track"><span class="drive-bar-fill" style="width:84%;"></span></span>
+                            <span class="drive-meta">150+ channels &middot; 15.4M+ reach</span>
+                        </span>
+                    </a>
+                    <button type="button" class="drive-tile" data-open-app="chatty">
+                        <span class="drive-icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="15" x2="10" y2="15"/></svg></span>
+                        <span class="drive-info">
+                            <span class="drive-name">Chatty Client (E:)</span>
+                            <span class="drive-bar-track"><span class="drive-bar-fill" style="width:38%;"></span></span>
+                            <span class="drive-meta">Zero-lag mod setup</span>
+                        </span>
+                    </button>
+                    <button type="button" class="drive-tile" data-open-app="mines">
+                        <span class="drive-icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="15" x2="10" y2="15"/></svg></span>
+                        <span class="drive-info">
+                            <span class="drive-name">Games &amp; Tools (F:)</span>
+                            <span class="drive-bar-track"><span class="drive-bar-fill full-warn" style="width:91%;"></span></span>
+                            <span class="drive-meta">Minesweeper, Paint, cmd.exe</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+            <div class="win-statusbar">
+                <span>4 items</span>
+                <span>TukOS 7 Ultimate (Build 7601)</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating App 2: Recycle Bin -->
+    <div class="aero-win os-app-win floating-recycle-win" id="app-recycle" data-app="recycle" role="dialog" aria-label="Recycle Bin">
+        <div class="aero-titlebar">
+            <div class="aero-titlebar-left">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16446b" stroke-width="2.1"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                <span class="aero-title-text">Recycle Bin</span>
+            </div>
+            <div class="aero-caption-btns">
+                <button type="button" class="win-cap-btn close-btn" data-close-app="recycle" aria-label="Close Recycle Bin">
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="1.5" y1="1.5" x2="8.5" y2="8.5"/><line x1="8.5" y1="1.5" x2="1.5" y2="8.5"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="aero-win-client">
+            <div class="win-commandbar">
+                <div class="win-cmd-group">
+                    <button type="button" class="win-cmd-btn primary-cmd" id="emptyRecycleBtn">Empty the Recycle Bin</button>
+                    <button type="button" class="win-cmd-btn" id="restoreRecycleBtn">Restore items</button>
+                </div>
+            </div>
+            <div class="recycle-list" id="recycleList"></div>
+            <div class="win-statusbar">
+                <span id="recycleStatusCount">5 items</span>
+                <span>Twitch Mod Cleanup</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating App 3: Playable Windows 7 Minesweeper -->
+    <div class="aero-win os-app-win floating-mines-win" id="app-mines" data-app="mines" role="dialog" aria-label="Minesweeper">
+        <div class="aero-titlebar">
+            <div class="aero-titlebar-left">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+                <span class="aero-title-text">Minesweeper</span>
+            </div>
+            <div class="aero-caption-btns">
+                <button type="button" class="win-cap-btn close-btn" data-close-app="mines" aria-label="Close Minesweeper">
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="1.5" y1="1.5" x2="8.5" y2="8.5"/><line x1="8.5" y1="1.5" x2="1.5" y2="8.5"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="aero-win-client">
+            <div class="mines-body">
+                <div class="mines-hud">
+                    <div class="mines-lcd" id="minesLeftLcd" title="Mines remaining">010</div>
+                    <button type="button" class="mines-reset-btn" id="minesResetBtn">New Game</button>
+                    <div class="mines-lcd" id="minesTimerLcd" title="Elapsed seconds">000</div>
+                </div>
+                <div class="mines-grid" id="minesGrid"></div>
+                <span class="mines-hint" id="minesStatusText">Left-click reveal &middot; Right-click flag</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating App 4: Clean Chatty Info Window (NO fake chat input!) -->
     <div class="aero-win os-app-win floating-chatty-win" id="app-chatty" data-app="chatty" role="dialog" aria-label="Chatty">
         <div class="aero-titlebar">
             <div class="aero-titlebar-left">
@@ -203,7 +354,7 @@
                 <div>
                     <h3>I use <span class="chatty-highlight">Chatty</span> <img src="/32.png" alt="" class="chatty-inline-icon"></h3>
                     <p>My go-to Twitch client for moderating fast-moving chats cleanly with zero lag and custom highlights.</p>
-                    <a href="https://chatty.github.io/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:7px 15px;font-size:0.8rem;">
+                    <a href="https://chatty.github.io/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
                         <span>Visit chatty.github.io</span>
                     </a>
                 </div>
@@ -215,11 +366,11 @@
         </div>
     </div>
 
-    <!-- Floating App 2: TukOS Command Prompt (cmd.exe) -->
+    <!-- Floating App 5: TukOS Command Prompt (cmd.exe) -->
     <div class="aero-win os-app-win floating-cmd-win" id="app-cmd" data-app="cmd" role="dialog" aria-label="Command Prompt">
         <div class="aero-titlebar">
             <div class="aero-titlebar-left">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
                 <span class="aero-title-text">C:\Windows\system32\cmd.exe</span>
             </div>
             <div class="aero-caption-btns">
@@ -239,12 +390,12 @@
         </div>
     </div>
 
-    <!-- Floating App 3: Mini Aero Paint -->
+    <!-- Floating App 6: MS Paint -->
     <div class="aero-win os-app-win floating-paint-win" id="app-paint" data-app="paint" role="dialog" aria-label="Paint">
         <div class="aero-titlebar">
             <div class="aero-titlebar-left">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#db2777" stroke-width="2.2"><path d="M12 2a10 10 0 0 0 0 20 2.5 2.5 0 0 0 2.5-2.5c0-.6-.2-1.1-.6-1.5-.4-.4-.6-.9-.6-1.5a2.5 2.5 0 0 1 2.5-2.5H18a4 4 0 0 0 4-4c0-4.4-4.5-8-10-8z"/></svg>
-                <span class="aero-title-text">untitled.png &mdash; Aero Paint</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#db2777" stroke-width="2.2"><path d="M12 2a10 10 0 0 0 0 20 2.5 2.5 0 0 0 2.5-2.5c0-.6-.2-1.1-.6-1.5-.4-.4-.6-.9-.6-1.5a2.5 2.5 0 0 1 2.5-2.5H18a4 4 0 0 0 4-4c0-4.4-4.5-8-10-8z"/></svg>
+                <span class="aero-title-text">untitled.png &mdash; Paint</span>
             </div>
             <div class="aero-caption-btns">
                 <button type="button" class="win-cap-btn close-btn" data-close-app="paint" aria-label="Close Paint">
@@ -264,23 +415,23 @@
                     <button type="button" class="paint-swatch" data-color="#ffffff" style="background:#ffffff;" title="Eraser"></button>
                 </div>
                 <div class="win-cmd-group">
-                    <input type="range" id="paintSize" min="2" max="24" value="5" style="width:68px;accent-color:#0ea5e9;" title="Brush size">
+                    <input type="range" id="paintSize" min="2" max="24" value="5" style="width:64px;accent-color:#0284c7;" title="Brush size">
                     <button type="button" class="win-cmd-btn" id="paintClearBtn">Clear</button>
                     <button type="button" class="win-cmd-btn primary-cmd" id="paintSaveBtn">Save PNG</button>
                 </div>
             </div>
             <div class="paint-canvas-wrap">
-                <canvas id="paintCanvas" width="484" height="260"></canvas>
+                <canvas id="paintCanvas" width="484" height="256"></canvas>
             </div>
         </div>
     </div>
 
-    <!-- Floating App 4: Windows 7 Personalize (Aero Glass Color & Effects) -->
+    <!-- Floating App 7: Windows 7 Personalize (Wallpapers + Glass Color + Effects) -->
     <div class="aero-win os-app-win floating-personalize-win" id="app-personalize" data-app="personalize" role="dialog" aria-label="Personalize">
         <div class="aero-titlebar">
             <div class="aero-titlebar-left">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4"/></svg>
-                <span class="aero-title-text">Personalization &mdash; Window Color &amp; Effects</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4"/></svg>
+                <span class="aero-title-text">Control Panel &mdash; Personalization</span>
             </div>
             <div class="aero-caption-btns">
                 <button type="button" class="win-cap-btn close-btn" data-close-app="personalize" aria-label="Close Personalize">
@@ -291,46 +442,44 @@
         <div class="aero-win-client">
             <div class="personalize-body">
                 <div>
-                    <div class="personalize-section-title">Aero Glass Tint</div>
-                    <div class="theme-swatches-grid" id="themeSwatchesGrid">
-                        <button type="button" class="theme-swatch-btn active" data-set-theme="sky"><span class="theme-chip" style="background:linear-gradient(135deg,#8ae9ff,#0d8fd4);"></span>Sky</button>
-                        <button type="button" class="theme-swatch-btn" data-set-theme="emerald"><span class="theme-chip" style="background:linear-gradient(135deg,#9cf6b6,#159947);"></span>Emerald</button>
-                        <button type="button" class="theme-swatch-btn" data-set-theme="twilight"><span class="theme-chip" style="background:linear-gradient(135deg,#8ab4f8,#153e8a);"></span>Twilight</button>
-                        <button type="button" class="theme-swatch-btn" data-set-theme="violet"><span class="theme-chip" style="background:linear-gradient(135deg,#d8b4fe,#6d28d9);"></span>Violet</button>
-                        <button type="button" class="theme-swatch-btn" data-set-theme="ruby"><span class="theme-chip" style="background:linear-gradient(135deg,#fda4af,#be123c);"></span>Ruby</button>
-                        <button type="button" class="theme-swatch-btn" data-set-theme="frost"><span class="theme-chip" style="background:linear-gradient(135deg,#ffffff,#94b8d4);"></span>Frost</button>
+                    <div class="personalize-section-title">Desktop Background</div>
+                    <div class="wallpaper-grid">
+                        <button type="button" class="theme-swatch-btn active" data-set-wallpaper="hills"><span class="theme-chip" style="background:linear-gradient(180deg,#28a9f0 55%,#5cc44c 100%);"></span>Frutiger Hills</button>
+                        <button type="button" class="theme-swatch-btn" data-set-wallpaper="aurora"><span class="theme-chip" style="background:linear-gradient(135deg,#073366,#1396b8,#3ee8a8);"></span>Win7 Aurora</button>
+                        <button type="button" class="theme-swatch-btn" data-set-wallpaper="teal2000"><span class="theme-chip" style="background:#007777;"></span>Classic 2000 Teal</button>
+                        <button type="button" class="theme-swatch-btn" data-set-wallpaper="midnight"><span class="theme-chip" style="background:linear-gradient(135deg,#051126,#0e3a6e);"></span>2008 Midnight</button>
                     </div>
                 </div>
                 <div>
-                    <div class="personalize-section-title">Desktop Effects</div>
+                    <div class="personalize-section-title">Window Color (Aero Glass)</div>
+                    <div class="theme-swatches-grid">
+                        <button type="button" class="theme-swatch-btn active" data-set-theme="classic"><span class="theme-chip" style="background:linear-gradient(135deg,#94c8f2,#103868);"></span>Win7 Default</button>
+                        <button type="button" class="theme-swatch-btn" data-set-theme="sky"><span class="theme-chip" style="background:linear-gradient(135deg,#8ae9ff,#0d8fd4);"></span>Aqua Sky</button>
+                        <button type="button" class="theme-swatch-btn" data-set-theme="emerald"><span class="theme-chip" style="background:linear-gradient(135deg,#9cf6b6,#159947);"></span>Emerald</button>
+                        <button type="button" class="theme-swatch-btn" data-set-theme="graphite"><span class="theme-chip" style="background:linear-gradient(135deg,#aeb8c6,#232b38);"></span>Vista Dark</button>
+                        <button type="button" class="theme-swatch-btn" data-set-theme="violet"><span class="theme-chip" style="background:linear-gradient(135deg,#d8b4fe,#5b21b6);"></span>Twitch</button>
+                        <button type="button" class="theme-swatch-btn" data-set-theme="ruby"><span class="theme-chip" style="background:linear-gradient(135deg,#fda4af,#be123c);"></span>Ruby</button>
+                    </div>
+                </div>
+                <div>
+                    <div class="personalize-section-title">PC Display &amp; Audio</div>
                     <div class="personalize-toggles">
-                        <label class="aero-toggle-row">
-                            <span>Poppable Water Bubbles</span>
-                            <input type="checkbox" id="toggleBubbles" checked>
-                        </label>
-                        <label class="aero-toggle-row">
-                            <span>Desktop Gadgets (Wide Screens)</span>
-                            <input type="checkbox" id="toggleGadgets" checked>
-                        </label>
-                        <label class="aero-toggle-row">
-                            <span>2009 Monitor Scanlines (CRT)</span>
-                            <input type="checkbox" id="toggleCrt">
-                        </label>
-                        <label class="aero-toggle-row">
-                            <span>Aero Glass Sound Effects</span>
-                            <input type="checkbox" id="toggleSounds" checked>
-                        </label>
+                        <label class="aero-toggle-row"><span>2008 Monitor Scanlines (CRT)</span><input type="checkbox" id="toggleCrt"></label>
+                        <label class="aero-toggle-row"><span>Desktop Gadgets</span><input type="checkbox" id="toggleGadgets" checked></label>
+                        <label class="aero-toggle-row"><span>Desktop Sticky Note</span><input type="checkbox" id="toggleSticky" checked></label>
+                        <label class="aero-toggle-row"><span>Floating Water Bubbles</span><input type="checkbox" id="toggleBubbles" checked></label>
+                        <label class="aero-toggle-row"><span>Windows Aero Sound Effects</span><input type="checkbox" id="toggleSounds" checked></label>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Floating App 5: Classic Notepad (readme.txt) -->
+    <!-- Floating App 8: Classic Notepad (readme.txt) -->
     <div class="aero-win os-app-win floating-notepad-win" id="app-notepad" data-app="notepad" role="dialog" aria-label="Notepad">
         <div class="aero-titlebar">
             <div class="aero-titlebar-left">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                 <span class="aero-title-text">readme.txt &mdash; Notepad</span>
             </div>
             <div class="aero-caption-btns">
@@ -343,34 +492,35 @@
             <div class="notepad-menubar">
                 <span>File</span><span>Edit</span><span>Format</span><span>View</span><span>Help</span>
             </div>
-            <textarea class="notepad-textarea" aria-label="readme.txt contents">====================================
+            <textarea class="notepad-textarea" id="notepadArea" aria-label="readme.txt contents">====================================
   TUK7.XYZ // TukOS 7 Ultimate
 ====================================
 
-Hey! Welcome to my desktop.
+Welcome to Tuk's PC.
 
 - Twitch Moderator & Event Coordinator
 - Trusted by 150+ streamers (15.4M+ total reach)
-- Daily driver: Chatty IRC + custom bot setups
+- Daily driver: Chatty + custom bot setups
 - Contact: tukk@tuta.io
 
-[Fun things to try on this PC]
-* Right-click anywhere on the wallpaper!
-* Click the floating water bubbles to pop them
-* Open Personalize to change Aero Glass colors
-* Hit play on Aero Chill FM in the right gadget
-* Hover the far-right taskbar sliver for Aero Peek
-* Open Terminal and type: neofetch, live, or bsod ;)</textarea>
+[Things on this PC]
+* Computer      -> browse drives C: D: E: F:
+* Roles         -> 161 modded channels + live tracker
+* Minesweeper   -> playable Windows 7 classic!
+* Recycle Bin   -> banned bots & deleted spam
+* Personalize   -> switch wallpapers, Aero Glass & CRT
+* cmd.exe       -> try neofetch, live, or bsod ;)</textarea>
         </div>
     </div>
     <!-- Right-Click Desktop Context Menu -->
     <div class="desktop-ctx-menu" id="desktopCtxMenu" role="menu">
+        <button type="button" class="ctx-item" data-open-app="computer"><span>Open Computer</span></button>
         <button type="button" class="ctx-item" data-ctx-nav="/roles"><span>Open Roles Explorer</span><span class="ctx-hint">161</span></button>
-        <button type="button" class="ctx-item" data-open-app="chatty"><span>Open Chatty</span></button>
-        <button type="button" class="ctx-item" data-open-app="cmd"><span>Open Terminal</span><span class="ctx-hint">cmd</span></button>
-        <button type="button" class="ctx-item" data-open-app="paint"><span>Open Aero Paint</span></button>
+        <button type="button" class="ctx-item" data-open-app="mines"><span>Play Minesweeper</span></button>
+        <button type="button" class="ctx-item" data-open-app="cmd"><span>Command Prompt</span><span class="ctx-hint">cmd</span></button>
+        <button type="button" class="ctx-item" data-open-app="paint"><span>Open Paint</span></button>
         <div class="ctx-sep"></div>
-        <button type="button" class="ctx-item" data-open-app="personalize"><span>Personalize</span><span class="ctx-hint">Glass</span></button>
+        <button type="button" class="ctx-item" data-open-app="personalize"><span>Personalize</span></button>
         <button type="button" class="ctx-item" data-action="toggle-sound"><span>Toggle Sound FX</span></button>
         <button type="button" class="ctx-item" data-action="refresh-desktop"><span>Refresh</span><span class="ctx-hint">F5</span></button>
     </div>
@@ -386,49 +536,49 @@ Hey! Welcome to my desktop.
         </div>
     </div>
 
-    <!-- Windows 7 Aero Glass Start Menu -->
+    <!-- Authentic Windows 7 Aero Glass Start Menu -->
     <div class="start-menu" id="startMenu" role="menu" aria-label="Start Menu">
         <div class="start-menu-left">
             <div class="start-items-list" id="startItemsList">
-                <a href="/" class="start-item" data-open-win="home" data-search="about tuk home profile">
+                <a href="/" class="start-item" data-open-win="home" data-search="about tuk home profile system">
                     <img src="/tukL.png" alt="">
                     <span>About Tuk</span>
                 </a>
                 <a href="/roles" class="start-item" data-open-win="roles" data-search="roles explorer channels streamers">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="#eab308"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="#eab308"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
                     <span>Roles Explorer</span>
                 </a>
-                <a href="/roles?filter=live" class="start-item" data-open-win="roles" data-search="live streams now online twitch">
-                    <span style="width:20px;display:inline-flex;justify-content:center;"><span class="live-dot-indicator"></span></span>
-                    <span>Live Streams Now</span>
-                </a>
+                <button type="button" class="start-item" data-open-app="computer" data-search="computer drives hard disk pc">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0c5aa6" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    <span>Computer</span>
+                </button>
+                <button type="button" class="start-item" data-open-app="mines" data-search="minesweeper game bombs classic">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+                    <span>Minesweeper</span>
+                </button>
                 <button type="button" class="start-item" data-open-app="chatty" data-search="chatty mod client">
                     <img src="/32.png" alt="">
                     <span>Chatty</span>
                 </button>
                 <button type="button" class="start-item" data-open-app="cmd" data-search="terminal cmd command prompt console bsod neofetch">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-                    <span>Terminal (cmd.exe)</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.4"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                    <span>Command Prompt</span>
                 </button>
                 <button type="button" class="start-item" data-open-app="paint" data-search="paint draw canvas sketch">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#db2777" stroke-width="2"><path d="M12 2a10 10 0 0 0 0 20 2.5 2.5 0 0 0 2.5-2.5c0-.6-.2-1.1-.6-1.5-.4-.4-.6-.9-.6-1.5a2.5 2.5 0 0 1 2.5-2.5H18a4 4 0 0 0 4-4c0-4.4-4.5-8-10-8z"/></svg>
-                    <span>Aero Paint</span>
-                </button>
-                <button type="button" class="start-item" data-open-app="personalize" data-search="personalize theme glass color crt bubbles">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.1"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4"/></svg>
-                    <span>Personalize Glass</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#db2777" stroke-width="2"><path d="M12 2a10 10 0 0 0 0 20 2.5 2.5 0 0 0 2.5-2.5c0-.6-.2-1.1-.6-1.5-.4-.4-.6-.9-.6-1.5a2.5 2.5 0 0 1 2.5-2.5H18a4 4 0 0 0 4-4c0-4.4-4.5-8-10-8z"/></svg>
+                    <span>Paint</span>
                 </button>
                 <button type="button" class="start-item" data-open-app="notepad" data-search="readme txt notepad notes">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                    <span>readme.txt</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span>Notepad (readme.txt)</span>
                 </button>
-                <button type="button" class="start-item" data-action="copy-email" data-search="email contact mail tukk tuta">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
-                    <!--email_off--><span>Copy tukk<span>@</span>tuta.io</span><!--/email_off-->
+                <button type="button" class="start-item" data-open-app="recycle" data-search="recycle bin trash deleted">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3b6b94" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                    <span>Recycle Bin</span>
                 </button>
             </div>
             <div class="start-search-wrap">
-                <input type="text" class="start-search-input" id="startSearchInput" placeholder="Search programs &amp; tools..." autocomplete="off">
+                <input type="text" class="start-search-input" id="startSearchInput" placeholder="Search programs and files" autocomplete="off">
             </div>
         </div>
         <div class="start-menu-right">
@@ -436,15 +586,18 @@ Hey! Welcome to my desktop.
                 <div class="start-user-avatar">
                     <img src="/tukL.png" alt="Tuk">
                 </div>
-                <span class="start-user-name">TUK</span>
+                <span class="start-user-name">Tuk</span>
                 <span class="start-user-role">TukOS 7 Ultimate</span>
             </div>
+            <button type="button" class="start-right-link" data-open-app="computer">Computer</button>
+            <button type="button" class="start-right-link" data-open-app="personalize">Control Panel</button>
+            <a href="/roles?filter=live" class="start-right-link">Live Channels</a>
             <a href="https://twitch.tv/tuk7" target="_blank" rel="noopener noreferrer" class="start-right-link">Twitch (@tuk7)</a>
-            <a href="https://x.com/tukk7_" target="_blank" rel="noopener noreferrer" class="start-right-link">X (@tukk7_)</a>
             <a href="https://discord.gg/vnYaYtHwxq" target="_blank" rel="noopener noreferrer" class="start-right-link">Discord Server</a>
-            <button type="button" class="start-right-link" data-action="show-desktop">Show Desktop</button>
+            <a href="https://x.com/tukk7_" target="_blank" rel="noopener noreferrer" class="start-right-link">X (@tukk7_)</a>
             <div class="start-power-row">
-                <button type="button" class="start-power-btn" data-action="lock-pc">Lock PC</button>
+                <button type="button" class="start-power-btn" data-action="lock-pc">Lock</button>
+                <button type="button" class="start-power-btn" data-action="restart-pc">Restart</button>
             </div>
         </div>
     </div>
@@ -455,13 +608,13 @@ Hey! Welcome to my desktop.
             <img src="/tukL.png" alt="Tuk">
         </div>
         <div class="lock-name">Tuk</div>
-        <div class="lock-hint">TukOS 7 Ultimate &middot; Click anywhere or press any key to unlock</div>
+        <div class="lock-hint">TukOS 7 Ultimate &middot; Click anywhere or press any key to log on</div>
     </div>
 
     <!-- Easter Egg BSOD Screen -->
     <div class="bsod-screen" id="bsodScreen" role="alert">
 <pre>A problem has been detected and TukOS 7 has been shut down to prevent
-excessive Frutiger Aero nostalgia overflow.
+damage to your nostalgia.
 
 DRIVER_IRQL_NOT_LESS_OR_EQUAL (TUK7_AERO_GLASS.SYS)
 
@@ -475,7 +628,7 @@ Initializing disk for crash dump ...
 Dumping physical memory to disk: 100%
 Physical memory dump complete.
 
-Click anywhere or press any key to reboot TukOS 7...</pre>
+Click anywhere or press any key to restart TukOS 7...</pre>
     </div>
 
     <!-- Tray Balloon Notification -->
@@ -483,7 +636,7 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
         <strong id="balloonTitle">Copied to clipboard</strong>
         <span id="balloonBody">tukk@tuta.io</span>
     </div>
-    <!-- Authentic Windows 7 Aero Glass Taskbar -->
+    <!-- Authentic Windows 7 Smoky Dark-Glass Taskbar -->
     <nav class="win-taskbar" aria-label="Taskbar">
         <div class="taskbar-left">
             <button type="button" class="start-orb-btn" id="startOrbBtn" aria-label="Start Menu" aria-expanded="false">
@@ -495,12 +648,24 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
                     <span>About <span class="tab-hide-sm">Tuk</span></span>
                 </a>
                 <a href="/roles" class="taskbar-tab" data-nav="roles" data-open-win="roles">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#fde047"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="#fde047"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
                     <span>Roles</span>
                 </a>
                 <button type="button" class="taskbar-tab" data-app-tab="chatty" data-open-app="chatty">
                     <img src="/32.png" alt="">
                     <span class="tab-hide-sm">Chatty</span>
+                </button>
+                <button type="button" class="taskbar-tab" data-app-tab="computer" data-open-app="computer" hidden>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#93dcff" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+                    <span class="tab-hide-sm">Computer</span>
+                </button>
+                <button type="button" class="taskbar-tab" data-app-tab="mines" data-open-app="mines" hidden>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#7dd3fc" stroke="#7dd3fc" stroke-width="2"><circle cx="12" cy="12" r="5"/></svg>
+                    <span class="tab-hide-sm">Minesweeper</span>
+                </button>
+                <button type="button" class="taskbar-tab" data-app-tab="recycle" data-open-app="recycle" hidden>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                    <span class="tab-hide-sm">Recycle Bin</span>
                 </button>
                 <button type="button" class="taskbar-tab" data-app-tab="cmd" data-open-app="cmd" hidden>
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.6"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
@@ -527,16 +692,16 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
             </a>
             <div class="tray-socials">
                 <a href="https://twitch.tv/tuk7" target="_blank" rel="noopener noreferrer" class="tray-icon-link" aria-label="Twitch">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
                 </a>
                 <a href="https://x.com/tukk7_" target="_blank" rel="noopener noreferrer" class="tray-icon-link" aria-label="X">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                 </a>
                 <a href="https://discord.gg/vnYaYtHwxq" target="_blank" rel="noopener noreferrer" class="tray-icon-link" aria-label="Discord">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
                 </a>
-                <button type="button" class="tray-icon-btn" id="soundToggleBtn" data-action="toggle-sound" title="Toggle Aero Sound FX" aria-label="Toggle Sound FX">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                <button type="button" class="tray-icon-btn" id="soundToggleBtn" data-action="toggle-sound" title="Toggle Windows Sound FX" aria-label="Toggle Sound FX">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
                 </button>
             </div>
             <button type="button" class="tray-clock" id="trayClockBtn" aria-label="Open Calendar">
@@ -548,7 +713,7 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
     </nav>
     <script>
         // =====================================================================
-        // 1. Preloader & Web Audio Synthesized Windows 7 Aero Sound FX Engine
+        // 1. Preloader, Fast Windows 7 Boot Splash & Aero Web Audio FX
         // =====================================================================
         const preloader = document.getElementById('preloader');
         let loaderTimeout = setTimeout(() => { if (preloader) preloader.classList.add('show'); }, 150);
@@ -556,9 +721,27 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
             clearTimeout(loaderTimeout);
             if (preloader) {
                 preloader.classList.remove('show');
-                setTimeout(() => { preloader.style.display = 'none'; }, 280);
+                setTimeout(() => { preloader.style.display = 'none'; }, 240);
             }
         });
+
+        const winBootScreen = document.getElementById('winBootScreen');
+        function runBootSplash(force = false) {
+            if (!winBootScreen) return;
+            if (!force && sessionStorage.getItem('tuk_booted_v2')) return;
+            sessionStorage.setItem('tuk_booted_v2', '1');
+            winBootScreen.classList.remove('fade-out');
+            winBootScreen.classList.add('active');
+            const finish = () => {
+                winBootScreen.classList.add('fade-out');
+                setTimeout(() => {
+                    winBootScreen.classList.remove('active', 'fade-out');
+                }, 460);
+            };
+            const t = setTimeout(finish, force ? 1100 : 750);
+            winBootScreen.onclick = () => { clearTimeout(t); finish(); };
+        }
+        runBootSplash(false);
 
         let audioCtx = null;
         let soundEnabled = localStorage.getItem('tuk_sound_fx') !== 'off';
@@ -572,7 +755,7 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
             return audioCtx;
         }
 
-        function playTone(freq, duration, type = 'sine', vol = 0.055, slideTo = null, delay = 0) {
+        function playTone(freq, duration, type = 'sine', vol = 0.05, slideTo = null, delay = 0) {
             if (!soundEnabled) return;
             const ctx = ensureAudio();
             if (!ctx) return;
@@ -593,24 +776,14 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
 
         function playAeroSound(kind) {
             if (!soundEnabled) return;
-            if (kind === 'click') {
-                playTone(880, 0.06, 'sine', 0.035, 1180);
-            } else if (kind === 'open') {
-                playTone(523.25, 0.14, 'sine', 0.045, null, 0);
-                playTone(783.99, 0.18, 'triangle', 0.04, null, 0.05);
-            } else if (kind === 'close') {
-                playTone(620, 0.11, 'sine', 0.035, 420);
-            } else if (kind === 'chime') {
-                playTone(587.33, 0.24, 'sine', 0.045, null, 0);
-                playTone(880, 0.28, 'sine', 0.04, null, 0.07);
-                playTone(1174.66, 0.34, 'triangle', 0.035, null, 0.14);
-            } else if (kind === 'pop') {
-                playTone(420, 0.09, 'sine', 0.06, 1280);
-            } else if (kind === 'login') {
-                [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.42, 'sine', 0.045, null, i * 0.09));
-            } else if (kind === 'error') {
-                playTone(220, 0.24, 'sawtooth', 0.035, 165);
-            }
+            if (kind === 'click') playTone(880, 0.055, 'sine', 0.032, 1180);
+            else if (kind === 'open') { playTone(523.25, 0.13, 'sine', 0.042); playTone(783.99, 0.17, 'triangle', 0.038, null, 0.05); }
+            else if (kind === 'close') playTone(620, 0.10, 'sine', 0.032, 420);
+            else if (kind === 'chime') { playTone(587.33, 0.22, 'sine', 0.042); playTone(880, 0.26, 'sine', 0.038, null, 0.07); playTone(1174.66, 0.32, 'triangle', 0.032, null, 0.14); }
+            else if (kind === 'pop') playTone(420, 0.09, 'sine', 0.055, 1280);
+            else if (kind === 'trash') { playTone(320, 0.14, 'triangle', 0.05, 110); playTone(180, 0.18, 'sine', 0.04, 80, 0.06); }
+            else if (kind === 'login') [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.42, 'sine', 0.045, null, i * 0.09));
+            else if (kind === 'error') playTone(210, 0.24, 'sawtooth', 0.035, 155);
         }
 
         function syncSoundUI() {
@@ -622,7 +795,7 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
         syncSoundUI();
 
         // =====================================================================
-        // 2. Live Clock (Taskbar + Analog Gadget + Windows 7 Calendar Flyout)
+        // 2. Live Clock, Analog Gadget & Windows 7 Calendar Flyout
         // =====================================================================
         function updateClocks() {
             const now = new Date();
@@ -640,12 +813,9 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
             const s = now.getSeconds();
             const m = now.getMinutes() + s / 60;
             const h = (now.getHours() % 12) + m / 60;
-            const hEl = document.getElementById('analogHour');
-            const mEl = document.getElementById('analogMinute');
-            const sEl = document.getElementById('analogSecond');
-            if (hEl) hEl.setAttribute('transform', `rotate(${h * 30} 60 60)`);
-            if (mEl) mEl.setAttribute('transform', `rotate(${m * 6} 60 60)`);
-            if (sEl) sEl.setAttribute('transform', `rotate(${s * 6} 60 60)`);
+            document.getElementById('analogHour')?.setAttribute('transform', `rotate(${h * 30} 60 60)`);
+            document.getElementById('analogMinute')?.setAttribute('transform', `rotate(${m * 6} 60 60)`);
+            document.getElementById('analogSecond')?.setAttribute('transform', `rotate(${s * 6} 60 60)`);
         }
         updateClocks();
         setInterval(updateClocks, 1000);
@@ -678,58 +848,46 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
         buildCalendar();
 
         // =====================================================================
-        // 3. Frutiger Aero Chill Synth Radio Gadget (Pure Web Audio API)
+        // 3. Aero Chill Synth Radio Gadget (Pure Web Audio API)
         // =====================================================================
-        let radioPlaying = false;
-        let radioTimer = null;
-        let radioVizTimer = null;
-        let radioStep = 0;
+        let radioPlaying = false, radioTimer = null, radioVizTimer = null, radioStep = 0;
         const radioChords = [
-            [261.63, 329.63, 392.00, 493.88, 587.33], // Cmaj9
-            [220.00, 261.63, 329.63, 392.00, 493.88], // Am9
-            [174.61, 220.00, 261.63, 329.63, 392.00], // Fmaj9
-            [196.00, 246.94, 293.66, 392.00, 440.00]  // G6
+            [261.63, 329.63, 392.00, 493.88, 587.33],
+            [220.00, 261.63, 329.63, 392.00, 493.88],
+            [174.61, 220.00, 261.63, 329.63, 392.00],
+            [196.00, 246.94, 293.66, 392.00, 440.00]
         ];
 
         function playRadioStep() {
             if (!radioPlaying) return;
             const ctx = ensureAudio();
             if (!ctx) return;
-            const slider = document.getElementById('radioVolSlider');
-            const vol = (parseInt(slider?.value || '35', 10) / 100) * 0.055;
+            const vol = (parseInt(document.getElementById('radioVolSlider')?.value || '35', 10) / 100) * 0.052;
             const chord = radioChords[Math.floor(radioStep / 4) % radioChords.length];
             const sub = radioStep % 4;
             const now = ctx.currentTime;
 
             if (sub === 0 && vol > 0.001) {
-                chord.slice(0, 4).forEach((freq) => {
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
+                chord.slice(0, 4).forEach(freq => {
+                    const osc = ctx.createOscillator(), gain = ctx.createGain();
                     osc.type = 'sine';
                     osc.frequency.setValueAtTime(freq, now);
                     gain.gain.setValueAtTime(0.0001, now);
                     gain.gain.linearRampToValueAtTime(vol * 0.65, now + 0.35);
                     gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.35);
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.start(now);
-                    osc.stop(now + 2.4);
+                    osc.connect(gain); gain.connect(ctx.destination);
+                    osc.start(now); osc.stop(now + 2.4);
                 });
             }
-
             if (vol > 0.001) {
-                const note = chord[(sub + 1) % chord.length] * 2;
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
+                const osc = ctx.createOscillator(), gain = ctx.createGain();
                 osc.type = 'triangle';
-                osc.frequency.setValueAtTime(note, now);
+                osc.frequency.setValueAtTime(chord[(sub + 1) % chord.length] * 2, now);
                 gain.gain.setValueAtTime(0.0001, now);
-                gain.gain.linearRampToValueAtTime(vol * 0.48, now + 0.02);
+                gain.gain.linearRampToValueAtTime(vol * 0.45, now + 0.02);
                 gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start(now);
-                osc.stop(now + 0.6);
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.start(now); osc.stop(now + 0.6);
             }
             radioStep++;
         }
@@ -741,47 +899,31 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
             const sub = document.getElementById('radioTrackSub');
             const bars = document.querySelectorAll('#radioViz .viz-bar');
             if (btn) btn.classList.toggle('playing', radioPlaying);
-            if (icon) {
-                icon.innerHTML = radioPlaying
-                    ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
-                    : '<polygon points="6 4 20 12 6 20 6 4"/>';
-            }
+            if (icon) icon.innerHTML = radioPlaying ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>' : '<polygon points="6 4 20 12 6 20 6 4"/>';
             if (sub) sub.textContent = radioPlaying ? 'Playing 2008 Synth' : 'Click play';
-
-            clearInterval(radioTimer);
-            clearInterval(radioVizTimer);
+            clearInterval(radioTimer); clearInterval(radioVizTimer);
             if (radioPlaying) {
                 playRadioStep();
                 radioTimer = setInterval(playRadioStep, 560);
-                radioVizTimer = setInterval(() => {
-                    bars.forEach((b, i) => {
-                        const h = 18 + Math.round(Math.random() * 76);
-                        b.style.height = `${h}%`;
-                    });
-                }, 140);
+                radioVizTimer = setInterval(() => bars.forEach(b => { b.style.height = `${18 + Math.round(Math.random() * 76)}%`; }), 140);
             } else {
                 bars.forEach(b => { b.style.height = '18%'; });
             }
         }
-
-        document.getElementById('radioPlayBtn')?.addEventListener('click', () => {
-            setRadioPlaying(!radioPlaying);
-        });
+        document.getElementById('radioPlayBtn')?.addEventListener('click', () => setRadioPlaying(!radioPlaying));
 
         // =====================================================================
-        // 4. Tray Balloon Toast, Personalize Preferences & Poppable Bubbles
+        // 4. Personalize (Wallpapers + Glass + Effects), Sticky Note & Bubbles
         // =====================================================================
         let balloonTimer;
         function showAeroBalloon(title, body) {
             const el = document.getElementById('aeroBalloon');
-            const tEl = document.getElementById('balloonTitle');
-            const bEl = document.getElementById('balloonBody');
             if (!el) return;
-            if (tEl) tEl.textContent = title;
-            if (bEl) bEl.textContent = body;
+            document.getElementById('balloonTitle').textContent = title;
+            document.getElementById('balloonBody').textContent = body;
             el.classList.add('show');
             clearTimeout(balloonTimer);
-            balloonTimer = setTimeout(() => el.classList.remove('show'), 2600);
+            balloonTimer = setTimeout(() => el.classList.remove('show'), 2500);
         }
 
         function copyTukEmail(btnEl = null) {
@@ -796,64 +938,56 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
             }).catch(() => {});
         }
 
-        function applyAeroTheme(themeName) {
-            const valid = ['sky', 'emerald', 'twilight', 'violet', 'ruby', 'frost'];
-            const t = valid.includes(themeName) ? themeName : 'sky';
-            if (t === 'sky') document.body.removeAttribute('data-aero-theme');
+        function applyAeroTheme(name) {
+            const valid = ['classic', 'sky', 'emerald', 'graphite', 'violet', 'ruby'];
+            const t = valid.includes(name) ? name : 'classic';
+            if (t === 'classic') document.body.removeAttribute('data-aero-theme');
             else document.body.setAttribute('data-aero-theme', t);
-            localStorage.setItem('tuk_aero_theme', t);
-            document.querySelectorAll('[data-set-theme]').forEach(b => {
-                b.classList.toggle('active', b.getAttribute('data-set-theme') === t);
-            });
+            localStorage.setItem('tuk_aero_theme_v2', t);
+            document.querySelectorAll('[data-set-theme]').forEach(b => b.classList.toggle('active', b.getAttribute('data-set-theme') === t));
         }
 
-        applyAeroTheme(localStorage.getItem('tuk_aero_theme') || 'sky');
-        if (localStorage.getItem('tuk_bubbles') === 'off') {
-            document.body.classList.add('bubbles-off');
-            const chk = document.getElementById('toggleBubbles');
-            if (chk) chk.checked = false;
-        }
-        if (localStorage.getItem('tuk_gadgets') === 'off') {
-            document.body.classList.add('gadgets-off');
-            const chk = document.getElementById('toggleGadgets');
-            if (chk) chk.checked = false;
-        }
-        if (localStorage.getItem('tuk_crt') === 'on') {
-            document.body.classList.add('crt-enabled');
-            const chk = document.getElementById('toggleCrt');
-            if (chk) chk.checked = true;
+        function applyWallpaper(name) {
+            const valid = ['hills', 'aurora', 'teal2000', 'midnight'];
+            const w = valid.includes(name) ? name : 'hills';
+            if (w === 'hills') document.body.removeAttribute('data-wallpaper');
+            else document.body.setAttribute('data-wallpaper', w);
+            localStorage.setItem('tuk_wallpaper', w);
+            document.querySelectorAll('[data-set-wallpaper]').forEach(b => b.classList.toggle('active', b.getAttribute('data-set-wallpaper') === w));
         }
 
-        document.querySelectorAll('[data-set-theme]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                applyAeroTheme(btn.getAttribute('data-set-theme'));
-                playAeroSound('chime');
-            });
-        });
+        applyAeroTheme(localStorage.getItem('tuk_aero_theme_v2') || 'classic');
+        applyWallpaper(localStorage.getItem('tuk_wallpaper') || 'hills');
 
-        document.getElementById('toggleBubbles')?.addEventListener('change', (e) => {
-            document.body.classList.toggle('bubbles-off', !e.target.checked);
-            localStorage.setItem('tuk_bubbles', e.target.checked ? 'on' : 'off');
-            playAeroSound('click');
-        });
-        document.getElementById('toggleGadgets')?.addEventListener('change', (e) => {
-            document.body.classList.toggle('gadgets-off', !e.target.checked);
-            localStorage.setItem('tuk_gadgets', e.target.checked ? 'on' : 'off');
-            playAeroSound('click');
-        });
-        document.getElementById('toggleCrt')?.addEventListener('change', (e) => {
-            document.body.classList.toggle('crt-enabled', e.target.checked);
-            localStorage.setItem('tuk_crt', e.target.checked ? 'on' : 'off');
-            playAeroSound('click');
-        });
-        document.getElementById('toggleSounds')?.addEventListener('change', (e) => {
-            soundEnabled = e.target.checked;
-            localStorage.setItem('tuk_sound_fx', soundEnabled ? 'on' : 'off');
-            syncSoundUI();
-            if (soundEnabled) playAeroSound('chime');
-        });
+        if (localStorage.getItem('tuk_bubbles') === 'off') { document.body.classList.add('bubbles-off'); const c = document.getElementById('toggleBubbles'); if (c) c.checked = false; }
+        if (localStorage.getItem('tuk_gadgets') === 'off') { document.body.classList.add('gadgets-off'); const c = document.getElementById('toggleGadgets'); if (c) c.checked = false; }
+        if (localStorage.getItem('tuk_sticky') === 'off') { document.body.classList.add('sticky-off'); const c = document.getElementById('toggleSticky'); if (c) c.checked = false; }
+        if (localStorage.getItem('tuk_crt') === 'on') { document.body.classList.add('crt-enabled'); const c = document.getElementById('toggleCrt'); if (c) c.checked = true; }
 
-        // Interactive Poppable Water Bubbles
+        document.querySelectorAll('[data-set-theme]').forEach(btn => btn.addEventListener('click', () => { applyAeroTheme(btn.getAttribute('data-set-theme')); playAeroSound('chime'); }));
+        document.querySelectorAll('[data-set-wallpaper]').forEach(btn => btn.addEventListener('click', () => { applyWallpaper(btn.getAttribute('data-set-wallpaper')); playAeroSound('chime'); }));
+
+        document.getElementById('toggleBubbles')?.addEventListener('change', (e) => { document.body.classList.toggle('bubbles-off', !e.target.checked); localStorage.setItem('tuk_bubbles', e.target.checked ? 'on' : 'off'); playAeroSound('click'); });
+        document.getElementById('toggleGadgets')?.addEventListener('change', (e) => { document.body.classList.toggle('gadgets-off', !e.target.checked); localStorage.setItem('tuk_gadgets', e.target.checked ? 'on' : 'off'); playAeroSound('click'); });
+        document.getElementById('toggleSticky')?.addEventListener('change', (e) => { document.body.classList.toggle('sticky-off', !e.target.checked); localStorage.setItem('tuk_sticky', e.target.checked ? 'on' : 'off'); playAeroSound('click'); });
+        document.getElementById('toggleCrt')?.addEventListener('change', (e) => { document.body.classList.toggle('crt-enabled', e.target.checked); localStorage.setItem('tuk_crt', e.target.checked ? 'on' : 'off'); playAeroSound('click'); });
+        document.getElementById('toggleSounds')?.addEventListener('change', (e) => { soundEnabled = e.target.checked; localStorage.setItem('tuk_sound_fx', soundEnabled ? 'on' : 'off'); syncSoundUI(); if (soundEnabled) playAeroSound('chime'); });
+
+        // Persist user edits to Sticky Note & Notepad in localStorage
+        const stickyArea = document.getElementById('stickyNoteArea');
+        if (stickyArea) {
+            const savedSticky = localStorage.getItem('tuk_sticky_text');
+            if (savedSticky !== null) stickyArea.value = savedSticky;
+            stickyArea.addEventListener('input', () => { try { localStorage.setItem('tuk_sticky_text', stickyArea.value); } catch (e) {} });
+        }
+        const notepadArea = document.getElementById('notepadArea');
+        if (notepadArea) {
+            const savedNotes = localStorage.getItem('tuk_notepad_text');
+            if (savedNotes !== null) notepadArea.value = savedNotes;
+            notepadArea.addEventListener('input', () => { try { localStorage.setItem('tuk_notepad_text', notepadArea.value); } catch (e) {} });
+        }
+
+        // Interactive Poppable Bubbles
         let poppedCount = 0;
         document.querySelectorAll('.aero-bubble').forEach(bubble => {
             bubble.addEventListener('click', (e) => {
@@ -862,17 +996,13 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
                 bubble.classList.add('popping');
                 playAeroSound('pop');
                 poppedCount++;
-                if (poppedCount === 5 || poppedCount === 15 || poppedCount === 30) {
-                    showAeroBalloon('Bubble Popper!', `You popped ${poppedCount} Frutiger Aero bubbles!`);
-                }
-                setTimeout(() => {
-                    bubble.classList.remove('popping');
-                }, 2800);
+                if (poppedCount === 5 || poppedCount === 15) showAeroBalloon('Bubble Popper', `Popped ${poppedCount} desktop bubbles!`);
+                setTimeout(() => bubble.classList.remove('popping'), 2800);
             });
         });
 
         // =====================================================================
-        // 5. Multi-Window OS Manager (Z-Index Focus, Dragging, Apps, Taskbar)
+        // 5. Multi-Window OS Manager, Menus, Marquee & Overlays
         // =====================================================================
         let topZ = 105;
         function focusWindow(winEl) {
@@ -880,17 +1010,10 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
             topZ++;
             winEl.style.zIndex = String(topZ);
         }
-
-        function getMainWindow() {
-            return document.querySelector('#page-wrapper .aero-win');
-        }
-
+        function getMainWindow() { return document.querySelector('#page-wrapper .aero-win'); }
         function restoreMainWindow() {
             const win = getMainWindow();
-            if (win) {
-                win.classList.remove('is-minimized');
-                focusWindow(win);
-            }
+            if (win) { win.classList.remove('is-minimized'); focusWindow(win); }
         }
 
         function openOsApp(appName, allowToggle = false) {
@@ -904,10 +1027,7 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
             }
             win.classList.add('is-open');
             focusWindow(win);
-            if (tab) {
-                tab.hidden = false;
-                tab.classList.add('active');
-            }
+            if (tab) { tab.hidden = false; tab.classList.add('active'); }
             if (!alreadyOpen) playAeroSound('open');
             if (appName === 'cmd') setTimeout(() => document.getElementById('cmdInput')?.focus(), 40);
         }
@@ -916,10 +1036,7 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
             const win = document.getElementById(`app-${appName}`);
             const tab = document.querySelector(`[data-app-tab="${appName}"]`);
             if (win) win.classList.remove('is-open');
-            if (tab) {
-                tab.classList.remove('active');
-                if (appName !== 'chatty') tab.hidden = true;
-            }
+            if (tab) { tab.classList.remove('active'); if (appName !== 'chatty') tab.hidden = true; }
             playAeroSound('close');
         }
 
@@ -927,25 +1044,18 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
             if (!winEl || winEl.dataset.dragBound) return;
             winEl.dataset.dragBound = 'true';
             winEl.addEventListener('mousedown', () => focusWindow(winEl));
-
             const bar = winEl.querySelector('.aero-titlebar');
             if (!bar) return;
 
-            let isDragging = false;
-            let startX = 0, startY = 0, baseX = 0, baseY = 0;
-
+            let isDragging = false, startX = 0, startY = 0, baseX = 0, baseY = 0;
             bar.addEventListener('mousedown', (e) => {
-                if (window.innerWidth <= 1020) return;
-                if (e.target.closest('.aero-caption-btns')) return;
-                if (winEl.classList.contains('is-maximized')) return;
+                if (window.innerWidth <= 1020 || e.target.closest('.aero-caption-btns') || winEl.classList.contains('is-maximized')) return;
                 isDragging = true;
-                startX = e.clientX;
-                startY = e.clientY;
+                startX = e.clientX; startY = e.clientY;
                 baseX = parseFloat(winEl.dataset.dragX || '0');
                 baseY = parseFloat(winEl.dataset.dragY || '0');
                 winEl.style.transition = 'none';
             });
-
             window.addEventListener('mousemove', (e) => {
                 if (!isDragging) return;
                 const dx = baseX + (e.clientX - startX);
@@ -954,27 +1064,16 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
                 winEl.dataset.dragY = String(dy);
                 winEl.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
             });
-
-            window.addEventListener('mouseup', () => {
-                if (!isDragging) return;
-                isDragging = false;
-                winEl.style.transition = '';
-            });
-
+            window.addEventListener('mouseup', () => { if (isDragging) { isDragging = false; winEl.style.transition = ''; } });
             bar.addEventListener('dblclick', (e) => {
-                if (e.target.closest('.aero-caption-btns')) return;
-                if (winEl.classList.contains('os-app-win')) return;
+                if (e.target.closest('.aero-caption-btns') || winEl.classList.contains('os-app-win')) return;
                 winEl.classList.toggle('is-maximized');
-                winEl.dataset.dragX = '0';
-                winEl.dataset.dragY = '0';
-                winEl.style.transform = '';
+                winEl.dataset.dragX = '0'; winEl.dataset.dragY = '0'; winEl.style.transform = '';
                 playAeroSound('click');
             });
         }
-
         document.querySelectorAll('.os-app-win').forEach(bindDraggable);
 
-        // Start Menu, Calendar Flyout, Context Menu, Aero Peek & Lock Screen
         const startOrbBtn = document.getElementById('startOrbBtn');
         const startMenu = document.getElementById('startMenu');
         const startSearchInput = document.getElementById('startSearchInput');
@@ -993,10 +1092,7 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
                 calendarFlyout?.classList.remove('open');
                 desktopCtxMenu?.classList.remove('open');
                 playAeroSound('click');
-                if (startSearchInput) {
-                    startSearchInput.value = '';
-                    filterStartMenu('');
-                }
+                if (startSearchInput) { startSearchInput.value = ''; filterStartMenu(''); }
             }
         }
 
@@ -1015,12 +1111,7 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
                 if (firstVisible) firstVisible.click();
             }
         });
-
-        startOrbBtn?.addEventListener('click', (e) => {
-            e.stopPropagation();
-            setStartMenuOpen(!startMenu.classList.contains('open'));
-        });
-
+        startOrbBtn?.addEventListener('click', (e) => { e.stopPropagation(); setStartMenuOpen(!startMenu.classList.contains('open')); });
         trayClockBtn?.addEventListener('click', (e) => {
             e.stopPropagation();
             setStartMenuOpen(false);
@@ -1030,112 +1121,62 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
             playAeroSound('click');
         });
 
-        // Aero Peek on Show Desktop Sliver Hover
         const showDesktopSliver = document.getElementById('showDesktopSliver');
         showDesktopSliver?.addEventListener('mouseenter', () => document.body.classList.add('aero-peek'));
         showDesktopSliver?.addEventListener('mouseleave', () => document.body.classList.remove('aero-peek'));
 
-        // Right-Click Desktop Context Menu
         document.addEventListener('contextmenu', (e) => {
-            if (e.target.closest('.aero-win, .win-taskbar, .start-menu, .desktop-gadget, .calendar-flyout, input, textarea, a')) return;
+            if (e.target.closest('.aero-win, .win-taskbar, .start-menu, .desktop-gadget, .sticky-note-widget, .calendar-flyout, input, textarea, a')) return;
             e.preventDefault();
             setStartMenuOpen(false);
             calendarFlyout?.classList.remove('open');
             if (!desktopCtxMenu) return;
             desktopCtxMenu.classList.add('open');
-            const mw = desktopCtxMenu.offsetWidth || 215;
-            const mh = desktopCtxMenu.offsetHeight || 220;
-            const x = Math.min(e.clientX, window.innerWidth - mw - 10);
-            const y = Math.min(e.clientY, window.innerHeight - mh - 54);
-            desktopCtxMenu.style.left = `${Math.max(8, x)}px`;
-            desktopCtxMenu.style.top = `${Math.max(8, y)}px`;
+            const mw = desktopCtxMenu.offsetWidth || 210, mh = desktopCtxMenu.offsetHeight || 240;
+            desktopCtxMenu.style.left = `${Math.max(8, Math.min(e.clientX, window.innerWidth - mw - 10))}px`;
+            desktopCtxMenu.style.top = `${Math.max(8, Math.min(e.clientY, window.innerHeight - mh - 50))}px`;
         });
 
-        // Desktop Marquee Selection Rectangle (Drag on empty wallpaper)
+        // Desktop Marquee Box
         const marqueeEl = document.getElementById('desktopMarquee');
         let marqueeActive = false, mqX = 0, mqY = 0;
-
         document.addEventListener('mousedown', (e) => {
             if (e.button !== 0 || window.innerWidth <= 1020) return;
-            if (e.target.closest('.aero-win, .desktop-icon, .desktop-gadget, .win-taskbar, .start-menu, .desktop-ctx-menu, .calendar-flyout, .aero-bubble')) return;
+            if (e.target.closest('.aero-win, .desktop-icon, .desktop-gadget, .sticky-note-widget, .win-taskbar, .start-menu, .desktop-ctx-menu, .calendar-flyout, .aero-bubble')) return;
             document.querySelectorAll('.desktop-icon.selected').forEach(ic => ic.classList.remove('selected'));
-            marqueeActive = true;
-            mqX = e.clientX;
-            mqY = e.clientY;
-            if (marqueeEl) {
-                marqueeEl.style.left = `${mqX}px`;
-                marqueeEl.style.top = `${mqY}px`;
-                marqueeEl.style.width = '0px';
-                marqueeEl.style.height = '0px';
-                marqueeEl.style.display = 'block';
-            }
+            marqueeActive = true; mqX = e.clientX; mqY = e.clientY;
+            if (marqueeEl) { marqueeEl.style.left = `${mqX}px`; marqueeEl.style.top = `${mqY}px`; marqueeEl.style.width = '0px'; marqueeEl.style.height = '0px'; marqueeEl.style.display = 'block'; }
         });
-
         window.addEventListener('mousemove', (e) => {
             if (!marqueeActive || !marqueeEl) return;
-            const x1 = Math.min(mqX, e.clientX);
-            const y1 = Math.min(mqY, e.clientY);
-            const w = Math.abs(e.clientX - mqX);
-            const h = Math.abs(e.clientY - mqY);
-            marqueeEl.style.left = `${x1}px`;
-            marqueeEl.style.top = `${y1}px`;
-            marqueeEl.style.width = `${w}px`;
-            marqueeEl.style.height = `${h}px`;
-
+            const x1 = Math.min(mqX, e.clientX), y1 = Math.min(mqY, e.clientY);
+            const w = Math.abs(e.clientX - mqX), h = Math.abs(e.clientY - mqY);
+            marqueeEl.style.left = `${x1}px`; marqueeEl.style.top = `${y1}px`; marqueeEl.style.width = `${w}px`; marqueeEl.style.height = `${h}px`;
             const box = { left: x1, top: y1, right: x1 + w, bottom: y1 + h };
             document.querySelectorAll('.desktop-icon').forEach(icon => {
                 const r = icon.getBoundingClientRect();
-                const hit = !(r.right < box.left || r.left > box.right || r.bottom < box.top || r.top > box.bottom);
-                icon.classList.toggle('selected', hit);
+                icon.classList.toggle('selected', !(r.right < box.left || r.left > box.right || r.bottom < box.top || r.top > box.bottom));
             });
         });
+        window.addEventListener('mouseup', () => { if (marqueeActive) { marqueeActive = false; if (marqueeEl) marqueeEl.style.display = 'none'; } });
 
-        window.addEventListener('mouseup', () => {
-            if (!marqueeActive) return;
-            marqueeActive = false;
-            if (marqueeEl) marqueeEl.style.display = 'none';
-        });
-
-        // Close flyouts on outside click / Escape
         document.addEventListener('click', (e) => {
-            if (startMenu?.classList.contains('open') && !startMenu.contains(e.target) && !startOrbBtn?.contains(e.target)) {
-                setStartMenuOpen(false);
-            }
-            if (calendarFlyout?.classList.contains('open') && !calendarFlyout.contains(e.target) && !trayClockBtn?.contains(e.target)) {
-                calendarFlyout.classList.remove('open');
-            }
-            if (desktopCtxMenu?.classList.contains('open') && !desktopCtxMenu.contains(e.target)) {
-                desktopCtxMenu.classList.remove('open');
-            }
+            if (startMenu?.classList.contains('open') && !startMenu.contains(e.target) && !startOrbBtn?.contains(e.target)) setStartMenuOpen(false);
+            if (calendarFlyout?.classList.contains('open') && !calendarFlyout.contains(e.target) && !trayClockBtn?.contains(e.target)) calendarFlyout.classList.remove('open');
+            if (desktopCtxMenu?.classList.contains('open') && !desktopCtxMenu.contains(e.target)) desktopCtxMenu.classList.remove('open');
         });
 
         function unlockAllOverlays() {
-            if (winLockScreen?.classList.contains('open')) {
-                winLockScreen.classList.remove('open');
-                playAeroSound('login');
-            }
-            if (bsodScreen?.classList.contains('open')) {
-                bsodScreen.classList.remove('open');
-                playAeroSound('login');
-                showAeroBalloon('TukOS 7 Recovered', 'System rebooted cleanly.');
-            }
+            if (winLockScreen?.classList.contains('open')) { winLockScreen.classList.remove('open'); playAeroSound('login'); }
+            if (bsodScreen?.classList.contains('open')) { bsodScreen.classList.remove('open'); playAeroSound('login'); showAeroBalloon('TukOS 7 Recovered', 'System restarted cleanly.'); }
         }
         winLockScreen?.addEventListener('click', unlockAllOverlays);
         bsodScreen?.addEventListener('click', unlockAllOverlays);
-
         document.addEventListener('keydown', (e) => {
-            if (winLockScreen?.classList.contains('open') || bsodScreen?.classList.contains('open')) {
-                unlockAllOverlays();
-                return;
-            }
-            if (e.key === 'Escape') {
-                setStartMenuOpen(false);
-                calendarFlyout?.classList.remove('open');
-                desktopCtxMenu?.classList.remove('open');
-            }
+            if (winLockScreen?.classList.contains('open') || bsodScreen?.classList.contains('open')) { unlockAllOverlays(); return; }
+            if (e.key === 'Escape') { setStartMenuOpen(false); calendarFlyout?.classList.remove('open'); desktopCtxMenu?.classList.remove('open'); }
         });
 
-        // Global Action Delegation
         document.addEventListener('click', (e) => {
             const openAppEl = e.target.closest('[data-open-app]');
             if (openAppEl) {
@@ -1146,46 +1187,24 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
                 return;
             }
             const closeAppEl = e.target.closest('[data-close-app]');
-            if (closeAppEl) {
-                e.preventDefault();
-                closeOsApp(closeAppEl.getAttribute('data-close-app'));
-                return;
-            }
+            if (closeAppEl) { e.preventDefault(); closeOsApp(closeAppEl.getAttribute('data-close-app')); return; }
             const ctxNav = e.target.closest('[data-ctx-nav]');
-            if (ctxNav) {
-                e.preventDefault();
-                desktopCtxMenu?.classList.remove('open');
-                navigateTo(ctxNav.getAttribute('data-ctx-nav'), true);
-                return;
-            }
+            if (ctxNav) { e.preventDefault(); desktopCtxMenu?.classList.remove('open'); navigateTo(ctxNav.getAttribute('data-ctx-nav'), true); return; }
+
             const actionEl = e.target.closest('[data-action]');
             if (!actionEl) return;
             const act = actionEl.getAttribute('data-action');
             desktopCtxMenu?.classList.remove('open');
 
-            if (act === 'copy-email') {
-                e.preventDefault();
-                setStartMenuOpen(false);
-                copyTukEmail(actionEl.classList.contains('copy-btn') ? actionEl : null);
-            } else if (act === 'minimize-win' || act === 'close-win') {
+            if (act === 'copy-email') { e.preventDefault(); setStartMenuOpen(false); copyTukEmail(actionEl.classList.contains('copy-btn') ? actionEl : null); }
+            else if (act === 'minimize-win' || act === 'close-win') {
                 e.preventDefault();
                 const win = getMainWindow();
-                if (win) {
-                    win.classList.remove('is-maximized');
-                    win.classList.add('is-minimized');
-                    playAeroSound('close');
-                }
+                if (win) { win.classList.remove('is-maximized'); win.classList.add('is-minimized'); playAeroSound('close'); }
             } else if (act === 'maximize-win') {
                 e.preventDefault();
                 const win = getMainWindow();
-                if (win) {
-                    win.classList.remove('is-minimized');
-                    win.classList.toggle('is-maximized');
-                    win.dataset.dragX = '0';
-                    win.dataset.dragY = '0';
-                    win.style.transform = '';
-                    playAeroSound('click');
-                }
+                if (win) { win.classList.remove('is-minimized'); win.classList.toggle('is-maximized'); win.dataset.dragX = '0'; win.dataset.dragY = '0'; win.style.transform = ''; playAeroSound('click'); }
             } else if (act === 'show-desktop') {
                 e.preventDefault();
                 document.body.classList.remove('aero-peek');
@@ -1193,12 +1212,8 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
                 const win = getMainWindow();
                 const openApps = Array.from(document.querySelectorAll('.os-app-win.is-open'));
                 const anyVisible = (win && !win.classList.contains('is-minimized')) || openApps.length > 0;
-                if (anyVisible) {
-                    if (win) win.classList.add('is-minimized');
-                    openApps.forEach(a => closeOsApp(a.getAttribute('data-app')));
-                } else {
-                    restoreMainWindow();
-                }
+                if (anyVisible) { if (win) win.classList.add('is-minimized'); openApps.forEach(a => closeOsApp(a.getAttribute('data-app'))); }
+                else restoreMainWindow();
                 playAeroSound('click');
             } else if (act === 'toggle-sound') {
                 e.preventDefault();
@@ -1206,34 +1221,185 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
                 localStorage.setItem('tuk_sound_fx', soundEnabled ? 'on' : 'off');
                 syncSoundUI();
                 if (soundEnabled) playAeroSound('chime');
-                showAeroBalloon('Audio Settings', soundEnabled ? 'Aero Sound FX enabled' : 'Aero Sound FX muted');
+                showAeroBalloon('Audio Settings', soundEnabled ? 'Windows Sound FX enabled' : 'Windows Sound FX muted');
             } else if (act === 'refresh-desktop') {
                 e.preventDefault();
                 const icons = document.getElementById('desktopIcons');
-                if (icons) {
-                    icons.classList.remove('refresh-blink');
-                    void icons.offsetWidth;
-                    icons.classList.add('refresh-blink');
-                }
+                if (icons) { icons.classList.remove('refresh-blink'); void icons.offsetWidth; icons.classList.add('refresh-blink'); }
                 playAeroSound('click');
-            } else if (act === 'lock-pc') {
-                e.preventDefault();
-                setStartMenuOpen(false);
-                playAeroSound('close');
-                winLockScreen?.classList.add('open');
-            } else if (act === 'trigger-bsod') {
-                e.preventDefault();
-                playAeroSound('error');
-                bsodScreen?.classList.add('open');
-            }
+            } else if (act === 'lock-pc') { e.preventDefault(); setStartMenuOpen(false); playAeroSound('close'); winLockScreen?.classList.add('open'); }
+            else if (act === 'restart-pc') { e.preventDefault(); setStartMenuOpen(false); playAeroSound('login'); runBootSplash(true); }
+            else if (act === 'trigger-bsod') { e.preventDefault(); playAeroSound('error'); bsodScreen?.classList.add('open'); }
         });
 
         // =====================================================================
-        // 6. Helper & Interactive App: TukOS Command Prompt (cmd.exe)
+        // 6. Recycle Bin Logic
         // =====================================================================
-        function escHtml(s) {
-            return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const DEFAULT_TRASH = [
+            { name: 'spam_bot_99.ban', loc: 'C:\\Twitch\\Bans', size: '4 KB' },
+            { name: 'follow_bot_raid_2025.log', loc: 'C:\\Twitch\\Logs', size: '182 KB' },
+            { name: 'old_dark_theme_v1.css', loc: 'C:\\tuk7.xyz', size: '24 KB' },
+            { name: 'unverified_scam_link.exe', loc: 'C:\\Mod\\Quarantine', size: '16 KB' },
+            { name: 'copypasta_wall.txt', loc: 'C:\\Chatty\\Timeout', size: '12 KB' }
+        ];
+        let trashItems = localStorage.getItem('tuk_trash_empty') === '1' ? [] : [...DEFAULT_TRASH];
+
+        function renderRecycleBin() {
+            const list = document.getElementById('recycleList');
+            const st = document.getElementById('recycleStatusCount');
+            const badge = document.getElementById('recycleBadgeCount');
+            if (!list) return;
+            list.textContent = '';
+            if (trashItems.length === 0) {
+                const empty = document.createElement('div');
+                empty.style.cssText = 'padding:38px 12px;text-align:center;color:#5c748c;font-size:12px;';
+                empty.textContent = 'The Recycle Bin is empty.';
+                list.appendChild(empty);
+            } else {
+                trashItems.forEach(item => {
+                    const row = document.createElement('div');
+                    row.className = 'recycle-row';
+                    row.innerHTML = `<span class="recycle-row-name">${item.name}</span><span class="recycle-row-loc">${item.loc}</span><span class="recycle-row-size">${item.size}</span>`;
+                    list.appendChild(row);
+                });
+            }
+            if (st) st.textContent = `${trashItems.length} ${trashItems.length === 1 ? 'item' : 'items'}`;
+            if (badge) {
+                badge.textContent = String(trashItems.length);
+                badge.style.display = trashItems.length > 0 ? 'inline-block' : 'none';
+            }
         }
+        renderRecycleBin();
+
+        document.getElementById('emptyRecycleBtn')?.addEventListener('click', () => {
+            if (trashItems.length === 0) return;
+            trashItems = [];
+            localStorage.setItem('tuk_trash_empty', '1');
+            renderRecycleBin();
+            playAeroSound('trash');
+            showAeroBalloon('Recycle Bin', 'Cleared all deleted items.');
+        });
+        document.getElementById('restoreRecycleBtn')?.addEventListener('click', () => {
+            trashItems = [...DEFAULT_TRASH];
+            localStorage.removeItem('tuk_trash_empty');
+            renderRecycleBin();
+            playAeroSound('chime');
+        });
+
+        // =====================================================================
+        // 7. Playable Windows 7 Minesweeper (9x9, 10 Mines)
+        // =====================================================================
+        const minesGridEl = document.getElementById('minesGrid');
+        const minesLeftLcd = document.getElementById('minesLeftLcd');
+        const minesTimerLcd = document.getElementById('minesTimerLcd');
+        const minesStatusText = document.getElementById('minesStatusText');
+        const M_SIZE = 9, M_TOTAL = 10;
+        let mBoard = [], mOver = false, mStarted = false, mTimer = null, mSecs = 0;
+
+        function initMinesweeper() {
+            if (!minesGridEl) return;
+            clearInterval(mTimer);
+            mOver = false; mStarted = false; mSecs = 0;
+            if (minesTimerLcd) minesTimerLcd.textContent = '000';
+            if (minesLeftLcd) minesLeftLcd.textContent = String(M_TOTAL).padStart(3, '0');
+            if (minesStatusText) minesStatusText.textContent = 'Left-click reveal \u00b7 Right-click flag';
+
+            mBoard = Array.from({ length: M_SIZE * M_SIZE }, () => ({ mine: false, rev: false, flag: false, count: 0 }));
+            let placed = 0;
+            while (placed < M_TOTAL) {
+                const idx = Math.floor(Math.random() * mBoard.length);
+                if (!mBoard[idx].mine) { mBoard[idx].mine = true; placed++; }
+            }
+            for (let i = 0; i < mBoard.length; i++) {
+                if (mBoard[i].mine) continue;
+                const r = Math.floor(i / M_SIZE), c = i % M_SIZE;
+                let cnt = 0;
+                for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+                    const nr = r + dr, nc = c + dc;
+                    if (nr >= 0 && nr < M_SIZE && nc >= 0 && nc < M_SIZE && mBoard[nr * M_SIZE + nc].mine) cnt++;
+                }
+                mBoard[i].count = cnt;
+            }
+            renderMinesBoard();
+        }
+
+        function startMinesTimer() {
+            if (mStarted) return;
+            mStarted = true;
+            mTimer = setInterval(() => {
+                mSecs = Math.min(999, mSecs + 1);
+                if (minesTimerLcd) minesTimerLcd.textContent = String(mSecs).padStart(3, '0');
+            }, 1000);
+        }
+
+        function revealCell(idx) {
+            if (mOver) return;
+            const cell = mBoard[idx];
+            if (!cell || cell.rev || cell.flag) return;
+            startMinesTimer();
+            cell.rev = true;
+            if (cell.mine) {
+                mOver = true;
+                clearInterval(mTimer);
+                mBoard.forEach(b => { if (b.mine) b.rev = true; });
+                if (minesStatusText) minesStatusText.textContent = 'Boom! Click New Game to try again.';
+                playAeroSound('error');
+                renderMinesBoard(idx);
+                return;
+            }
+            if (cell.count === 0) {
+                const r = Math.floor(idx / M_SIZE), c = idx % M_SIZE;
+                for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+                    const nr = r + dr, nc = c + dc;
+                    if (nr >= 0 && nr < M_SIZE && nc >= 0 && nc < M_SIZE) revealCell(nr * M_SIZE + nc);
+                }
+            }
+            const unrevSafe = mBoard.filter(b => !b.mine && !b.rev).length;
+            if (unrevSafe === 0) {
+                mOver = true;
+                clearInterval(mTimer);
+                if (minesStatusText) minesStatusText.textContent = `You won in ${mSecs}s!`;
+                playAeroSound('login');
+            } else {
+                playAeroSound('click');
+            }
+            renderMinesBoard();
+        }
+
+        function renderMinesBoard(boomIdx = -1) {
+            if (!minesGridEl) return;
+            minesGridEl.textContent = '';
+            const flags = mBoard.filter(b => b.flag).length;
+            if (minesLeftLcd) minesLeftLcd.textContent = String(Math.max(0, M_TOTAL - flags)).padStart(3, '0');
+            mBoard.forEach((cell, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'mine-cell' + (cell.rev ? ' revealed' : '') + (idx === boomIdx ? ' mine-boom' : '');
+                if (cell.rev) {
+                    if (cell.mine) btn.textContent = '\u2739';
+                    else if (cell.count > 0) { btn.textContent = String(cell.count); btn.classList.add(`mine-c${Math.min(5, cell.count)}`); }
+                } else if (cell.flag) {
+                    btn.textContent = '\u2691';
+                }
+                btn.addEventListener('click', () => revealCell(idx));
+                btn.addEventListener('contextmenu', (e) => {
+                    e.preventDefault();
+                    if (mOver || cell.rev) return;
+                    cell.flag = !cell.flag;
+                    playAeroSound('click');
+                    renderMinesBoard();
+                });
+                minesGridEl.appendChild(btn);
+            });
+        }
+
+        initMinesweeper();
+        document.getElementById('minesResetBtn')?.addEventListener('click', () => { playAeroSound('click'); initMinesweeper(); });
+
+        // =====================================================================
+        // 8. Interactive Command Prompt (cmd.exe)
+        // =====================================================================
+        function escHtml(s) { return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
         const cmdOutput = document.getElementById('cmdOutput');
         const cmdScreen = document.getElementById('cmdScreen');
         const cmdHistory = [];
@@ -1251,21 +1417,13 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
         if (cmdOutput && !cmdOutput.dataset.init) {
             cmdOutput.dataset.init = 'true';
             cmdPrint('<span class="cmd-cyan">Microsoft Windows [Version 6.1.7601 - TukOS 7 Ultimate]</span>');
-            cmdPrint('<span class="cmd-muted">Type "help" for available commands, or "neofetch".</span>\n');
+            cmdPrint('<span class="cmd-muted">Type "help" for commands, or try "neofetch".</span>\n');
         }
-
         cmdScreen?.addEventListener('click', () => document.getElementById('cmdInput')?.focus());
 
         document.getElementById('cmdInput')?.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowUp' && cmdHistory.length > 0) {
-                e.preventDefault();
-                cmdHistIdx = Math.max(0, cmdHistIdx - 1);
-                e.target.value = cmdHistory[cmdHistIdx] || '';
-            } else if (e.key === 'ArrowDown' && cmdHistory.length > 0) {
-                e.preventDefault();
-                cmdHistIdx = Math.min(cmdHistory.length, cmdHistIdx + 1);
-                e.target.value = cmdHistory[cmdHistIdx] || '';
-            }
+            if (e.key === 'ArrowUp' && cmdHistory.length > 0) { e.preventDefault(); cmdHistIdx = Math.max(0, cmdHistIdx - 1); e.target.value = cmdHistory[cmdHistIdx] || ''; }
+            else if (e.key === 'ArrowDown' && cmdHistory.length > 0) { e.preventDefault(); cmdHistIdx = Math.min(cmdHistory.length, cmdHistIdx + 1); e.target.value = cmdHistory[cmdHistIdx] || ''; }
         });
 
         document.getElementById('cmdForm')?.addEventListener('submit', (e) => {
@@ -1285,21 +1443,19 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
 
             if (cmd === 'help') {
                 cmdPrint('<span class="cmd-green">Available commands:</span>');
-                cmdPrint('  neofetch    - System specs &amp; ASCII badge');
-                cmdPrint('  whoami      - About Tuk');
-                cmdPrint('  stats       - Moderation reach &amp; live count');
-                cmdPrint('  live        - List currently live modded channels');
-                cmdPrint('  theme &lt;name&gt;- Switch glass: sky|emerald|twilight|violet|ruby|frost');
-                cmdPrint('  chatty      - Open Chatty window');
-                cmdPrint('  paint       - Launch Aero Paint');
-                cmdPrint('  contact     - Copy tukk@tuta.io');
-                cmdPrint('  cls         - Clear terminal');
-                cmdPrint('  bsod        - ???');
-            } else if (cmd === 'cls' || cmd === 'clear') {
-                cmdOutput.textContent = '';
-            } else if (cmd === 'whoami') {
-                cmdPrint('<span class="cmd-green">tuk7</span> &mdash; Twitch Moderator &amp; Event Coordinator (150+ streamers, 15.4M+ reach)');
-            } else if (cmd === 'stats') {
+                cmdPrint('  neofetch        - System specs &amp; ASCII badge');
+                cmdPrint('  whoami          - About Tuk');
+                cmdPrint('  stats           - Reach &amp; live count');
+                cmdPrint('  live            - Currently live modded channels');
+                cmdPrint('  theme &lt;name&gt;    - classic|sky|emerald|graphite|violet|ruby');
+                cmdPrint('  wallpaper &lt;id&gt;  - hills|aurora|teal2000|midnight');
+                cmdPrint('  minesweeper     - Play Minesweeper');
+                cmdPrint('  computer        - Open Computer');
+                cmdPrint('  paint / chatty  - Open apps');
+                cmdPrint('  contact / cls / bsod');
+            } else if (cmd === 'cls' || cmd === 'clear') { cmdOutput.textContent = ''; }
+            else if (cmd === 'whoami') cmdPrint('<span class="cmd-green">tuk7</span> &mdash; Twitch Moderator &amp; Event Coordinator (150+ streamers, 15.4M+ reach)');
+            else if (cmd === 'stats') {
                 const liveNow = document.getElementById('globalLiveCount')?.textContent || '0';
                 const totalCh = document.getElementById('desktopRolesBadge')?.textContent || '161';
                 cmdPrint(`  Channels tracked : <span class="cmd-cyan">${totalCh}</span> (150+ streamers)`);
@@ -1313,85 +1469,57 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
                     });
                 } else {
                     const liveNow = document.getElementById('globalLiveCount')?.textContent || '0';
-                    cmdPrint(`<span class="cmd-yellow">${liveNow} live detected.</span> Open Roles Explorer to inspect full stream details.`);
+                    cmdPrint(`<span class="cmd-yellow">${liveNow} live detected.</span> Open Roles Explorer for full details.`);
                 }
             } else if (cmd === 'neofetch') {
-                const theme = localStorage.getItem('tuk_aero_theme') || 'sky';
+                const theme = localStorage.getItem('tuk_aero_theme_v2') || 'classic';
                 cmdPrint(
 `<span class="cmd-green">      .-""""-.      </span>  <span class="cmd-cyan">tuk@tuk7.xyz</span>
 <span class="cmd-green">     /  o  o  \\     </span>  ----------------
-<span class="cmd-green">    |   \\__/   |    </span>  <span class="cmd-yellow">OS:</span> TukOS 7 Ultimate (Frutiger Aero)
+<span class="cmd-green">    |   \\__/   |    </span>  <span class="cmd-yellow">OS:</span> TukOS 7 Ultimate (Build 7601)
 <span class="cmd-green">   _\\__________/_   </span>  <span class="cmd-yellow">Glass:</span> ${escHtml(theme)}
-<span class="cmd-green">  /___/======\\___\\  </span>  <span class="cmd-yellow">Client:</span> Chatty IRC
+<span class="cmd-green">  /___/======\\___\\  </span>  <span class="cmd-yellow">Client:</span> Chatty
 <span class="cmd-cyan">      ~~~~~~~~      </span>  <span class="cmd-yellow">Reach:</span> 150+ Channels / 15.4M+ Followers`
                 );
             } else if (cmd === 'theme') {
-                if (['sky', 'emerald', 'twilight', 'violet', 'ruby', 'frost'].includes(arg)) {
-                    applyAeroTheme(arg);
-                    playAeroSound('chime');
-                    cmdPrint(`<span class="cmd-green">Applied Aero Glass theme:</span> ${arg}`);
-                } else {
-                    cmdPrint('<span class="cmd-yellow">Usage:</span> theme sky | emerald | twilight | violet | ruby | frost');
-                }
-            } else if (cmd === 'chatty') {
-                openOsApp('chatty');
-                cmdPrint('<span class="cmd-green">Opened Chatty window.</span>');
-            } else if (cmd === 'paint') {
-                openOsApp('paint');
-                cmdPrint('<span class="cmd-green">Launched Aero Paint.</span>');
-            } else if (cmd === 'contact') {
-                copyTukEmail();
-                cmdPrint('<span class="cmd-green">Copied tukk@tuta.io to clipboard.</span>');
-            } else if (cmd === 'bsod') {
-                playAeroSound('error');
-                bsodScreen?.classList.add('open');
-            } else {
-                cmdPrint(`<span class="cmd-muted">'${escHtml(cmd)}' is not recognized. Type "help".</span>`);
-            }
+                if (['classic', 'sky', 'emerald', 'graphite', 'violet', 'ruby'].includes(arg)) { applyAeroTheme(arg); playAeroSound('chime'); cmdPrint(`<span class="cmd-green">Applied glass theme:</span> ${arg}`); }
+                else cmdPrint('<span class="cmd-yellow">Usage:</span> theme classic | sky | emerald | graphite | violet | ruby');
+            } else if (cmd === 'wallpaper') {
+                if (['hills', 'aurora', 'teal2000', 'midnight'].includes(arg)) { applyWallpaper(arg); playAeroSound('chime'); cmdPrint(`<span class="cmd-green">Applied wallpaper:</span> ${arg}`); }
+                else cmdPrint('<span class="cmd-yellow">Usage:</span> wallpaper hills | aurora | teal2000 | midnight');
+            } else if (cmd === 'minesweeper' || cmd === 'mines') { openOsApp('mines'); cmdPrint('<span class="cmd-green">Launched Minesweeper.</span>'); }
+            else if (cmd === 'computer') { openOsApp('computer'); cmdPrint('<span class="cmd-green">Opened Computer.</span>'); }
+            else if (cmd === 'chatty') { openOsApp('chatty'); cmdPrint('<span class="cmd-green">Opened Chatty.</span>'); }
+            else if (cmd === 'paint') { openOsApp('paint'); cmdPrint('<span class="cmd-green">Launched Paint.</span>'); }
+            else if (cmd === 'contact') { copyTukEmail(); cmdPrint('<span class="cmd-green">Copied tukk@tuta.io to clipboard.</span>'); }
+            else if (cmd === 'bsod') { playAeroSound('error'); bsodScreen?.classList.add('open'); }
+            else cmdPrint(`<span class="cmd-muted">'${escHtml(cmd)}' is not recognized. Type "help".</span>`);
         });
 
         // =====================================================================
-        // 8. Interactive App #3: Mini Aero Paint Canvas
+        // 9. MS Paint Canvas
         // =====================================================================
         const paintCanvas = document.getElementById('paintCanvas');
         if (paintCanvas) {
             const pCtx = paintCanvas.getContext('2d');
             pCtx.fillStyle = '#ffffff';
             pCtx.fillRect(0, 0, paintCanvas.width, paintCanvas.height);
-
-            let painting = false;
-            let paintColor = '#0ea5e9';
-            let paintSize = 5;
+            let painting = false, paintColor = '#0ea5e9', paintSize = 5;
 
             function getPaintPos(ev) {
                 const rect = paintCanvas.getBoundingClientRect();
                 const cx = ev.touches ? ev.touches[0].clientX : ev.clientX;
                 const cy = ev.touches ? ev.touches[0].clientY : ev.clientY;
-                return {
-                    x: (cx - rect.left) * (paintCanvas.width / rect.width),
-                    y: (cy - rect.top) * (paintCanvas.height / rect.height)
-                };
+                return { x: (cx - rect.left) * (paintCanvas.width / rect.width), y: (cy - rect.top) * (paintCanvas.height / rect.height) };
             }
-
-            function startDraw(ev) {
-                painting = true;
-                const p = getPaintPos(ev);
-                pCtx.beginPath();
-                pCtx.moveTo(p.x, p.y);
-            }
+            function startDraw(ev) { painting = true; const p = getPaintPos(ev); pCtx.beginPath(); pCtx.moveTo(p.x, p.y); }
             function moveDraw(ev) {
                 if (!painting) return;
                 ev.preventDefault();
                 const p = getPaintPos(ev);
-                pCtx.lineTo(p.x, p.y);
-                pCtx.strokeStyle = paintColor;
-                pCtx.lineWidth = paintSize;
-                pCtx.lineCap = 'round';
-                pCtx.lineJoin = 'round';
-                pCtx.stroke();
+                pCtx.lineTo(p.x, p.y); pCtx.strokeStyle = paintColor; pCtx.lineWidth = paintSize; pCtx.lineCap = 'round'; pCtx.lineJoin = 'round'; pCtx.stroke();
             }
             function endDraw() { painting = false; pCtx.closePath(); }
-
             paintCanvas.addEventListener('mousedown', startDraw);
             paintCanvas.addEventListener('mousemove', moveDraw);
             window.addEventListener('mouseup', endDraw);
@@ -1407,56 +1535,36 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
                     playAeroSound('click');
                 });
             });
-
-            document.getElementById('paintSize')?.addEventListener('input', (e) => {
-                paintSize = parseInt(e.target.value, 10) || 5;
-            });
-
-            document.getElementById('paintClearBtn')?.addEventListener('click', () => {
-                pCtx.fillStyle = '#ffffff';
-                pCtx.fillRect(0, 0, paintCanvas.width, paintCanvas.height);
-                playAeroSound('click');
-            });
-
+            document.getElementById('paintSize')?.addEventListener('input', (e) => { paintSize = parseInt(e.target.value, 10) || 5; });
+            document.getElementById('paintClearBtn')?.addEventListener('click', () => { pCtx.fillStyle = '#ffffff'; pCtx.fillRect(0, 0, paintCanvas.width, paintCanvas.height); playAeroSound('click'); });
             document.getElementById('paintSaveBtn')?.addEventListener('click', () => {
-                const a = document.createElement('a');
-                a.download = 'tuk7-aero-paint.png';
-                a.href = paintCanvas.toDataURL('image/png');
-                a.click();
-                playAeroSound('chime');
-                showAeroBalloon('Saved drawing', 'tuk7-aero-paint.png');
+                const a = document.createElement('a'); a.download = 'tuk7-paint.png'; a.href = paintCanvas.toDataURL('image/png'); a.click();
+                playAeroSound('chime'); showAeroBalloon('Saved drawing', 'tuk7-paint.png');
             });
         }
 
         // =====================================================================
-        // 9. Twitch & roles.tv Live Sync Engine + Roles Explorer (Sort & View)
+        // 10. Twitch & roles.tv Live Sync + Roles Explorer
         // =====================================================================
         const VERIFIED_BADGE_URL = 'https://static-cdn.jtvnw.net/badges/v1/d12a2e27-16f6-41d0-ab77-b780518f00a3/2';
         const TWITCH_GQL_URL = 'https://gql.twitch.tv/gql';
         const TWITCH_CLIENT_ID = 'kimne78kx3ncx6brgo4mv6wki5h1ko';
         const ROLES_TV_USER = 'tuk7';
 
-        function formatViewers(num) {
-            if (num >= 1000) return (num / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
-            return num.toString();
-        }
-
+        function formatViewers(num) { return num >= 1000 ? (num / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : num.toString(); }
         function setGlobalLiveCount(count) {
             const el = document.getElementById('globalLiveCount');
             const gEl = document.getElementById('gadgetLiveCount');
             if (el) el.textContent = String(count);
             if (gEl) gEl.textContent = String(count);
         }
-
         function setCardHeading(h3, displayName, isPartner) {
             if (!h3) return;
             h3.textContent = displayName;
             if (isPartner) {
                 h3.appendChild(document.createTextNode(' '));
                 const badge = document.createElement('img');
-                badge.src = VERIFIED_BADGE_URL;
-                badge.alt = 'Verified';
-                badge.className = 'verified-badge';
+                badge.src = VERIFIED_BADGE_URL; badge.alt = 'Verified'; badge.className = 'verified-badge';
                 h3.appendChild(badge);
             }
         }
@@ -1465,14 +1573,10 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
             const cacheKey = 'tuk_roles_tv_mods_v2';
             try {
                 const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
-                if (cached && (Date.now() - cached.ts < 10 * 60 * 1000) && Array.isArray(cached.items) && cached.items.length >= 10) {
-                    return cached.items;
-                }
+                if (cached && (Date.now() - cached.ts < 10 * 60 * 1000) && Array.isArray(cached.items) && cached.items.length >= 10) return cached.items;
             } catch (e) {}
-
             try {
-                const raw = [];
-                let cursor = null;
+                const raw = []; let cursor = null;
                 for (let page = 0; page < 15; page++) {
                     let url = `https://roles.tv/api/stats/user/moderators/login/${ROLES_TV_USER}?per_page=100&include_inactive=true`;
                     if (cursor) url += `&after=${encodeURIComponent(cursor)}`;
@@ -1484,7 +1588,6 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
                     cursor = data?.cursor || null;
                     if (!cursor || batch.length === 0) break;
                 }
-
                 const unique = new Map();
                 raw.forEach(m => {
                     const login = (m?.login || '').toLowerCase().trim();
@@ -1492,25 +1595,12 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
                     const prev = unique.get(login);
                     if (!prev || (m.active && !prev.active)) unique.set(login, m);
                 });
-
                 const items = [];
                 unique.forEach(m => {
-                    if (m.isBanned) return;
-                    if (!m.active && !m.isPartner) return;
-                    items.push({
-                        login: m.login,
-                        displayName: m.displayName || m.login,
-                        followers: Number(m.followers) || 0,
-                        avatar: (m.avatar || '').replace('150x150.png', '300x300.png'),
-                        isPartner: Boolean(m.isPartner),
-                        active: Boolean(m.active)
-                    });
+                    if (m.isBanned || (!m.active && !m.isPartner)) return;
+                    items.push({ login: m.login, displayName: m.displayName || m.login, followers: Number(m.followers) || 0, avatar: (m.avatar || '').replace('150x150.png', '300x300.png'), isPartner: Boolean(m.isPartner), active: Boolean(m.active) });
                 });
-
-                if (items.length >= 10) {
-                    try { localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), items })); } catch (e) {}
-                    return items;
-                }
+                if (items.length >= 10) { try { localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), items })); } catch (e) {} return items; }
             } catch (e) {}
             return null;
         }
@@ -1521,10 +1611,7 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
                 const cached = JSON.parse(localStorage.getItem(summaryKey) || 'null');
                 if (cached && (Date.now() - cached.ts < 2 * 60 * 1000)) {
                     if (typeof cached.liveCount === 'number') setGlobalLiveCount(cached.liveCount);
-                    if (cached.totalFollowersStr) {
-                        const el = document.getElementById('homeTotalFollowers');
-                        if (el) el.textContent = cached.totalFollowersStr;
-                    }
+                    if (cached.totalFollowersStr) { const el = document.getElementById('homeTotalFollowers'); if (el) el.textContent = cached.totalFollowersStr; }
                     if (cached.totalChannels) {
                         const link = document.getElementById('homeTotalChannelsLink');
                         if (link) link.textContent = `View all ${cached.totalChannels} \u2192`;
@@ -1542,17 +1629,12 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
                         const res = await fetch(TWITCH_GQL_URL, {
                             method: 'POST',
                             headers: { 'Client-ID': TWITCH_CLIENT_ID, 'Content-Type': 'application/json' },
-                            body: JSON.stringify([{
-                                operationName: 'GetFeaturedCreators',
-                                query: 'query GetFeaturedCreators($logins: [String!]) { users(logins: $logins) { login profileImageURL(width: 300) stream { id } } }',
-                                variables: { logins }
-                            }])
+                            body: JSON.stringify([{ operationName: 'GetFeaturedCreators', query: 'query GetFeaturedCreators($logins: [String!]) { users(logins: $logins) { login profileImageURL(width: 300) stream { id } } }', variables: { logins } }])
                         });
                         if (res.ok && featuredGrid.isConnected) {
                             const data = await res.json();
-                            const users = data?.[0]?.data?.users || [];
                             const map = new Map();
-                            users.forEach(u => { if (u && u.login) map.set(u.login.toLowerCase(), u); });
+                            (data?.[0]?.data?.users || []).forEach(u => { if (u && u.login) map.set(u.login.toLowerCase(), u); });
                             chips.forEach(chip => {
                                 const u = map.get(chip.dataset.twitchLogin.toLowerCase());
                                 if (!u) return;
@@ -1575,41 +1657,25 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
                 const mods = await fetchRolesTvMods();
                 if (!Array.isArray(mods) || mods.length === 0) return;
                 const logins = mods.map(m => m.login.toLowerCase());
-                let liveCount = 0;
-                const liveList = [];
-                const chunkPromises = [];
+                let liveCount = 0; const liveList = []; const chunkPromises = [];
                 for (let i = 0; i < logins.length; i += 80) {
                     const chunk = logins.slice(i, i + 80);
                     chunkPromises.push(
                         fetch(TWITCH_GQL_URL, {
                             method: 'POST',
                             headers: { 'Client-ID': TWITCH_CLIENT_ID, 'Content-Type': 'application/json' },
-                            body: JSON.stringify([{
-                                operationName: 'CountLiveStreams',
-                                query: 'query CountLiveStreams($logins: [String!]) { users(logins: $logins) { login displayName stream { id viewersCount game { name } } } }',
-                                variables: { logins: chunk }
-                            }])
-                        })
-                        .then(r => r.ok ? r.json() : null)
-                        .then(data => {
-                            const users = data?.[0]?.data?.users || [];
-                            users.forEach(u => {
-                                if (u && u.stream) {
-                                    liveCount++;
-                                    liveList.push({ displayName: u.displayName || u.login, viewers: u.stream.viewersCount || 0, game: u.stream.game?.name || 'Twitch' });
-                                }
+                            body: JSON.stringify([{ operationName: 'CountLiveStreams', query: 'query CountLiveStreams($logins: [String!]) { users(logins: $logins) { login displayName stream { id viewersCount game { name } } } }', variables: { logins: chunk } }])
+                        }).then(r => r.ok ? r.json() : null).then(data => {
+                            (data?.[0]?.data?.users || []).forEach(u => {
+                                if (u && u.stream) { liveCount++; liveList.push({ displayName: u.displayName || u.login, viewers: u.stream.viewersCount || 0, game: u.stream.game?.name || 'Twitch' }); }
                             });
-                        })
-                        .catch(() => {})
+                        }).catch(() => {})
                     );
                 }
                 await Promise.all(chunkPromises);
                 window.__tukLiveList = liveList.sort((a, b) => b.viewers - a.viewers);
                 setGlobalLiveCount(liveCount);
-                try {
-                    const prev = JSON.parse(localStorage.getItem(summaryKey) || '{}');
-                    localStorage.setItem(summaryKey, JSON.stringify({ ...prev, ts: Date.now(), liveCount }));
-                } catch (e) {}
+                try { const prev = JSON.parse(localStorage.getItem(summaryKey) || '{}'); localStorage.setItem(summaryKey, JSON.stringify({ ...prev, ts: Date.now(), liveCount })); } catch (e) {}
             }
         }
 
@@ -1623,62 +1689,38 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
 
             const featuredGrid = document.getElementById('featuredCreatorsGrid');
             const streamersGrid = document.getElementById('streamersGrid');
-            if (featuredGrid && !featuredGrid.dataset.bound) {
-                featuredGrid.dataset.bound = 'true';
-                refreshHomepageLiveState(featuredGrid);
-            } else if (!featuredGrid && !streamersGrid) {
-                refreshHomepageLiveState(null);
-            }
+            if (featuredGrid && !featuredGrid.dataset.bound) { featuredGrid.dataset.bound = 'true'; refreshHomepageLiveState(featuredGrid); }
+            else if (!featuredGrid && !streamersGrid) { refreshHomepageLiveState(null); }
 
             window.__setRolesFilter = null;
-
             if (streamersGrid && !streamersGrid.dataset.bound) {
                 streamersGrid.dataset.bound = 'true';
 
                 function createStreamerCard(m) {
                     const card = document.createElement('a');
-                    card.href = `https://twitch.tv/${m.login}`;
-                    card.target = '_blank';
-                    card.rel = 'noopener noreferrer';
+                    card.href = `https://twitch.tv/${m.login}`; card.target = '_blank'; card.rel = 'noopener noreferrer';
                     card.className = 'streamer-card';
                     card.dataset.followers = String(m.followers || 0);
                     card.dataset.activeMod = m.active ? 'true' : 'false';
                     card.dataset.partner = m.isPartner ? 'true' : 'false';
 
-                    const avatarWrap = document.createElement('div');
-                    avatarWrap.className = 'avatar-wrapper';
+                    const avatarWrap = document.createElement('div'); avatarWrap.className = 'avatar-wrapper';
                     const img = document.createElement('img');
                     img.src = (m.avatar || '').replace('150x150.png', '300x300.png');
-                    img.alt = m.displayName || m.login;
-                    img.className = 'streamer-avatar';
-                    img.loading = 'lazy';
+                    img.alt = m.displayName || m.login; img.className = 'streamer-avatar'; img.loading = 'lazy';
                     avatarWrap.appendChild(img);
 
-                    const info = document.createElement('div');
-                    info.className = 'streamer-info';
-                    const h3 = document.createElement('h3');
-                    setCardHeading(h3, m.displayName || m.login, Boolean(m.isPartner));
-                    const follP = document.createElement('p');
-                    follP.className = 'followers';
-                    const numSpan = document.createElement('span');
-                    numSpan.className = 'follower-num';
-                    numSpan.textContent = (m.followers || 0).toLocaleString('en-US');
-                    const lblSpan = document.createElement('span');
-                    lblSpan.className = 'follower-label';
-                    lblSpan.textContent = 'followers';
-                    follP.appendChild(numSpan);
-                    follP.appendChild(document.createTextNode(' '));
-                    follP.appendChild(lblSpan);
-                    info.appendChild(h3);
-                    info.appendChild(follP);
+                    const info = document.createElement('div'); info.className = 'streamer-info';
+                    const h3 = document.createElement('h3'); setCardHeading(h3, m.displayName || m.login, Boolean(m.isPartner));
+                    const follP = document.createElement('p'); follP.className = 'followers';
+                    const numSpan = document.createElement('span'); numSpan.className = 'follower-num'; numSpan.textContent = (m.followers || 0).toLocaleString('en-US');
+                    const lblSpan = document.createElement('span'); lblSpan.className = 'follower-label'; lblSpan.textContent = 'followers';
+                    follP.appendChild(numSpan); follP.appendChild(document.createTextNode(' ')); follP.appendChild(lblSpan);
+                    info.appendChild(h3); info.appendChild(follP);
 
-                    const right = document.createElement('div');
-                    right.className = 'card-right';
+                    const right = document.createElement('div'); right.className = 'card-right';
                     right.innerHTML = '<svg class="streamer-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>';
-
-                    card.appendChild(avatarWrap);
-                    card.appendChild(info);
-                    card.appendChild(right);
+                    card.appendChild(avatarWrap); card.appendChild(info); card.appendChild(right);
                     return card;
                 }
 
@@ -1695,59 +1737,40 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
                 const spotlightAllBtn = document.getElementById('spotlightShowAllBtn');
                 const crumbCurrent = document.getElementById('explorerCrumbCurrent');
                 const statusShownEl = document.getElementById('statusItemsShown');
-
                 let latestLiveEntries = [];
 
                 function sortCardsInDom() {
                     const cards = Array.from(streamersGrid.querySelectorAll('.streamer-card'));
                     const sorted = [...cards].sort((a, b) => {
                         if (sortMode === 'live-first') {
-                            const la = a.dataset.live === 'true' ? 1 : 0;
-                            const lb = b.dataset.live === 'true' ? 1 : 0;
+                            const la = a.dataset.live === 'true' ? 1 : 0, lb = b.dataset.live === 'true' ? 1 : 0;
                             if (lb !== la) return lb - la;
-                            return (parseInt(b.dataset.followers, 10) || 0) - (parseInt(a.dataset.followers, 10) || 0);
                         }
                         if (sortMode === 'alpha') {
-                            const na = (a.querySelector('h3')?.textContent || '').trim().toLowerCase();
-                            const nb = (b.querySelector('h3')?.textContent || '').trim().toLowerCase();
-                            return na.localeCompare(nb);
+                            return (a.querySelector('h3')?.textContent || '').trim().toLowerCase().localeCompare((b.querySelector('h3')?.textContent || '').trim().toLowerCase());
                         }
                         return (parseInt(b.dataset.followers, 10) || 0) - (parseInt(a.dataset.followers, 10) || 0);
                     });
                     if (sorted.some((c, i) => c !== cards[i])) {
-                        const frag = document.createDocumentFragment();
-                        sorted.forEach(c => frag.appendChild(c));
-                        streamersGrid.appendChild(frag);
+                        const frag = document.createDocumentFragment(); sorted.forEach(c => frag.appendChild(c)); streamersGrid.appendChild(frag);
                     }
                 }
 
-                document.querySelectorAll('[data-sort-mode]').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        sortMode = btn.getAttribute('data-sort-mode') || 'followers';
-                        document.querySelectorAll('[data-sort-mode]').forEach(b => b.classList.toggle('active-toggle', b === btn));
-                        sortCardsInDom();
-                        playAeroSound('click');
-                    });
-                });
-
-                document.querySelectorAll('[data-view-mode]').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const vm = btn.getAttribute('data-view-mode');
-                        streamersGrid.classList.toggle('list-view', vm === 'list');
-                        document.querySelectorAll('[data-view-mode]').forEach(b => b.classList.toggle('active-toggle', b === btn));
-                        playAeroSound('click');
-                    });
-                });
-
-                document.getElementById('crumbResetRoles')?.addEventListener('click', () => {
-                    if (searchInput) { searchInput.value = ''; syncClearBtn(); }
-                    setActiveFilter('all');
-                });
+                document.querySelectorAll('[data-sort-mode]').forEach(btn => btn.addEventListener('click', () => {
+                    sortMode = btn.getAttribute('data-sort-mode') || 'followers';
+                    document.querySelectorAll('[data-sort-mode]').forEach(b => b.classList.toggle('active-toggle', b === btn));
+                    sortCardsInDom(); playAeroSound('click');
+                }));
+                document.querySelectorAll('[data-view-mode]').forEach(btn => btn.addEventListener('click', () => {
+                    streamersGrid.classList.toggle('list-view', btn.getAttribute('data-view-mode') === 'list');
+                    document.querySelectorAll('[data-view-mode]').forEach(b => b.classList.toggle('active-toggle', b === btn));
+                    playAeroSound('click');
+                }));
+                document.getElementById('crumbResetRoles')?.addEventListener('click', () => { if (searchInput) { searchInput.value = ''; syncClearBtn(); } setActiveFilter('all'); });
 
                 function updateSpotlightVisibility() {
                     if (!spotlightPanel) return;
-                    const query = (searchInput?.value || '').trim();
-                    spotlightPanel.hidden = !(latestLiveEntries.length > 0 && activeFilter === 'all' && !query);
+                    spotlightPanel.hidden = !(latestLiveEntries.length > 0 && activeFilter === 'all' && !(searchInput?.value || '').trim());
                 }
 
                 function renderSpotlight(entries) {
@@ -1755,144 +1778,57 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
                     window.__tukLiveList = [...entries].sort((a, b) => b.viewers - a.viewers);
                     if (!spotlightGrid || !spotlightPanel) return;
                     spotlightGrid.textContent = '';
-
-                    const topLive = window.__tukLiveList.slice(0, 3);
-                    topLive.forEach(item => {
+                    window.__tukLiveList.slice(0, 3).forEach(item => {
                         const a = document.createElement('a');
-                        a.href = `https://twitch.tv/${item.login}`;
-                        a.target = '_blank';
-                        a.rel = 'noopener noreferrer';
-                        a.className = 'spotlight-card';
-
-                        const av = document.createElement('img');
-                        av.src = item.avatar;
-                        av.alt = item.displayName;
-                        av.className = 'spotlight-avatar';
-
-                        const info = document.createElement('div');
-                        info.className = 'spotlight-info';
-
-                        const topRow = document.createElement('div');
-                        topRow.className = 'spotlight-top-row';
-
-                        const nameEl = document.createElement('span');
-                        nameEl.className = 'spotlight-name';
-                        nameEl.textContent = item.displayName;
-
-                        const badge = document.createElement('span');
-                        badge.className = 'live-pill';
-                        badge.textContent = 'LIVE';
-
-                        topRow.appendChild(nameEl);
-                        topRow.appendChild(badge);
-
-                        const meta = document.createElement('div');
-                        meta.className = 'spotlight-meta';
-                        const gameSpan = document.createElement('span');
-                        gameSpan.className = 'live-game';
-                        gameSpan.textContent = item.game || 'Live';
-                        meta.appendChild(gameSpan);
-                        meta.appendChild(document.createTextNode(` \u00b7 ${formatViewers(item.viewers)}`));
-
-                        info.appendChild(topRow);
-                        info.appendChild(meta);
-                        a.appendChild(av);
-                        a.appendChild(info);
-                        spotlightGrid.appendChild(a);
+                        a.href = `https://twitch.tv/${item.login}`; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'spotlight-card';
+                        const av = document.createElement('img'); av.src = item.avatar; av.alt = item.displayName; av.className = 'spotlight-avatar';
+                        const info = document.createElement('div'); info.className = 'spotlight-info';
+                        const topRow = document.createElement('div'); topRow.className = 'spotlight-top-row';
+                        const nameEl = document.createElement('span'); nameEl.className = 'spotlight-name'; nameEl.textContent = item.displayName;
+                        const badge = document.createElement('span'); badge.className = 'live-pill'; badge.textContent = 'LIVE';
+                        topRow.appendChild(nameEl); topRow.appendChild(badge);
+                        const meta = document.createElement('div'); meta.className = 'spotlight-meta';
+                        const gameSpan = document.createElement('span'); gameSpan.className = 'live-game'; gameSpan.textContent = item.game || 'Live';
+                        meta.appendChild(gameSpan); meta.appendChild(document.createTextNode(` \u00b7 ${formatViewers(item.viewers)}`));
+                        info.appendChild(topRow); info.appendChild(meta); a.appendChild(av); a.appendChild(info); spotlightGrid.appendChild(a);
                     });
-
-                    if (spotlightAllBtn) {
-                        if (entries.length > 3) {
-                            spotlightAllBtn.textContent = `Show all ${entries.length} live \u2192`;
-                            spotlightAllBtn.hidden = false;
-                        } else {
-                            spotlightAllBtn.hidden = true;
-                        }
-                    }
-
+                    if (spotlightAllBtn) { spotlightAllBtn.textContent = `Show all ${entries.length} live \u2192`; spotlightAllBtn.hidden = entries.length <= 3; }
                     updateSpotlightVisibility();
                 }
 
                 function applyFilters() {
                     const query = (searchInput?.value || '').trim().toLowerCase();
-                    const cards = streamersGrid.querySelectorAll('.streamer-card');
                     let visibleCount = 0;
-
-                    cards.forEach(card => {
+                    streamersGrid.querySelectorAll('.streamer-card').forEach(card => {
                         const name = (card.querySelector('h3')?.textContent || '').trim().toLowerCase();
                         const isLive = card.dataset.live === 'true';
                         const isPartner = card.dataset.partner === 'true' || Boolean(card.querySelector('.verified-badge'));
-                        const matchesSearch = !query || name.includes(query);
-                        const matchesTab =
-                            activeFilter === 'all' ||
-                            (activeFilter === 'partners' && isPartner) ||
-                            (activeFilter === 'live' && isLive);
-
-                        if (matchesSearch && matchesTab) {
-                            card.style.display = 'flex';
-                            visibleCount++;
-                        } else {
-                            card.style.display = 'none';
-                        }
+                        const show = (!query || name.includes(query)) && (activeFilter === 'all' || (activeFilter === 'partners' && isPartner) || (activeFilter === 'live' && isLive));
+                        card.style.display = show ? 'flex' : 'none';
+                        if (show) visibleCount++;
                     });
-
                     if (emptyState) emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
-                    if (statusShownEl) statusShownEl.textContent = `${visibleCount} ${visibleCount === 1 ? 'channel' : 'channels'}`;
-                    if (crumbCurrent) {
-                        if (query) crumbCurrent.textContent = `Search: "${query}"`;
-                        else if (activeFilter === 'partners') crumbCurrent.textContent = 'Partners';
-                        else if (activeFilter === 'live') crumbCurrent.textContent = 'Live Now';
-                        else crumbCurrent.textContent = 'All Channels';
-                    }
+                    if (statusShownEl) statusShownEl.textContent = `${visibleCount} ${visibleCount === 1 ? 'item' : 'items'}`;
+                    if (crumbCurrent) crumbCurrent.textContent = query ? `Search: "${query}"` : activeFilter === 'partners' ? 'Partners' : activeFilter === 'live' ? 'Live Now' : 'All Channels';
                     updateSpotlightVisibility();
                 }
 
-                function setActiveFilter(filterName) {
-                    activeFilter = filterName;
-                    filterTabs.forEach(t => t.classList.toggle('active', t.getAttribute('data-filter') === filterName));
-                    applyFilters();
-                }
-
+                function setActiveFilter(f) { activeFilter = f; filterTabs.forEach(t => t.classList.toggle('active', t.getAttribute('data-filter') === f)); applyFilters(); }
                 window.__setRolesFilter = (nextFilter) => {
                     restoreMainWindow();
-                    if (nextFilter === 'toggle-live') setActiveFilter(activeFilter === 'live' ? 'all' : 'live');
-                    else setActiveFilter(nextFilter);
-                    const scroller = document.querySelector('.explorer-content');
-                    if (scroller) scroller.scrollTo({ top: 0, behavior: 'smooth' });
+                    setActiveFilter(nextFilter === 'toggle-live' ? (activeFilter === 'live' ? 'all' : 'live') : nextFilter);
+                    document.querySelector('.explorer-content')?.scrollTo({ top: 0, behavior: 'smooth' });
                 };
+                filterTabs.forEach(tab => tab.addEventListener('click', () => { setActiveFilter(tab.getAttribute('data-filter') || 'all'); playAeroSound('click'); }));
+                spotlightAllBtn?.addEventListener('click', () => setActiveFilter('live'));
 
-                filterTabs.forEach(tab => {
-                    tab.addEventListener('click', () => {
-                        setActiveFilter(tab.getAttribute('data-filter') || 'all');
-                        playAeroSound('click');
-                    });
-                });
-
-                if (spotlightAllBtn) spotlightAllBtn.addEventListener('click', () => setActiveFilter('live'));
-
-                function syncClearBtn() {
-                    if (clearSearchBtn && searchInput) clearSearchBtn.hidden = searchInput.value.length === 0;
-                }
-
+                function syncClearBtn() { if (clearSearchBtn && searchInput) clearSearchBtn.hidden = searchInput.value.length === 0; }
                 if (searchInput) {
                     searchInput.addEventListener('input', () => { syncClearBtn(); applyFilters(); });
-                    searchInput.addEventListener('keydown', (e) => {
-                        if (e.key === 'Escape') {
-                            if (searchInput.value) { searchInput.value = ''; syncClearBtn(); applyFilters(); }
-                            else searchInput.blur();
-                        }
-                    });
+                    searchInput.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (searchInput.value) { searchInput.value = ''; syncClearBtn(); applyFilters(); } else searchInput.blur(); } });
                     syncClearBtn();
                 }
-
-                if (clearSearchBtn && searchInput) {
-                    clearSearchBtn.addEventListener('click', () => {
-                        searchInput.value = '';
-                        syncClearBtn();
-                        applyFilters();
-                        searchInput.focus();
-                    });
-                }
+                clearSearchBtn?.addEventListener('click', () => { if (searchInput) { searchInput.value = ''; syncClearBtn(); applyFilters(); searchInput.focus(); } });
 
                 if (window.__rolesKeyHandler) document.removeEventListener('keydown', window.__rolesKeyHandler);
                 window.__rolesKeyHandler = (e) => {
@@ -1903,209 +1839,113 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
                     if (input && input.isConnected) { e.preventDefault(); input.focus(); }
                 };
                 document.addEventListener('keydown', window.__rolesKeyHandler);
-
                 setActiveFilter(activeFilter);
 
                 function getCardLogin(card) {
                     const href = card.getAttribute('href') || '';
-                    if (!href.includes('twitch.tv/')) return '';
-                    return href.split('twitch.tv/')[1].split('/')[0].split('?')[0].toLowerCase().trim();
+                    return href.includes('twitch.tv/') ? href.split('twitch.tv/')[1].split('/')[0].split('?')[0].toLowerCase().trim() : '';
                 }
 
                 (async function updateAndSortStreamers() {
                     const rolesMods = await fetchRolesTvMods();
                     if (!streamersGrid.isConnected) return;
-
                     if (Array.isArray(rolesMods) && rolesMods.length >= 10) {
                         const existingMap = new Map();
-                        streamersGrid.querySelectorAll('.streamer-card').forEach(card => {
-                            const login = getCardLogin(card);
-                            if (login) existingMap.set(login, card);
-                        });
+                        streamersGrid.querySelectorAll('.streamer-card').forEach(c => { const l = getCardLogin(c); if (l) existingMap.set(l, c); });
                         const rolesMap = new Map();
                         rolesMods.forEach(m => rolesMap.set(m.login.toLowerCase(), m));
-                        existingMap.forEach((card, login) => { if (!rolesMap.has(login)) card.remove(); });
-                        const newFrag = document.createDocumentFragment();
+                        existingMap.forEach((c, l) => { if (!rolesMap.has(l)) c.remove(); });
+                        const frag = document.createDocumentFragment();
                         rolesMods.forEach(m => {
-                            const login = m.login.toLowerCase();
-                            const existing = existingMap.get(login);
-                            if (existing) existing.dataset.activeMod = m.active ? 'true' : 'false';
-                            else newFrag.appendChild(createStreamerCard(m));
+                            const ex = existingMap.get(m.login.toLowerCase());
+                            if (ex) ex.dataset.activeMod = m.active ? 'true' : 'false';
+                            else frag.appendChild(createStreamerCard(m));
                         });
-                        if (newFrag.childNodes.length > 0) streamersGrid.appendChild(newFrag);
+                        if (frag.childNodes.length > 0) streamersGrid.appendChild(frag);
                     }
 
                     const cards = Array.from(streamersGrid.querySelectorAll('.streamer-card'));
                     if (cards.length === 0) return;
+                    const logins = [], seen = new Set();
+                    cards.forEach(c => { const l = getCardLogin(c); if (l && !seen.has(l)) { seen.add(l); logins.push(l); } });
 
-                    const logins = [];
-                    const loginSeen = new Set();
-                    cards.forEach(card => {
-                        const login = getCardLogin(card);
-                        if (login && !loginSeen.has(login)) { loginSeen.add(login); logins.push(login); }
-                    });
-
-                    const gqlDataMap = new Map();
-                    const checkedLogins = new Set();
-                    const chunkPromises = [];
-
+                    const gqlDataMap = new Map(), checkedLogins = new Set(), chunkPromises = [];
                     for (let i = 0; i < logins.length; i += 80) {
                         const chunk = logins.slice(i, i + 80);
                         chunkPromises.push(
                             fetch(TWITCH_GQL_URL, {
                                 method: 'POST',
                                 headers: { 'Client-ID': TWITCH_CLIENT_ID, 'Content-Type': 'application/json' },
-                                body: JSON.stringify([{
-                                    operationName: 'GetChannelState',
-                                    query: 'query GetChannelState($logins: [String!]) { users(logins: $logins) { id login displayName profileImageURL(width: 300) followers { totalCount } roles { isPartner } stream { id viewersCount game { name } title } } }',
-                                    variables: { logins: chunk }
-                                }])
-                            })
-                            .then(res => res.ok ? res.json() : null)
-                            .then(data => {
+                                body: JSON.stringify([{ operationName: 'GetChannelState', query: 'query GetChannelState($logins: [String!]) { users(logins: $logins) { id login displayName profileImageURL(width: 300) followers { totalCount } roles { isPartner } stream { id viewersCount game { name } title } } }', variables: { logins: chunk } }])
+                            }).then(r => r.ok ? r.json() : null).then(data => {
                                 const users = Array.isArray(data) ? data[0]?.data?.users : null;
-                                if (Array.isArray(users)) {
-                                    chunk.forEach(l => checkedLogins.add(l));
-                                    users.forEach(u => { if (u && u.login) gqlDataMap.set(u.login.toLowerCase(), u); });
-                                }
-                            })
-                            .catch(() => {})
+                                if (Array.isArray(users)) { chunk.forEach(l => checkedLogins.add(l)); users.forEach(u => { if (u && u.login) gqlDataMap.set(u.login.toLowerCase(), u); }); }
+                            }).catch(() => {})
                         );
                     }
-
                     await Promise.all(chunkPromises);
                     if (!streamersGrid.isConnected) return;
 
-                    let liveCount = 0;
-                    let partnerCount = 0;
-                    let totalFollowers = 0;
-                    const remainingCards = [];
-                    const liveEntries = [];
+                    let liveCount = 0, partnerCount = 0, totalFollowers = 0;
+                    const remainingCards = [], liveEntries = [];
 
                     cards.forEach(card => {
                         const channel = getCardLogin(card);
                         const user = gqlDataMap.get(channel);
-                        const isActiveMod = card.dataset.activeMod !== 'false';
-
-                        if (checkedLogins.has(channel) && !isActiveMod && (!user || !user.roles?.isPartner)) {
-                            card.remove();
-                            return;
-                        }
+                        if (checkedLogins.has(channel) && card.dataset.activeMod === 'false' && (!user || !user.roles?.isPartner)) { card.remove(); return; }
 
                         const numEl = card.querySelector('.follower-num');
-                        let followers = parseInt(card.dataset.followers || (numEl?.textContent || '').replace(/,/g, ''), 10);
-                        if (isNaN(followers)) followers = 0;
-
+                        let followers = parseInt(card.dataset.followers || (numEl?.textContent || '').replace(/,/g, ''), 10) || 0;
                         const avatarEl = card.querySelector('.streamer-avatar');
-                        let avatarUrl = avatarEl?.src || '';
-                        let displayName = (card.querySelector('.streamer-info h3')?.textContent || channel).trim();
+                        let avatarUrl = avatarEl?.src || '', displayName = (card.querySelector('.streamer-info h3')?.textContent || channel).trim();
 
                         if (user) {
-                            if (typeof user.followers?.totalCount === 'number') {
-                                followers = user.followers.totalCount;
-                                if (numEl) numEl.textContent = followers.toLocaleString('en-US');
-                            }
-                            if (avatarEl && user.profileImageURL && avatarEl.src !== user.profileImageURL) {
-                                avatarEl.src = user.profileImageURL;
-                            }
+                            if (typeof user.followers?.totalCount === 'number') { followers = user.followers.totalCount; if (numEl) numEl.textContent = followers.toLocaleString('en-US'); }
+                            if (avatarEl && user.profileImageURL && avatarEl.src !== user.profileImageURL) avatarEl.src = user.profileImageURL;
                             if (user.profileImageURL) avatarUrl = user.profileImageURL;
-
                             const isPartner = Boolean(user.roles?.isPartner);
                             displayName = user.displayName || channel;
                             const h3 = card.querySelector('.streamer-info h3');
-                            const curName = (h3?.textContent || '').trim();
-                            const curPartner = card.dataset.partner === 'true' || Boolean(h3?.querySelector('.verified-badge'));
-                            if (h3 && (curName !== displayName || curPartner !== isPartner)) {
-                                setCardHeading(h3, displayName, isPartner);
-                            }
+                            if (h3 && ((h3.textContent || '').trim() !== displayName || (card.dataset.partner === 'true') !== isPartner)) setCardHeading(h3, displayName, isPartner);
                             card.dataset.partner = isPartner ? 'true' : 'false';
                         }
 
                         card.dataset.followers = String(followers);
                         totalFollowers += followers;
-
-                        const stream = user?.stream || null;
-                        const isLive = Boolean(stream);
+                        const stream = user?.stream || null, isLive = Boolean(stream);
                         card.dataset.live = isLive ? 'true' : 'false';
                         card.classList.toggle('is-live', isLive);
 
-                        const infoEl = card.querySelector('.streamer-info');
-                        const cardRight = card.querySelector('.card-right');
-                        const existingBadge = card.querySelector('.live-pill');
-                        let existingMeta = card.querySelector('.live-meta');
-
+                        const infoEl = card.querySelector('.streamer-info'), cardRight = card.querySelector('.card-right');
+                        const existingBadge = card.querySelector('.live-pill'); let existingMeta = card.querySelector('.live-meta');
                         if (isLive) {
                             liveCount++;
-                            liveEntries.push({
-                                login: channel,
-                                displayName,
-                                avatar: avatarUrl,
-                                viewers: stream.viewersCount || 0,
-                                game: stream.game?.name || 'Live'
-                            });
-
-                            if (!existingBadge && cardRight) {
-                                const badge = document.createElement('span');
-                                badge.className = 'live-pill';
-                                badge.innerHTML = '<span class="live-pill-dot"></span>LIVE';
-                                cardRight.appendChild(badge);
-                            }
-
-                            const gameLabel = stream.game?.name || 'Live';
-                            const viewerLabel = `${formatViewers(stream.viewersCount || 0)} viewers`;
-                            if (!existingMeta && infoEl) {
-                                existingMeta = document.createElement('p');
-                                existingMeta.className = 'live-meta';
-                                infoEl.appendChild(existingMeta);
-                            }
+                            liveEntries.push({ login: channel, displayName, avatar: avatarUrl, viewers: stream.viewersCount || 0, game: stream.game?.name || 'Live' });
+                            if (!existingBadge && cardRight) { const badge = document.createElement('span'); badge.className = 'live-pill'; badge.innerHTML = '<span class="live-pill-dot"></span>LIVE'; cardRight.appendChild(badge); }
+                            if (!existingMeta && infoEl) { existingMeta = document.createElement('p'); existingMeta.className = 'live-meta'; infoEl.appendChild(existingMeta); }
                             if (existingMeta) {
                                 existingMeta.textContent = '';
-                                const gameSpan = document.createElement('span');
-                                gameSpan.className = 'live-game';
-                                gameSpan.textContent = gameLabel;
-                                const viewersSpan = document.createElement('span');
-                                viewersSpan.className = 'live-viewers';
-                                viewersSpan.textContent = viewerLabel;
-                                existingMeta.appendChild(gameSpan);
-                                existingMeta.appendChild(document.createTextNode(' \u00b7 '));
-                                existingMeta.appendChild(viewersSpan);
+                                const gs = document.createElement('span'); gs.className = 'live-game'; gs.textContent = stream.game?.name || 'Live';
+                                const vs = document.createElement('span'); vs.className = 'live-viewers'; vs.textContent = `${formatViewers(stream.viewersCount || 0)} viewers`;
+                                existingMeta.appendChild(gs); existingMeta.appendChild(document.createTextNode(' \u00b7 ')); existingMeta.appendChild(vs);
                             }
-                        } else {
-                            if (existingBadge) existingBadge.remove();
-                            if (existingMeta) existingMeta.remove();
-                        }
+                        } else { existingBadge?.remove(); existingMeta?.remove(); }
 
                         if (card.dataset.partner === 'true' || Boolean(card.querySelector('.verified-badge'))) partnerCount++;
                         remainingCards.push(card);
                     });
 
                     sortCardsInDom();
-
-                    const allTabCountEl = document.getElementById('allTabCount');
-                    const partnersTabCountEl = document.getElementById('partnersTabCount');
-                    const liveTabCountEl = document.getElementById('liveTabCount');
-                    const totalFollowersEl = document.getElementById('totalTwitchFollowers');
-                    const statusSummaryEl = document.getElementById('statusExtraSummary');
-                    const deskBadge = document.getElementById('desktopRolesBadge');
                     const totalFollowersStr = totalFollowers > 0 ? `${(totalFollowers / 1000000).toFixed(1)}M+` : null;
-
-                    if (allTabCountEl) allTabCountEl.textContent = remainingCards.length;
-                    if (partnersTabCountEl) partnersTabCountEl.textContent = partnerCount;
-                    if (liveTabCountEl) liveTabCountEl.textContent = liveCount;
-                    if (totalFollowersEl && totalFollowersStr) totalFollowersEl.textContent = totalFollowersStr;
-                    if (deskBadge) deskBadge.textContent = String(remainingCards.length);
-                    if (statusSummaryEl) statusSummaryEl.textContent = `${partnerCount} Partners \u00b7 ${totalFollowersStr || '15.4M+'} Followers \u00b7 ${liveCount} Live`;
+                    const setTxt = (id, v) => { const el = document.getElementById(id); if (el && v != null) el.textContent = String(v); };
+                    setTxt('allTabCount', remainingCards.length);
+                    setTxt('partnersTabCount', partnerCount);
+                    setTxt('liveTabCount', liveCount);
+                    setTxt('totalTwitchFollowers', totalFollowersStr);
+                    setTxt('desktopRolesBadge', remainingCards.length);
+                    setTxt('statusExtraSummary', `${partnerCount} Partners \u00b7 ${totalFollowersStr || '15.4M+'} Followers \u00b7 ${liveCount} Live`);
                     setGlobalLiveCount(liveCount);
-
-                    try {
-                        localStorage.setItem('tuk_live_summary_v1', JSON.stringify({
-                            ts: Date.now(),
-                            liveCount,
-                            totalChannels: remainingCards.length,
-                            totalFollowersStr
-                        }));
-                    } catch (e) {}
-
+                    try { localStorage.setItem('tuk_live_summary_v1', JSON.stringify({ ts: Date.now(), liveCount, totalChannels: remainingCards.length, totalFollowersStr })); } catch (e) {}
                     renderSpotlight(liveEntries);
                     applyFilters();
                 })();
@@ -2113,108 +1953,69 @@ Click anywhere or press any key to reboot TukOS 7...</pre>
         }
 
         // =====================================================================
-        // 10. Smooth OS Window Router (Instant Switching Without Killing Apps/Radio)
+        // 11. Smooth OS Window Router
         // =====================================================================
-        const pageCache = {};
-        let isNavigating = false;
-
-        function normalizeRoute(pathname) {
-            return pathname.split('?')[0].replace(/\/index\.html$/, '').replace(/\/+$/, '') || '/';
-        }
+        const pageCache = {}; let isNavigating = false;
+        function normalizeRoute(pathname) { return pathname.split('?')[0].replace(/\/index\.html$/, '').replace(/\/+$/, '') || '/'; }
 
         async function fetchPageData(route) {
             if (pageCache[route]) return pageCache[route];
-            const url = route === '/roles' ? '/roles/' : '/';
-            const res = await fetch(url);
-            const html = await res.text();
-            const doc = new DOMParser().parseFromString(html, 'text/html');
-            const wrapper = doc.getElementById('page-wrapper');
-            const data = { title: doc.title, content: wrapper ? wrapper.innerHTML : '' };
+            const res = await fetch(route === '/roles' ? '/roles/' : '/');
+            const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+            const data = { title: doc.title, content: doc.getElementById('page-wrapper')?.innerHTML || '' };
             pageCache[route] = data;
             return data;
         }
 
         const initialRoute = normalizeRoute(window.location.pathname);
         const currentWrapper = document.getElementById('page-wrapper');
-        if (currentWrapper) {
-            pageCache[initialRoute] = { title: document.title, content: currentWrapper.innerHTML };
-        }
+        if (currentWrapper) pageCache[initialRoute] = { title: document.title, content: currentWrapper.innerHTML };
         fetchPageData(initialRoute === '/roles' ? '/' : '/roles').catch(() => {});
 
         async function navigateTo(targetPath, pushState = true) {
             setStartMenuOpen(false);
             calendarFlyout?.classList.remove('open');
             desktopCtxMenu?.classList.remove('open');
-            const targetRoute = normalizeRoute(targetPath);
-            const currentRoute = normalizeRoute(window.location.pathname);
+            const targetRoute = normalizeRoute(targetPath), currentRoute = normalizeRoute(window.location.pathname);
             const queryStr = targetPath.includes('?') ? targetPath.split('?')[1] : '';
             const filterParam = new URLSearchParams(queryStr).get('filter');
 
             if (targetRoute === currentRoute && pushState) {
                 restoreMainWindow();
-                if (targetRoute === '/roles' && filterParam && window.__setRolesFilter) {
-                    window.__setRolesFilter(filterParam === 'live' ? 'toggle-live' : filterParam);
-                }
+                if (targetRoute === '/roles' && filterParam && window.__setRolesFilter) window.__setRolesFilter(filterParam === 'live' ? 'toggle-live' : filterParam);
                 playAeroSound('click');
                 return;
             }
             if (isNavigating) return;
             isNavigating = true;
             playAeroSound('open');
-
-            document.querySelectorAll('.taskbar-apps a.taskbar-tab').forEach(tab => {
-                const tabRoute = normalizeRoute(tab.getAttribute('href') || '');
-                tab.classList.toggle('active', tabRoute === targetRoute);
-            });
+            document.querySelectorAll('.taskbar-apps a.taskbar-tab').forEach(tab => tab.classList.toggle('active', normalizeRoute(tab.getAttribute('href') || '') === targetRoute));
 
             const wrapper = document.getElementById('page-wrapper');
             if (!wrapper) { window.location.href = targetPath; return; }
-
             try {
                 wrapper.classList.add('page-leave');
-                const [pageData] = await Promise.all([
-                    fetchPageData(targetRoute),
-                    new Promise(r => setTimeout(r, 120))
-                ]);
-
-                const finalUrl = queryStr ? `${targetRoute}?${queryStr}` : targetRoute;
-                if (pushState) history.pushState({ route: targetRoute }, pageData.title, finalUrl);
+                const [pageData] = await Promise.all([fetchPageData(targetRoute), new Promise(r => setTimeout(r, 110))]);
+                if (pushState) history.pushState({ route: targetRoute }, pageData.title, queryStr ? `${targetRoute}?${queryStr}` : targetRoute);
                 document.title = pageData.title;
                 window.scrollTo({ top: 0, behavior: 'instant' });
-
                 wrapper.innerHTML = pageData.content;
                 wrapper.classList.remove('page-leave');
                 wrapper.classList.add('page-enter');
-
                 initPageFeatures(filterParam);
-
-                requestAnimationFrame(() => {
-                    requestAnimationFrame(() => {
-                        wrapper.classList.remove('page-enter');
-                        isNavigating = false;
-                    });
-                });
-            } catch (e) {
-                window.location.href = targetPath;
-            }
+                void wrapper.offsetWidth;
+                wrapper.classList.remove('page-enter');
+                isNavigating = false;
+            } catch (e) { window.location.href = targetPath; }
         }
 
         document.addEventListener('click', (e) => {
             const link = e.target.closest('a[href]');
-            if (!link) return;
-            if (link.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-            const href = link.getAttribute('href') || '';
-            const base = normalizeRoute(href);
-            if (href.startsWith('/') && (base === '/' || base === '/roles')) {
-                e.preventDefault();
-                navigateTo(href, true);
-            }
+            if (!link || link.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            const href = link.getAttribute('href') || '', base = normalizeRoute(href);
+            if (href.startsWith('/') && (base === '/' || base === '/roles')) { e.preventDefault(); navigateTo(href, true); }
         });
-
-        window.addEventListener('popstate', () => {
-            navigateTo(window.location.pathname + window.location.search, false);
-        });
-
+        window.addEventListener('popstate', () => navigateTo(window.location.pathname + window.location.search, false));
         initPageFeatures();
     </script>
 </body>
