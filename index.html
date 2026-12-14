@@ -8,9 +8,9 @@
     <link rel="icon" href="/tukL.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400&family=Inter:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Chilanka&family=Reenie+Beanie&family=Space+Grotesk:wght@500;700&family=VT323&display=swap" rel="stylesheet">
-    <link rel="preload" href="/logo.gif" as="image">
-    <link rel="stylesheet" href="/style.css?v=114">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" href="/logo.webp" as="image" type="image/webp">
+    <link rel="stylesheet" href="/style.css?v=115">
 </head>
 <body>
     
@@ -101,7 +101,10 @@
 
             <!-- Right Side: Visuals -->
             <div class="hero-visuals fade-up delay-4">
-                <img src="/logo.gif" alt="3D Logo" class="custom-3d-logo">
+                <picture>
+                    <source srcset="/logo.webp" type="image/webp">
+                    <img src="/logo.gif" alt="3D Logo" class="custom-3d-logo" decoding="async">
+                </picture>
             </div>
         </div>
     </main>
@@ -114,7 +117,10 @@
                 <p>I use the chat tool <a href="https://chatty.github.io/" target="_blank" rel="noopener noreferrer">Chatty</a> to moderate streamers because it is much clearer and easier to follow in fast-moving chats.</p>
             </div>
             <div class="chatty-visual">
-                <img src="/alien.gif" alt="Alien Logo" class="chatty-logo-img">
+                <picture>
+                    <source srcset="/alien.webp" type="image/webp">
+                    <img src="/alien.gif" alt="Alien Logo" class="chatty-logo-img" loading="lazy" decoding="async">
+                </picture>
             </div>
         </div>
     </section>
