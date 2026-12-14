@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#104e8b">
     <link rel="icon" href="/tukL.png" type="image/png">
     <link rel="preload" href="/aero-bg.webp?v=2" as="image" type="image/webp">
-    <link rel="stylesheet" href="/style.css?v=220">
+    <link rel="stylesheet" href="/style.css?v=223">
 </head>
 <body>
     <div class="aero-bg" aria-hidden="true"></div>
@@ -41,12 +41,12 @@
             </span>
             <span>Twitch</span>
         </a>
-        <a href="https://discord.gg/vnYaYtHwxq" target="_blank" rel="noopener noreferrer" class="desktop-icon" data-icon-id="discord" draggable="false">
+        <button type="button" class="desktop-icon" data-icon-id="discord" data-action="open-discord" draggable="false">
             <span class="desktop-icon-art icon-discord">
                 <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
             </span>
             <span>Discord</span>
-        </a>
+        </button>
     </aside>
     <div class="desktop-select-box" id="desktopSelectBox" aria-hidden="true"></div>
 
@@ -345,7 +345,92 @@
             </div>
             <a href="https://twitch.tv/tuk7" target="_blank" rel="noopener noreferrer" class="start-right-link">Twitch (@tuk7)</a>
             <a href="https://x.com/tukk7_" target="_blank" rel="noopener noreferrer" class="start-right-link">X (@tukk7_)</a>
-            <a href="https://discord.gg/vnYaYtHwxq" target="_blank" rel="noopener noreferrer" class="start-right-link">Discord Server</a>
+            <button type="button" class="start-right-link start-discord-link" id="startDiscordLink" data-action="open-discord" title="Preview twitch.tv/tuk7 Discord Server">
+                <span>Discord Server</span>
+                <span class="start-discord-pill" id="startDiscordOnline">12 online</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Windows 7 Aero Floating Discord Server Preview Window -->
+    <div class="aero-win floating-discord-win" id="discordPreviewWindow" role="dialog" aria-label="Discord Server Preview">
+        <div class="aero-titlebar">
+            <div class="aero-titlebar-left">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="#5865f2" style="flex-shrink:0;"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                <span class="aero-title-text">Discord &mdash; Server Preview</span>
+            </div>
+            <div class="aero-caption-btns">
+                <button type="button" class="win-cap-btn close-btn" data-action="close-discord" title="Close" aria-label="Close Discord Preview">
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="1.5" y1="1.5" x2="8.5" y2="8.5"/><line x1="8.5" y1="1.5" x2="1.5" y2="8.5"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="aero-win-client discord-preview-shell">
+            <div class="dp-banner">
+                <span class="dp-banner-label">Server Invite</span>
+                <span class="dp-boost-pill" id="dpBoostBadge">&#10022; Level 3 &middot; 14 Boosts</span>
+            </div>
+            <div class="dp-content">
+                <div class="dp-header-row">
+                    <img src="https://cdn.discordapp.com/icons/1512063679322132622/0905c249f6241ca7ca0634a4cad2f32f.webp?size=128" alt="twitch.tv/tuk7" class="dp-guild-icon" id="dpGuildIcon">
+                    <div class="dp-title-col">
+                        <div class="dp-guild-name-row">
+                            <span class="dp-guild-name" id="dpGuildName">twitch.tv/tuk7</span>
+                            <span class="dp-community-badge">Community</span>
+                        </div>
+                        <div class="dp-counts">
+                            <span class="dp-count-item"><span class="dp-dot-online"></span><span id="dpOnlineCount">12 Online</span></span>
+                            <span class="dp-count-item"><span class="dp-dot-total"></span><span id="dpMemberCount">41 Members</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dp-inviter-box">
+                    <div class="dp-inviter-left">
+                        <img src="https://cdn.discordapp.com/avatars/984571423194497024/0708f78f31c2eda4c52d5298426fdaf7.webp?size=96" alt="Tuk" class="dp-inviter-avatar" id="dpInviterAvatar">
+                        <div>
+                            <span class="dp-inviter-label">Invited by</span>
+                            <span class="dp-inviter-name" id="dpInviterName">Tuk <span class="dp-clan-tag">7db</span></span>
+                        </div>
+                    </div>
+                    <span class="dp-invite-code">discord.gg/vnYaYtHwxq</span>
+                </div>
+
+                <div class="dp-perks">
+                    <span class="dp-perk">Community Hub</span>
+                    <span class="dp-perk">Mod &amp; Event Inquiries</span>
+                    <span class="dp-perk">Direct Contact with Tuk</span>
+                </div>
+
+                <div class="dp-actions">
+                    <a href="https://discord.gg/vnYaYtHwxq" target="_blank" rel="noopener noreferrer" class="dp-join-btn">
+                        <span>Join Server</span>
+                        <span>&nearr;</span>
+                    </a>
+                    <button type="button" class="dp-copy-btn" id="dpCopyInviteBtn" data-action="copy-discord-invite">Copy Invite</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Authentic Windows 7 Vertical Volume Slider Flyout -->
+    <div class="volume-flyout" id="volumeFlyout" role="dialog" aria-label="Windows 7 Volume Control">
+        <div class="volume-inner">
+            <div class="vol-head">
+                <span class="vol-device-icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                </span>
+                <span class="vol-pct" id="volPctLabel">80%</span>
+            </div>
+            <div class="vol-slider-wrap">
+                <div class="vol-track-bg"><div class="vol-track-fill" id="volFillBar"></div></div>
+                <div class="vol-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <input type="range" class="vol-slider" id="volumeSlider" min="0" max="100" step="1" value="80" aria-label="System Volume">
+            </div>
+            <button type="button" class="vol-mute-btn" id="volumeMuteBtn" title="Mute / Unmute" aria-label="Mute or unmute system sounds">
+                <svg id="volMuteIconOn" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <svg id="volMuteIconOff" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><line x1="23" y1="9" x2="17" y2="15" stroke="#dc2626" stroke-width="2.4"/><line x1="17" y1="9" x2="23" y2="15" stroke="#dc2626" stroke-width="2.4"/></svg>
+            </button>
         </div>
     </div>
 
@@ -402,12 +487,13 @@
                 <a href="https://x.com/tukk7_" target="_blank" rel="noopener noreferrer" class="tray-icon-link" aria-label="X">
                     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                 </a>
-                <a href="https://discord.gg/vnYaYtHwxq" target="_blank" rel="noopener noreferrer" class="tray-icon-link" aria-label="Discord">
+                <button type="button" class="tray-icon-link" data-action="open-discord" aria-label="Discord Server Preview" title="Preview Discord Server">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-                </a>
+                </button>
             </div>
-            <button type="button" class="tray-sound-btn" id="traySoundBtn" title="System Sounds: ON (Click to mute)" aria-label="Toggle System Sounds" aria-pressed="true">
-                <svg id="traySoundIconOn" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <button type="button" class="tray-sound-btn" id="traySoundBtn" title="Volume: 80%" aria-label="Volume Control" aria-expanded="false">
+                <svg id="traySoundIconHigh" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                <svg id="traySoundIconLow" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
                 <svg id="traySoundIconOff" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><line x1="23" y1="9" x2="17" y2="15" stroke="#f87171" stroke-width="2.4"/><line x1="17" y1="9" x2="23" y2="15" stroke="#f87171" stroke-width="2.4"/></svg>
             </button>
             <button type="button" class="tray-clock" id="trayClockBtn" aria-label="Open Calendar">
@@ -468,11 +554,25 @@
         }
         buildCalendar();
 
-        // Authentic Windows 7 Aero UI Sound Synthesizer (Web Audio API, zero external files)
+        // Authentic Windows 7 Aero UI Sound Synthesizer & Vertical Volume Mixer
         let aeroAudioCtx = null;
         let aeroSoundEnabled = true;
-        try { aeroSoundEnabled = localStorage.getItem('tuk_win7_sound') !== 'off'; } catch (e) {}
+        let aeroVolume = 80;
+        let lastNonZeroVol = 80;
+        try {
+            aeroSoundEnabled = localStorage.getItem('tuk_win7_sound') !== 'off';
+            const savedVol = parseInt(localStorage.getItem('tuk_win7_vol') || '80', 10);
+            if (!isNaN(savedVol) && savedVol >= 0 && savedVol <= 100) {
+                aeroVolume = savedVol;
+                if (savedVol > 0) lastNonZeroVol = savedVol;
+            }
+        } catch (e) {}
         let lastAeroSoundAt = 0;
+
+        function getVolumeScale() {
+            if (!aeroSoundEnabled || aeroVolume <= 0) return 0;
+            return Math.min(1.4, aeroVolume / 80);
+        }
 
         function getAeroAudioCtx() {
             if (!aeroAudioCtx) {
@@ -485,7 +585,8 @@
             return aeroAudioCtx;
         }
 
-        function playAeroTone(ctx, freqStart, freqEnd, delay, dur, vol, oscType = 'sine') {
+        function playAeroTone(ctx, freqStart, freqEnd, delay, dur, vol, oscType = 'sine', scale = 1) {
+            const peak = Math.max(0.0002, vol * scale);
             const t0 = ctx.currentTime + delay;
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
@@ -495,7 +596,7 @@
                 osc.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), t0 + dur);
             }
             gain.gain.setValueAtTime(0.0001, t0);
-            gain.gain.linearRampToValueAtTime(vol, t0 + 0.005);
+            gain.gain.linearRampToValueAtTime(peak, t0 + 0.005);
             gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
             osc.connect(gain);
             gain.connect(ctx.destination);
@@ -503,9 +604,8 @@
             osc.stop(t0 + dur + 0.02);
         }
 
-        function playAeroClickTick(ctx, high = false) {
+        function playAeroClickTick(ctx, high = false, scale = 1) {
             const t0 = ctx.currentTime;
-            // Subtle filtered wood/glass transient like Windows 7 Explorer Navigation Start
             const len = Math.floor(ctx.sampleRate * 0.016);
             const buf = ctx.createBuffer(1, len, ctx.sampleRate);
             const ch = buf.getChannelData(0);
@@ -519,73 +619,143 @@
             filter.frequency.setValueAtTime(high ? 3100 : 2400, t0);
             filter.Q.setValueAtTime(3.2, t0);
             const nGain = ctx.createGain();
-            nGain.gain.setValueAtTime(high ? 0.065 : 0.085, t0);
+            nGain.gain.setValueAtTime(Math.max(0.0002, (high ? 0.065 : 0.085) * scale), t0);
             nGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.016);
             noise.connect(filter);
             filter.connect(nGain);
             nGain.connect(ctx.destination);
             noise.start(t0);
 
-            playAeroTone(ctx, high ? 1680 : 1280, high ? 1120 : 840, 0, 0.024, high ? 0.045 : 0.055, 'triangle');
+            playAeroTone(ctx, high ? 1680 : 1280, high ? 1120 : 840, 0, 0.024, high ? 0.045 : 0.055, 'triangle', scale);
         }
 
         function playAeroSound(kind = 'click', force = false) {
-            if (!aeroSoundEnabled && !force) return;
+            const scale = force ? Math.max(0.25, aeroVolume / 80) : getVolumeScale();
+            if (scale <= 0) return;
             const ctx = getAeroAudioCtx();
             if (!ctx) return;
             lastAeroSoundAt = performance.now();
             try {
                 if (kind === 'click') {
-                    playAeroClickTick(ctx, false);
+                    playAeroClickTick(ctx, false, scale);
                 } else if (kind === 'tab') {
-                    playAeroClickTick(ctx, true);
+                    playAeroClickTick(ctx, true, scale);
                 } else if (kind === 'open') {
-                    playAeroTone(ctx, 587.33, 587.33, 0, 0.17, 0.055, 'sine');
-                    playAeroTone(ctx, 880.0, 880.0, 0.045, 0.22, 0.06, 'sine');
-                    playAeroTone(ctx, 1760.0, 1760.0, 0.045, 0.14, 0.02, 'triangle');
+                    playAeroTone(ctx, 587.33, 587.33, 0, 0.17, 0.055, 'sine', scale);
+                    playAeroTone(ctx, 880.0, 880.0, 0.045, 0.22, 0.06, 'sine', scale);
+                    playAeroTone(ctx, 1760.0, 1760.0, 0.045, 0.14, 0.02, 'triangle', scale);
                 } else if (kind === 'close') {
-                    playAeroTone(ctx, 783.99, 760.0, 0, 0.11, 0.05, 'sine');
-                    playAeroTone(ctx, 523.25, 493.88, 0.04, 0.15, 0.055, 'sine');
+                    playAeroTone(ctx, 783.99, 760.0, 0, 0.11, 0.05, 'sine', scale);
+                    playAeroTone(ctx, 523.25, 493.88, 0.04, 0.15, 0.055, 'sine', scale);
                 } else if (kind === 'notify') {
-                    playAeroTone(ctx, 523.25, 523.25, 0, 0.18, 0.055, 'sine');
-                    playAeroTone(ctx, 659.25, 659.25, 0.055, 0.20, 0.055, 'sine');
-                    playAeroTone(ctx, 1046.5, 1046.5, 0.11, 0.28, 0.06, 'sine');
-                    playAeroTone(ctx, 2093.0, 2093.0, 0.11, 0.16, 0.016, 'triangle');
+                    playAeroTone(ctx, 523.25, 523.25, 0, 0.18, 0.055, 'sine', scale);
+                    playAeroTone(ctx, 659.25, 659.25, 0.055, 0.20, 0.055, 'sine', scale);
+                    playAeroTone(ctx, 1046.5, 1046.5, 0.11, 0.28, 0.06, 'sine', scale);
+                    playAeroTone(ctx, 2093.0, 2093.0, 0.11, 0.16, 0.016, 'triangle', scale);
                 } else if (kind === 'ban') {
-                    playAeroTone(ctx, 440.0, 392.0, 0, 0.10, 0.065, 'triangle');
-                    playAeroTone(ctx, 329.63, 293.66, 0.055, 0.16, 0.065, 'sine');
+                    playAeroTone(ctx, 440.0, 392.0, 0, 0.10, 0.065, 'triangle', scale);
+                    playAeroTone(ctx, 329.63, 293.66, 0.055, 0.16, 0.065, 'sine', scale);
                 } else if (kind === 'modAction') {
-                    playAeroTone(ctx, 698.46, 698.46, 0, 0.09, 0.055, 'sine');
-                    playAeroTone(ctx, 987.77, 987.77, 0.045, 0.15, 0.055, 'sine');
+                    playAeroTone(ctx, 698.46, 698.46, 0, 0.09, 0.055, 'sine', scale);
+                    playAeroTone(ctx, 987.77, 987.77, 0.045, 0.15, 0.055, 'sine', scale);
                 }
             } catch (e) {}
         }
 
         const traySoundBtn = document.getElementById('traySoundBtn');
-        const traySoundIconOn = document.getElementById('traySoundIconOn');
+        const traySoundIconHigh = document.getElementById('traySoundIconHigh');
+        const traySoundIconLow = document.getElementById('traySoundIconLow');
         const traySoundIconOff = document.getElementById('traySoundIconOff');
+        const volumeFlyout = document.getElementById('volumeFlyout');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const volFillBar = document.getElementById('volFillBar');
+        const volPctLabel = document.getElementById('volPctLabel');
+        const volumeMuteBtn = document.getElementById('volumeMuteBtn');
+        const volMuteIconOn = document.getElementById('volMuteIconOn');
+        const volMuteIconOff = document.getElementById('volMuteIconOff');
 
         function syncSoundTrayUi() {
-            if (!traySoundBtn) return;
-            traySoundBtn.classList.toggle('is-muted', !aeroSoundEnabled);
-            traySoundBtn.setAttribute('aria-pressed', aeroSoundEnabled ? 'true' : 'false');
-            traySoundBtn.title = aeroSoundEnabled ? 'System Sounds: ON (Click to mute)' : 'System Sounds: Muted (Click to unmute)';
-            if (traySoundIconOn) traySoundIconOn.style.display = aeroSoundEnabled ? '' : 'none';
-            if (traySoundIconOff) traySoundIconOff.style.display = aeroSoundEnabled ? 'none' : '';
+            const muted = !aeroSoundEnabled || aeroVolume <= 0;
+            if (traySoundBtn) {
+                traySoundBtn.classList.toggle('is-muted', muted);
+                traySoundBtn.title = muted ? 'Volume: Muted' : `Volume: ${aeroVolume}%`;
+            }
+            if (traySoundIconHigh) traySoundIconHigh.style.display = (!muted && aeroVolume >= 50) ? '' : 'none';
+            if (traySoundIconLow) traySoundIconLow.style.display = (!muted && aeroVolume < 50) ? '' : 'none';
+            if (traySoundIconOff) traySoundIconOff.style.display = muted ? '' : 'none';
+
+            if (volumeFlyout) volumeFlyout.classList.toggle('is-muted', muted);
+            if (volumeSlider) volumeSlider.value = String(muted ? 0 : aeroVolume);
+            if (volFillBar) volFillBar.style.height = `${muted ? 0 : aeroVolume}%`;
+            if (volPctLabel) volPctLabel.textContent = muted ? 'Muted' : `${aeroVolume}%`;
+            if (volumeMuteBtn) volumeMuteBtn.classList.toggle('is-muted', muted);
+            if (volMuteIconOn) volMuteIconOn.style.display = muted ? 'none' : '';
+            if (volMuteIconOff) volMuteIconOff.style.display = muted ? '' : 'none';
         }
         syncSoundTrayUi();
 
+        function saveVolumePrefs() {
+            try {
+                localStorage.setItem('tuk_win7_sound', aeroSoundEnabled ? 'on' : 'off');
+                localStorage.setItem('tuk_win7_vol', String(aeroVolume));
+            } catch (e) {}
+        }
+
+        function setVolumeFlyoutOpen(open) {
+            if (!volumeFlyout || !traySoundBtn) return;
+            if (open) {
+                const r = traySoundBtn.getBoundingClientRect();
+                const w = 82;
+                const left = Math.round(Math.min(window.innerWidth - w - 8, Math.max(8, r.left + r.width / 2 - w / 2)));
+                volumeFlyout.style.left = `${left}px`;
+                volumeFlyout.style.right = 'auto';
+            }
+            volumeFlyout.classList.toggle('open', open);
+            traySoundBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+
         traySoundBtn?.addEventListener('click', (e) => {
             e.stopPropagation();
-            aeroSoundEnabled = !aeroSoundEnabled;
-            try { localStorage.setItem('tuk_win7_sound', aeroSoundEnabled ? 'on' : 'off'); } catch (err) {}
-            syncSoundTrayUi();
-            if (aeroSoundEnabled) {
-                playAeroSound('notify', true);
-                showAeroBalloon('Windows 7 Sounds', 'System sounds enabled.');
+            setStartMenuOpen(false);
+            calendarFlyout?.classList.remove('open');
+            if (window.__hideTaskbarPeek) window.__hideTaskbarPeek();
+            const opening = !volumeFlyout?.classList.contains('open');
+            setVolumeFlyoutOpen(opening);
+            playAeroSound(opening ? 'open' : 'close');
+        });
+
+        volumeSlider?.addEventListener('input', () => {
+            const val = parseInt(volumeSlider.value, 10) || 0;
+            aeroVolume = val;
+            if (val > 0) {
+                lastNonZeroVol = val;
+                aeroSoundEnabled = true;
             } else {
+                aeroSoundEnabled = false;
+            }
+            saveVolumePrefs();
+            syncSoundTrayUi();
+        });
+
+        volumeSlider?.addEventListener('change', () => {
+            if (aeroSoundEnabled && aeroVolume > 0) playAeroSound('notify');
+        });
+
+        volumeMuteBtn?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const currentlyMuted = !aeroSoundEnabled || aeroVolume <= 0;
+            if (currentlyMuted) {
+                aeroSoundEnabled = true;
+                aeroVolume = lastNonZeroVol > 0 ? lastNonZeroVol : 80;
+                saveVolumePrefs();
+                syncSoundTrayUi();
+                playAeroSound('notify', true);
+            } else {
+                lastNonZeroVol = aeroVolume;
+                aeroSoundEnabled = false;
                 lastAeroSoundAt = performance.now();
-                showAeroBalloon('Windows 7 Sounds', 'System sounds muted.');
+                saveVolumePrefs();
+                syncSoundTrayUi();
             }
         });
 
@@ -620,6 +790,19 @@
         const trayClockBtn = document.getElementById('trayClockBtn');
         const chattyWindow = document.getElementById('chattyWindow');
         const chattyTaskbarBtn = document.getElementById('chattyTaskbarBtn');
+        const discordPreviewWindow = document.getElementById('discordPreviewWindow');
+
+        function setDiscordPreviewOpen(open) {
+            if (!discordPreviewWindow) return;
+            const wasOpen = discordPreviewWindow.classList.contains('is-open');
+            discordPreviewWindow.classList.toggle('is-open', open);
+            if (open) {
+                if (!wasOpen) playAeroSound('open');
+                refreshDiscordServerStats();
+            } else if (wasOpen) {
+                playAeroSound('close');
+            }
+        }
 
         function setStartMenuOpen(open) {
             if (!startMenu || !startOrbBtn) return;
@@ -628,6 +811,7 @@
             startOrbBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
             if (open) {
                 calendarFlyout?.classList.remove('open');
+                setVolumeFlyoutOpen(false);
                 if (window.__hideTaskbarPeek) window.__hideTaskbarPeek();
             }
         }
@@ -642,6 +826,7 @@
         trayClockBtn?.addEventListener('click', (e) => {
             e.stopPropagation();
             setStartMenuOpen(false);
+            setVolumeFlyoutOpen(false);
             if (window.__hideTaskbarPeek) window.__hideTaskbarPeek();
             buildCalendar();
             const opening = !calendarFlyout?.classList.contains('open');
@@ -831,6 +1016,7 @@
         document.addEventListener('click', (e) => {
             if (startMenu?.classList.contains('open') && !startMenu.contains(e.target) && !startOrbBtn?.contains(e.target)) setStartMenuOpen(false);
             if (calendarFlyout?.classList.contains('open') && !calendarFlyout.contains(e.target) && !trayClockBtn?.contains(e.target)) calendarFlyout.classList.remove('open');
+            if (volumeFlyout?.classList.contains('open') && !volumeFlyout.contains(e.target) && !traySoundBtn?.contains(e.target)) setVolumeFlyoutOpen(false);
         });
 
         // =====================================================================
@@ -1879,8 +2065,10 @@
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
                     if (backdrop?.classList.contains('open')) { closeUserDialog(true); return; }
+                    if (discordPreviewWindow?.classList.contains('is-open')) { setDiscordPreviewOpen(false); return; }
                     setStartMenuOpen(false);
                     calendarFlyout?.classList.remove('open');
+                    setVolumeFlyoutOpen(false);
                     return;
                 }
                 if (!backdrop?.classList.contains('open')) return;
@@ -1943,6 +2131,8 @@
                 winEl.dataset.dragY = String(dy);
                 if (winEl.id === 'chattyWindow') {
                     winEl.style.transform = `translate3d(calc(-50% + ${dx}px), ${dy}px, 0)`;
+                } else if (winEl.id === 'discordPreviewWindow') {
+                    winEl.style.transform = `translate3d(calc(-50% + ${dx}px), calc(-52% + ${dy}px), 0)`;
                 } else {
                     winEl.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
                 }
@@ -1955,6 +2145,7 @@
             });
         }
         if (chattyWindow) bindDraggable(chattyWindow);
+        if (discordPreviewWindow) bindDraggable(discordPreviewWindow);
 
         // =====================================================================
         // WINDOWS 7 DESKTOP BLUE DRAG-SELECT BOX & SNAP-TO-GRID APPS
@@ -2145,7 +2336,7 @@
 
             document.addEventListener('mousedown', (e) => {
                 if (e.button !== 0 || window.innerWidth <= 1020) return;
-                if (e.target.closest('.aero-win, .desktop-icon, .win-taskbar, .start-menu, .calendar-flyout, .chatty-user-backdrop, .aero-balloon')) {
+                if (e.target.closest('.aero-win, .desktop-icon, .win-taskbar, .start-menu, .calendar-flyout, .volume-flyout, .chatty-user-backdrop, .aero-balloon')) {
                     return;
                 }
                 if (!e.ctrlKey) clearSelection();
@@ -2259,6 +2450,26 @@
                 e.preventDefault();
                 setStartMenuOpen(false);
                 setChattyOpen(true);
+            } else if (act === 'open-discord') {
+                e.preventDefault();
+                setStartMenuOpen(false);
+                setVolumeFlyoutOpen(false);
+                calendarFlyout?.classList.remove('open');
+                setDiscordPreviewOpen(true);
+            } else if (act === 'close-discord') {
+                e.preventDefault();
+                setDiscordPreviewOpen(false);
+            } else if (act === 'copy-discord-invite') {
+                e.preventDefault();
+                navigator.clipboard.writeText('https://discord.gg/vnYaYtHwxq').then(() => {
+                    playAeroSound('notify');
+                    showAeroBalloon('Copied Discord Invite', 'discord.gg/vnYaYtHwxq');
+                    const btn = document.getElementById('dpCopyInviteBtn');
+                    if (btn) {
+                        btn.textContent = 'Copied!';
+                        setTimeout(() => { btn.textContent = 'Copy Invite'; }, 1800);
+                    }
+                }).catch(() => {});
             } else if (act === 'toggle-chatty') {
                 e.preventDefault();
                 setStartMenuOpen(false);
@@ -2458,9 +2669,70 @@
             }
         }
 
+        async function refreshDiscordServerStats() {
+            const cacheKey = 'tuk_discord_stats_v2';
+            function applyStats(info) {
+                if (!info || typeof info.online !== 'number') return;
+                const sb = document.getElementById('sidebarDiscordOnline');
+                const sbLink = document.getElementById('sidebarDiscordLink');
+                const st = document.getElementById('startDiscordOnline');
+                const stLink = document.getElementById('startDiscordLink');
+                const name = info.name || 'twitch.tv/tuk7';
+                const tip = `${name} \u00b7 ${info.online} online${info.members ? ` \u00b7 ${info.members} members` : ''}`;
+                if (sb) sb.innerHTML = `<span class="discord-live-dot"></span>${info.online} online`;
+                if (sbLink) sbLink.title = tip;
+                if (st) st.textContent = `${info.online} online`;
+                if (stLink) stLink.title = tip;
+
+                const dpName = document.getElementById('dpGuildName');
+                const dpOn = document.getElementById('dpOnlineCount');
+                const dpMem = document.getElementById('dpMemberCount');
+                const dpBoost = document.getElementById('dpBoostBadge');
+                const dpIcon = document.getElementById('dpGuildIcon');
+                const dpInvAv = document.getElementById('dpInviterAvatar');
+                if (dpName) dpName.textContent = name;
+                if (dpOn) dpOn.textContent = `${info.online} Online`;
+                if (dpMem && info.members) dpMem.textContent = `${info.members} Members`;
+                if (dpBoost && info.boosts) dpBoost.textContent = `\u2726 Level ${info.tier || 3} \u00b7 ${info.boosts} Boosts`;
+                if (dpIcon && info.iconUrl) dpIcon.src = info.iconUrl;
+                if (dpInvAv && info.inviterAvatarUrl) dpInvAv.src = info.inviterAvatarUrl;
+            }
+            try {
+                const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+                if (cached && (Date.now() - cached.ts < 10 * 60 * 1000) && typeof cached.online === 'number') {
+                    applyStats(cached);
+                    return;
+                }
+            } catch (e) {}
+            try {
+                const res = await fetch('https://discord.com/api/v9/invites/vnYaYtHwxq?with_counts=true');
+                if (!res.ok) return;
+                const d = await res.json();
+                const online = Number(d?.approximate_presence_count);
+                const members = Number(d?.approximate_member_count);
+                const g = d?.guild || {};
+                const inv = d?.inviter || {};
+                if (!isNaN(online)) {
+                    const info = {
+                        ts: Date.now(),
+                        online,
+                        members: isNaN(members) ? 0 : members,
+                        name: g.name || 'twitch.tv/tuk7',
+                        tier: g.premium_tier || 3,
+                        boosts: g.premium_subscription_count || 14,
+                        iconUrl: (g.id && g.icon) ? `https://cdn.discordapp.com/icons/${g.id}/${g.icon}.webp?size=128` : '',
+                        inviterAvatarUrl: (inv.id && inv.avatar) ? `https://cdn.discordapp.com/avatars/${inv.id}/${inv.avatar}.webp?size=96` : ''
+                    };
+                    applyStats(info);
+                    try { localStorage.setItem(cacheKey, JSON.stringify(info)); } catch (e) {}
+                }
+            } catch (e) {}
+        }
+
         function initPageFeatures(initialFilterOverride = null) {
             const mainWin = getMainWindow();
             if (mainWin) bindDraggable(mainWin);
+            refreshDiscordServerStats();
 
             const copyBtn = document.getElementById('copyEmailBtn');
             const defTxt = copyBtn?.querySelector('.copy-text-default');
