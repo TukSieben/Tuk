@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#104e8b">
     <link rel="icon" href="/tukL.png" type="image/png">
     <link rel="preload" href="/aero-bg.webp" as="image" type="image/webp">
-    <link rel="stylesheet" href="/style.css?v=212">
+    <link rel="stylesheet" href="/style.css?v=213">
 </head>
 <body>
     <div class="aero-bg" aria-hidden="true"></div>
@@ -561,12 +561,137 @@
                 return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
             }
 
-            // Format [boxed] keywords and https:// links just like Tuk's Chatty rules
-            function formatChatText(raw) {
-                let s = esc(raw);
-                s = s.replace(/\[([^\]]+)\]/g, '<span class="c-kw-box">$1</span>');
-                s = s.replace(/(https?:\/\/[^\s]+)/g, '<span class="c-link">$1</span>');
-                return s;
+            // Real Per-Channel & Global 7TV Emote Sets (exact 7TV CDN IDs + live 7TV v3 refresh)
+            const CHANNEL_7TV_IDS = {
+                plaqueboymax: '672238954',
+                ilikehaskell: '993424666',
+                funnymike: '165573325',
+                gleggmire: '635824230',
+                risukuni: '184773671',
+                chefstrobel: '138310362',
+                timgioh: '84547838'
+            };
+
+            const GLOBAL_7TV = {
+                AlienDance: '01GGA4YJ1R000BT5S1SGB5R6SH',
+                EZ: '01GCVYNF0G000D8RDSXFWM2E0J',
+                Clap: '01GHE0JD4G000AV9TSJ0TJ6D67',
+                peepoHappy: '01GCW60HF80003A7ECGBKF859Y',
+                FeelsOkayMan: '01GGDZV0XG0001ENW3ENFENBF2',
+                PartyParrot: '01FKXHN0JR0008TM5NY9QEGD84',
+                WAYTOODANK: '01F6SNN2NG00084KDG590K6YRK',
+                Stare: '01GG6EVR5R000B459ANBH4M6FV',
+                TeaTime: '01G9AGGDRG0006S00GNJ9A7QGV',
+                FeelsDankMan: '01GCVYQFF00002V2TK95VWTGZJ',
+                FeelsWeirdMan: '01GGAKCS280008AF0TWTNXK2SH',
+                GuitarTime: '01GFB08JM800048HXB8RN3PMP7',
+                RareParrot: '01GGD25D78000E68Y0SMG8N3NP',
+                AYAYA: '01FA841T9R000F2KCFA5ASYWAG'
+            };
+
+            const CHANNEL_7TV = {
+                plaqueboymax: { AlienPls3: '01FKV47YYR0004X8QJ9S80K70C', lebronJAM: '01GKR5JBAR0006J531DT1VAPXQ', pepeJAM: '01FNEZPP28000FZADBM40VPGPH', modCheck: '01FGYTNF30000BF1F0BAH6R43S', catJAM: '01JAWQT6TSGWJFMHPNRWZ475YB', OMEGALUL: '01F00Z3A9G0007E4VV006YKSK9', Sadge: '01FGYVW3DG00096T3FQZKZQNHK', KEKW: '01GK4T6A40000EZCM8MPWTWQAH', Cinema: '01JBQS92T2GYGJAYR6VDNN7DCE', HUH: '01GEDAHNV00006MCY6R6BPTYB6', NOWAY: '01GKC3TS68000DNQJZSNHW7SYP', NOWAYING: '01HE9V3CCG000CZHS2ZR11A6YS', CAUGHT: '01HFF74WB00007YD9NGVY8RPCK', uziDance: '01F5Y7B50R000ARAYB43QGP9PM', cartiPls: '01F6MX0SSG0004P7N4A9PSPRYJ', o7: '01GKGD0550000D3N5EEW0SNQJW', OMEGADANCE: '01F61A5FBG000991F7SWQNMCG6', Speechless: '01HZHP3YC0000DCY2WF9NS1RTP' },
+                ilikehaskell: { lebronJAM: '01F8NJN8B00007VEPC1DYNRF3D', modCheck: '01F6FTE8B80008E39HFFQJ7MWS', catJAM: '01F6MQ33FG000FFJ97ZB8MWV52', OMEGALUL: '01F00Z3A9G0007E4VV006YKSK9', AINTNOWAY: '01GDDQVMH000038Q48APH8VE3Q', Cinema: '01GBFDVP18000CRDCG0DV7KEMY', ICANT: '01FA0PBXM8000AD7Y8T9ZMTFZ5', HUH: '01FFMS6Q4G0009CAK0J14692AY', NOWAY: '01G8988PJ00003NSZ1HDHK6H6Q', NOWAYING: '01GQ3WPTDR000300KQF1J7PFF8', CAUGHT: '01H0SQNM9R0005HNCSM10SYJEQ', Dance: '01F6PWXW5R0005589X3BDJC4QC', o7: '01FS5ZCFG0000500DPPCXJWCP8', classic: '01GBPSCGR00007Q17796BDN5AJ', Modding: '01EZWTDC5R00012PTN006Q50RM', happi: '01H07F15D00002ETD2HQRT8J3Z', COPIUM: '01F6ME7ADR0000WDA7ERT9H30R', Aware: '01FFWH9WV80000JT8GHDKHJNZC' },
+                funnymike: { AlienPls: '01FA5X897G0007FCCDBQ9R010G', lebronJAM: '01F8NJN8B00007VEPC1DYNRF3D', catJAM: '01F6MQ33FG000FFJ97ZB8MWV52', LETSGO: '01F6RD7B88000B4N55W5NS55R7', Cinema: '01GBFDVP18000CRDCG0DV7KEMY', ICANT: '01FA0PBXM8000AD7Y8T9ZMTFZ5', HUH: '01FG1NDHJR0001XDR7G9054X2Q', NOWAY: '01G8988PJ00003NSZ1HDHK6H6Q', NOWAYING: '01GQ3WPTDR000300KQF1J7PFF8', peepoGiggles: '01F6NTA4X80007X1R6PNS21T6E', uziDance: '01F5Y7B50R000ARAYB43QGP9PM', cartiPls: '01F6MX0SSG0004P7N4A9PSPRYJ', VeryPog: '01EZPGPAN0000C438200A44F0K', GIGACHAD: '01F6MZGCNG000255K4X1K7NTHR', o7: '01FS5ZCFG0000500DPPCXJWCP8', Clueless: '01F6T8NM9R0007M5BTFWSP1YSJ', TRUEING: '01F00YT2CR0007E4VV006YKSK6' },
+                gleggmire: { AlienPls: '01FA5X897G0007FCCDBQ9R010G', lebronJAM: '01F8NJN8B00007VEPC1DYNRF3D', pepeJAM: '01EZY967K0000CYST6006V20T8', modCheck: '01F6FTE8B80008E39HFFQJ7MWS', catJAM: '01F6MQ33FG000FFJ97ZB8MWV52', PauseChamp: '01F6N2GFVR000F76KNAAVCSDGX', PagChomp: '01F6MMQCM80009C9ZSNZT3GTK1', OMEGALUL: '01F00Z3A9G0007E4VV006YKSK9', Sadge: '01EZPG1FN80001SNAW00ADK2DY', KEKW: '01F61B1440000991F7SWQNMVX7', LULW: '01F22WE74G000F9Q0G00A2DE8N', AINTNOWAY: '01GDDQVMH000038Q48APH8VE3Q', Cinema: '01GBFDVP18000CRDCG0DV7KEMY', ICANT: '01FA0PBXM8000AD7Y8T9ZMTFZ5', HUH: '01FG1NDHJR0001XDR7G9054X2Q', NOWAY: '01G8988PJ00003NSZ1HDHK6H6Q', NOWAYING: '01GQ3WPTDR000300KQF1J7PFF8', peepoGiggles: '01F6NTA4X80007X1R6PNS21T6E', o7: '01FS5ZCFG0000500DPPCXJWCP8', classic: '01GBPSCGR00007Q17796BDN5AJ' },
+                risukuni: { AlienPls: '01FA5X897G0007FCCDBQ9R010G', AlienPls3: '01F6M5ZD3R0002B6P5MWZDK80C', lebronJAM: '01F8NJN8B00007VEPC1DYNRF3D', modCheck: '01F6FTE8B80008E39HFFQJ7MWS', catJAM: '01F6MQ33FG000FFJ97ZB8MWV52', PauseChamp: '01F6T9PH18000CBRZV8MZ2N102', OMEGALUL: '01F00Z3A9G0007E4VV006YKSK9', Sadge: '01EZPG1FN80001SNAW00ADK2DY', LETSGO: '01F6RD7B88000B4N55W5NS55R7', AINTNOWAY: '01GDDQVMH000038Q48APH8VE3Q', Cinema: '01GBFDVP18000CRDCG0DV7KEMY', HUH: '01FFMS6Q4G0009CAK0J14692AY', NOWAYING: '01GQ3WPTDR000300KQF1J7PFF8', CAUGHT: '01H0SQNM9R0005HNCSM10SYJEQ', Dance: '01F6PWXW5R0005589X3BDJC4QC', VeryPog: '01EZPGPAN0000C438200A44F0K', CatHug: '01EZZD8VTR000CYST6006V20TS', pepeD: '01F2ZWD6CR000DSBG200DM9SGM', Weirdge: '01F0HMZ1ZG0004V54C00A616CB', Modding: '01EZWTDC5R00012PTN006Q50RM', o7: '01FS5ZCFG0000500DPPCXJWCP8' },
+                chefstrobel: { lebronJAM: '01GA4TYKW0000EN50T4AGZ0CK8', pepeJAM: '01EZY967K0000CYST6006V20T8', LULW: '01F22WE74G000F9Q0G00A2DE8N', LETSGO: '01F6RD7B88000B4N55W5NS55R7', AINTNOWAY: '01GDDQVMH000038Q48APH8VE3Q', HUH: '01FG1NDHJR0001XDR7G9054X2Q', NOWAY: '01H6RNCXM80009KETYEGHNDNSF', Dance: '01F6PWXW5R0005589X3BDJC4QC', o7: '01FS5ZCFG0000500DPPCXJWCP8', classic: '01GBPSCGR00007Q17796BDN5AJ', Modding: '01EZWTDC5R00012PTN006Q50RM', catKISS: '01F5VW2TKR0003RCV2Z6JBHCST', OMEGADANCE: '01F61A5FBG000991F7SWQNMCG6', wideVIBE: '01G1GXCR380004YN3NKDRR9QHD', FeelsLagMan: '01F6MYGA9R000F76KNAAV8Z5SG', DIESOFCRINGE: '01FCX95ZG80009QXBMY7YYTVBJ', FeelsWowMan: '01F6MV47A8000EMM7M7JFA929X', xdd: '01FF3R5C30000FF5VVCKV49G6J', peepoShy: '01GK4EW2AG0004SH49XX2J74KJ', RAGEY: '01GBFAYKGR000FWWN7MDZZ8XQN' },
+                timgioh: { AlienPls: '01FKSMMKWG0008TM5NY9QEG1JT', AlienPls3: '01F6M5ZD3R0002B6P5MWZDK80C', lebronJAM: '01GKR5JBAR0006J531DT1VAPXQ', pepeJAM: '01FNEZPP28000FZADBM40VPGPH', modCheck: '01FGYTNF30000BF1F0BAH6R43S', catJAM: '01FBFM0TZR0006C5E1Y5NP9ZTA', PauseChamp: '01FM84H960000D6HG894PC5J9J', PagChomp: '01FGYQ88YG00096T3FQZKZQMND', OMEGALUL: '01FM7C29GR000B3TR3VAP7TG9C', Sadge: '01FGYVW3DG00096T3FQZKZQNHK', KEKW: '01GA29CZ2R000C36HNE7Z0DQXD', LULW: '01HJ75974R00055RWFJ3SK6HG2', LETSGO: '01GJA76K2R000E4XDG19YMSY2C', Cinema: '01GKMVYF2R0001Z57CXTFK3EH7', ICANT: '01GMQJ4NYG0008XYPHP4NTA01R', HUH: '01GHJYX4W80005FXX6VG1VP8QT', NOWAYING: '01HE9V3CCG000CZHS2ZR11A6YS', peepoGiggles: '01FNEY61DR000FZADBM40VPG66', o7: '01GKGD0550000D3N5EEW0SNQJW', classic: '01HE20R320000EW388NZZBT6CR', VeryPog: '01FNPJBZAG000EJT2EVEY3EWKG', pepeD: '01FNEZ4F20000FZADBM40VPGDA', xdd: '01GH4223T8000C7PDZKFRKQCCX', peepoShy: '01FNEYTSFR000FZADBM40VPGAZ', RAGEY: '01GEKWS7300005045RDHFPSP7E', Bedge: '01FNEW8NJ0000FZADBM40VPFS9', clappi: '01JC90P6YSHWVHX9E9PPKQ24HE' },
+                tthereal65: {},
+                noahreyli: {},
+                letshe: {}
+            };
+
+            let live7tvLoaded = false;
+            async function loadLive7tvSets() {
+                if (live7tvLoaded) return;
+                live7tvLoaded = true;
+                const cacheKey = 'tuk_7tv_live_v1';
+                try {
+                    const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+                    if (cached && (Date.now() - cached.ts < 30 * 60 * 1000) && cached.channels) {
+                        Object.entries(cached.channels).forEach(([ch, map]) => {
+                            if (CHANNEL_7TV[ch] && map) Object.assign(CHANNEL_7TV[ch], map);
+                        });
+                        if (cached.global) Object.assign(GLOBAL_7TV, cached.global);
+                        return;
+                    }
+                } catch (e) {}
+
+                let changed = false;
+                const nextChannels = {};
+                const nextGlobal = {};
+                await Promise.all([
+                    fetch('https://7tv.io/v3/emote-sets/global').then(r => r.ok ? r.json() : null).then(d => {
+                        (d?.emotes || []).forEach(em => {
+                            if (em?.name && em?.id) {
+                                if (GLOBAL_7TV[em.name] !== em.id) changed = true;
+                                GLOBAL_7TV[em.name] = em.id;
+                                nextGlobal[em.name] = em.id;
+                            }
+                        });
+                    }).catch(() => {}),
+                    ...Object.entries(CHANNEL_7TV_IDS).map(([ch, tid]) =>
+                        fetch(`https://7tv.io/v3/users/twitch/${tid}`).then(r => r.ok ? r.json() : null).then(d => {
+                            const ems = d?.emote_set?.emotes || [];
+                            if (!ems.length) return;
+                            const m = {};
+                            ems.forEach(em => {
+                                if (em?.name && em?.id) {
+                                    if (CHANNEL_7TV[ch][em.name] !== em.id) changed = true;
+                                    CHANNEL_7TV[ch][em.name] = em.id;
+                                    m[em.name] = em.id;
+                                }
+                            });
+                            nextChannels[ch] = m;
+                        }).catch(() => {})
+                    )
+                ]);
+
+                if (Object.keys(nextChannels).length > 0) {
+                    try { localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), channels: nextChannels, global: nextGlobal })); } catch (e) {}
+                }
+                if (changed) {
+                    renderSpecial('mentions');
+                    renderSpecial('highlights');
+                    renderColumn('col2');
+                    renderColumn('col3');
+                    renderColumn('col4');
+                    renderSpecial('ignored');
+                    renderSpecial('rep');
+                }
+            }
+
+            // Format [boxed] keywords, https:// links, and per-channel 7TV emotes (just like Chatty)
+            function formatChatText(raw, chName) {
+                const chMap = (chName && CHANNEL_7TV[chName]) || null;
+                const tokenRe = /(\[[^\]]+\]|https?:\/\/[^\s]+)/g;
+                let out = '', last = 0, m;
+                function renderPlain(chunk) {
+                    return chunk.split(/(\s+)/).map(part => {
+                        if (!part || /^\s+$/.test(part)) return part;
+                        const chId = chMap && Object.prototype.hasOwnProperty.call(chMap, part) ? chMap[part] : null;
+                        const glId = !chId && Object.prototype.hasOwnProperty.call(GLOBAL_7TV, part) ? GLOBAL_7TV[part] : null;
+                        const eid = chId || glId;
+                        if (eid) {
+                            const tip = chId ? `7TV Emote: ${part} (#${chName})` : `7TV Global Emote: ${part}`;
+                            return `<img class="c-emote-img" src="https://cdn.7tv.app/emote/${eid}/1x.webp" srcset="https://cdn.7tv.app/emote/${eid}/2x.webp 2x" alt="${esc(part)}" data-badge-tip="${esc(tip)}" loading="lazy">`;
+                        }
+                        return esc(part);
+                    }).join('');
+                }
+                while ((m = tokenRe.exec(raw)) !== null) {
+                    if (m.index > last) out += renderPlain(raw.slice(last, m.index));
+                    const tok = m[0];
+                    if (tok.startsWith('[')) {
+                        out += `<span class="c-kw-box">${esc(tok.slice(1, -1))}</span>`;
+                    } else {
+                        out += `<span class="c-link">${esc(tok)}</span>`;
+                    }
+                    last = tokenRe.lastIndex;
+                }
+                if (last < raw.length) out += renderPlain(raw.slice(last));
+                return out;
             }
 
             const CHANNELS = {
@@ -604,11 +729,11 @@
                 if (entry.channel) div.dataset.channel = entry.channel;
 
                 if (entry.sys) {
-                    div.innerHTML = `<span class="c-time">${esc(entry.time)}</span><span class="c-sys">${formatChatText(entry.text)}</span>`;
+                    div.innerHTML = `<span class="c-time">${esc(entry.time)}</span><span class="c-sys">${formatChatText(entry.text, entry.channel)}</span>`;
                     return div;
                 }
                 if (entry.modAction) {
-                    div.innerHTML = `<span class="c-time">${esc(entry.time)}</span>${makeBadgeHtml(entry.badges)}<span>${formatChatText(entry.text)}</span>`;
+                    div.innerHTML = `<span class="c-time">${esc(entry.time)}</span>${makeBadgeHtml(entry.badges)}<span>${formatChatText(entry.text, entry.channel)}</span>`;
                     return div;
                 }
 
@@ -619,7 +744,7 @@
                     `<span class="c-time">${esc(entry.time)}</span>` +
                     makeBadgeHtml(entry.badges || u?.badges) +
                     `<span class="c-user" style="color:${u?.color || '#60A5FA'}" data-open-user="${esc(entry.userKey)}" data-open-ch="${esc(entry.channel || 'gleggmire')}">${esc(u?.name || entry.userKey)}:</span> ` +
-                    `<span class="c-text">${formatChatText(entry.text)}</span>${repHtml}${delHtml}`;
+                    `<span class="c-text">${formatChatText(entry.text, entry.channel)}</span>${repHtml}${delHtml}`;
                 return div;
             }
 
@@ -714,82 +839,86 @@
                 ensureUser('RageQuit99', '#A3E635', ['prime'], { followedDays: 77, followers: 6 });
 
                 // Column 1 Top: mentions (Exact rule: messages with "mod" or "tuk7")
-                pushToSpecial('mentions', { time: '20:34:29', userKey: 'skyline99', channel: 'gleggmire', kind: 'c-mention-green', text: 'Hey [mod] can you update the stream title please?' }, false);
-                pushToSpecial('mentions', { time: '20:34:50', userKey: 'skyline99', channel: 'gleggmire', kind: 'c-mention-green', text: 'Thanks [mod] for pinning the giveaway link!' }, false);
-                pushToSpecial('mentions', { time: '20:46:21', userKey: 'novakite', channel: 'gleggmire', kind: 'c-mention-blue', text: '[TUK7] can you check if predictions are open for this match?' }, false);
+                pushToSpecial('mentions', { time: '20:34:29', userKey: 'skyline99', channel: 'gleggmire', kind: 'c-mention-green', text: 'Hey [mod] can you update the stream title please? modCheck' }, false);
+                pushToSpecial('mentions', { time: '20:34:50', userKey: 'skyline99', channel: 'gleggmire', kind: 'c-mention-green', text: 'Thanks [mod] for pinning the giveaway link! peepoGiggles' }, false);
+                pushToSpecial('mentions', { time: '20:46:21', userKey: 'novakite', channel: 'gleggmire', kind: 'c-mention-blue', text: '[TUK7] can you check if predictions are open for this match? PauseChamp' }, false);
                 pushToSpecial('mentions', { time: '20:46:48', userKey: 'modbot', channel: 'gleggmire', kind: 'c-mention-green', text: 'Mod Alert: Schedule live until 02:00 AM - Just Chatting / Fortnite / Elden Ring · https://modcenter.app/schedule' }, false);
 
                 // Column 1 Bottom: Highlights (Exact rule: flagged insults / toxic words for fast overview)
-                pushToSpecial('highlights', { time: '20:51:04', userKey: 'turbosnail', channel: 'plaqueboymax', text: 'bro actually [copied] the whole stream idea lol' }, false);
-                pushToSpecial('highlights', { time: '20:52:20', userKey: 'staticbuzz', channel: 'gleggmire', text: 'bro this whole tournament is [rigged] and [scam]' }, false);
-                pushToSpecial('highlights', { time: '20:55:12', userKey: 'frostbytetv', channel: 'chefstrobel', text: 'this matchmaking is actually [broken] as hell' }, false);
-                pushToSpecial('highlights', { time: '20:57:27', userKey: 'ragequit99', channel: 'gleggmire', text: 'what a complete [idiot] lmao' }, false);
-                pushToSpecial('highlights', { time: '20:58:14', userKey: 'glitchbear', channel: 'chefstrobel', text: 'stop being [trash] and uninstall already' }, false);
-                pushToSpecial('highlights', { time: '20:59:31', userKey: 'bobadash', channel: 'gleggmire', text: 'tell him to [shut up] already omg' }, false);
+                pushToSpecial('highlights', { time: '20:51:04', userKey: 'turbosnail', channel: 'plaqueboymax', text: 'bro actually [copied] the whole stream idea CAUGHT' }, false);
+                pushToSpecial('highlights', { time: '20:52:20', userKey: 'staticbuzz', channel: 'gleggmire', text: 'bro this whole tournament is [rigged] and [scam] HUH' }, false);
+                pushToSpecial('highlights', { time: '20:55:12', userKey: 'frostbytetv', channel: 'chefstrobel', text: 'this matchmaking is actually [broken] as hell RAGEY' }, false);
+                pushToSpecial('highlights', { time: '20:57:27', userKey: 'ragequit99', channel: 'gleggmire', text: 'what a complete [idiot] lmao OMEGALUL' }, false);
+                pushToSpecial('highlights', { time: '20:58:14', userKey: 'glitchbear', channel: 'chefstrobel', text: 'stop being [trash] and uninstall already DIESOFCRINGE' }, false);
+                pushToSpecial('highlights', { time: '20:59:31', userKey: 'bobadash', channel: 'gleggmire', text: 'tell him to [shut up] already omg ICANT' }, false);
                 pushToSpecial('highlights', { time: '21:00:34', sys: true, text: 'Trying to timeout RageQuit99 (2m, Language)..' }, false);
 
-                // Column 2: #plaqueboymax
+                // Column 2: #plaqueboymax (uses #plaqueboymax's real 7TV emote set)
                 pushToChannel('plaqueboymax', { time: '20:38:53', userKey: 'pixeldrift', text: '!watchtime' }, false);
                 pushToChannel('plaqueboymax', { time: '20:38:53', userKey: 'streamelements', text: 'PixelDrift has spent 2 days 22 hours watching' }, false);
                 pushToChannel('plaqueboymax', { time: '20:38:57', userKey: 'pixeldrift', text: '!followage' }, false);
                 pushToChannel('plaqueboymax', { time: '20:38:57', userKey: 'streamelements', text: '@PixelDrift has been following for 7 months 4 days 4 hours' }, false);
-                pushToChannel('plaqueboymax', { time: '20:39:11', userKey: 'pixeldrift', text: '#5star' }, false);
+                pushToChannel('plaqueboymax', { time: '20:39:11', userKey: 'pixeldrift', text: '#5star catJAM' }, false);
                 pushToChannel('plaqueboymax', { time: '20:39:11', userKey: 'potatbotat', text: '@PlaqueBoyMax is offline and was last [live] 3d, 16h, and 9m ago playing Just Chatting · Stats: https://pot.cx/a0rc' }, false);
-                pushToChannel('plaqueboymax', { time: '20:44:29', userKey: 'tuk7', text: 'W chat AlienPls' }, false);
-                pushToChannel('plaqueboymax', { time: '20:45:36', userKey: 'cobaltfox', text: 'W mod TUK7!' }, false);
-                pushToChannel('plaqueboymax', { time: '20:46:41', userKey: 'turbosnail', text: 'what time is stream starting tonight?' }, false);
-                pushToChannel('plaqueboymax', { time: '20:47:56', userKey: 'fossabot', text: 'JOIN THE 5STAR DISCORD: https://discord.gg/plaqueboymaxs' }, false);
+                pushToChannel('plaqueboymax', { time: '20:44:29', userKey: 'tuk7', text: 'W chat AlienPls3' }, false);
+                pushToChannel('plaqueboymax', { time: '20:45:36', userKey: 'cobaltfox', text: 'W mod TUK7 lebronJAM' }, false);
+                pushToChannel('plaqueboymax', { time: '20:46:41', userKey: 'turbosnail', text: 'what time is stream starting tonight? modCheck' }, false);
+                pushToChannel('plaqueboymax', { time: '20:47:12', userKey: 'pixeldrift', text: 'last stream was pure Cinema uziDance' }, false);
+                pushToChannel('plaqueboymax', { time: '20:47:56', userKey: 'fossabot', text: 'JOIN THE 5STAR DISCORD: https://discord.gg/plaqueboymaxs pepeJAM' }, false);
 
-                pushToChannel('ilikehaskell', { time: '20:44:12', userKey: 'novakite', text: 'yo welcome back to stream!' }, false);
-                pushToChannel('ilikehaskell', { time: '20:44:40', userKey: 'skyline99', text: 'audio sounds super clean today' }, false);
-                pushToChannel('ilikehaskell', { time: '20:45:02', userKey: 'tuk7', text: 'Keep chat chill everyone!' }, false);
+                pushToChannel('ilikehaskell', { time: '20:44:12', userKey: 'novakite', text: 'yo welcome back to stream happi' }, false);
+                pushToChannel('ilikehaskell', { time: '20:44:40', userKey: 'skyline99', text: 'audio sounds super clean today Cinema' }, false);
+                pushToChannel('ilikehaskell', { time: '20:45:02', userKey: 'tuk7', text: 'Keep chat chill everyone Modding' }, false);
+                pushToChannel('ilikehaskell', { time: '20:45:30', userKey: 'pixeldrift', text: 'that transition was insane AINTNOWAY Dance' }, false);
 
-                pushToChannel('funnymike', { time: '20:45:40', userKey: 'pixeldrift', text: 'chat moving crazy fast already' }, false);
-                pushToChannel('funnymike', { time: '20:46:15', userKey: 'cobaltfox', text: 'W stream tonight!!' }, false);
-                pushToChannel('funnymike', { time: '20:47:05', userKey: 'fossabot', text: 'Follow socials with !socials in chat!' }, false);
+                pushToChannel('funnymike', { time: '20:45:40', userKey: 'pixeldrift', text: 'chat moving crazy fast already peepoGiggles' }, false);
+                pushToChannel('funnymike', { time: '20:46:15', userKey: 'cobaltfox', text: 'W stream tonight LETSGO uziDance' }, false);
+                pushToChannel('funnymike', { time: '20:46:48', userKey: 'turbosnail', text: 'bro really hit that first try GIGACHAD' }, false);
+                pushToChannel('funnymike', { time: '20:47:05', userKey: 'fossabot', text: 'Follow socials with !socials in chat! AlienPls' }, false);
 
-                // Column 3: #gleggmire*
-                pushToChannel('gleggmire', { time: '21:03:36', userKey: 'neonkoi', text: 'W intro today' }, false);
-                pushToChannel('gleggmire', { time: '21:03:39', userKey: 'driftwoodgg', text: 'What was that goofy sound effect just now' }, false);
+                // Column 3: #gleggmire* (uses #gleggmire's real 7TV emote set)
+                pushToChannel('gleggmire', { time: '21:03:36', userKey: 'neonkoi', text: 'W intro today catJAM' }, false);
+                pushToChannel('gleggmire', { time: '21:03:39', userKey: 'driftwoodgg', text: 'What was that goofy sound effect just now HUH' }, false);
                 pushToChannel('gleggmire', { time: '21:03:57', userKey: 'fossabot', text: 'Discord & Twitch unban appeals are open at https://discord.gg/gleggmire' }, false);
-                pushToChannel('gleggmire', { time: '21:04:04', userKey: 'mintypulse', text: '@DriftwoodGG his 400 dollar headset mic peaking again' }, false);
-                pushToChannel('gleggmire', { time: '21:04:17', userKey: 'cloudrider', text: 'yo chat how we doing' }, false);
-                pushToChannel('gleggmire', { time: '21:04:36', userKey: 'glitchbear', text: 'is this gonna be a long stream tonight?' }, false);
-                pushToChannel('gleggmire', { time: '21:04:49', userKey: 'frostbytetv', text: 'LMAOOOO no way' }, false);
-                pushToChannel('gleggmire', { time: '21:05:24', userKey: 'lunarecho', text: 'someone clip that right now' }, false);
-                pushToChannel('gleggmire', { time: '21:05:54', userKey: 'crimsonwave', text: 'Wait did he actually beat that first try?' }, false);
-                pushToChannel('gleggmire', { time: '21:05:54', userKey: 'fossabot', text: 'Get the 7TV browser extension (https://7tv.app/) to see custom emotes in chat!' }, false);
-                pushToChannel('gleggmire', { time: '21:06:08', userKey: 'solarspark', text: 'how is everyone doing today' }, false);
+                pushToChannel('gleggmire', { time: '21:04:04', userKey: 'mintypulse', text: '@DriftwoodGG his 400 dollar headset mic peaking again ICANT' }, false);
+                pushToChannel('gleggmire', { time: '21:04:17', userKey: 'cloudrider', text: 'yo chat how we doing peepoGiggles' }, false);
+                pushToChannel('gleggmire', { time: '21:04:36', userKey: 'glitchbear', text: 'is this gonna be a long stream tonight? PauseChamp' }, false);
+                pushToChannel('gleggmire', { time: '21:04:49', userKey: 'frostbytetv', text: 'LMAOOOO no way OMEGALUL' }, false);
+                pushToChannel('gleggmire', { time: '21:05:24', userKey: 'lunarecho', text: 'someone clip that right now PagChomp' }, false);
+                pushToChannel('gleggmire', { time: '21:05:54', userKey: 'crimsonwave', text: 'Wait did he actually beat that first try? AINTNOWAY' }, false);
+                pushToChannel('gleggmire', { time: '21:05:54', userKey: 'fossabot', text: 'Get the 7TV browser extension (https://7tv.app/) to see custom emotes like PauseChamp OMEGALUL and catJAM in chat!' }, false);
+                pushToChannel('gleggmire', { time: '21:06:08', userKey: 'solarspark', text: 'how is everyone doing today lebronJAM' }, false);
 
-                pushToChannel('risukuni', { time: '21:04:22', userKey: 'cloudrider', text: 'yo this lobby is stacked' }, false);
-                pushToChannel('risukuni', { time: '21:04:50', userKey: 'neonkoi', text: 'lets gooo huge lobby' }, false);
-                pushToChannel('risukuni', { time: '21:05:19', userKey: 'tuk7', text: 'Good luck in game 1!' }, false);
+                pushToChannel('risukuni', { time: '21:04:22', userKey: 'cloudrider', text: 'yo this lobby is stacked PauseChamp' }, false);
+                pushToChannel('risukuni', { time: '21:04:50', userKey: 'neonkoi', text: 'lets gooo huge lobby LETSGO VeryPog' }, false);
+                pushToChannel('risukuni', { time: '21:05:19', userKey: 'tuk7', text: 'Good luck in game 1 CatHug' }, false);
+                pushToChannel('risukuni', { time: '21:05:44', userKey: 'frostbytetv', text: 'vibes are unmatched tonight pepeD' }, false);
 
-                pushToChannel('tthereal65', { time: '21:04:48', userKey: 'mintypulse', text: 'glad I caught the stream live' }, false);
-                pushToChannel('tthereal65', { time: '21:05:11', userKey: 'novakite', text: 'W stream as always' }, false);
-                pushToChannel('tthereal65', { time: '21:05:45', userKey: 'cobaltfox', text: 'what are we playing next?' }, false);
+                pushToChannel('tthereal65', { time: '21:04:48', userKey: 'mintypulse', text: 'glad I caught the stream live peepoHappy' }, false);
+                pushToChannel('tthereal65', { time: '21:05:11', userKey: 'novakite', text: 'W stream as always Clap' }, false);
+                pushToChannel('tthereal65', { time: '21:05:45', userKey: 'cobaltfox', text: 'what are we playing next? TeaTime' }, false);
 
-                // Column 4: #chefstrobel*
-                pushToChannel('chefstrobel', { time: '21:04:35', userKey: 'solarspark', text: 'this boss soundtrack goes crazy' }, false);
-                pushToChannel('chefstrobel', { time: '21:04:58', userKey: 'timberwolf', text: 'lock in chat, this is the attempt' }, false);
-                pushToChannel('chefstrobel', { time: '21:05:17', userKey: 'vortexjay', text: 'you already got past half the boss HP bar!' }, false);
-                pushToChannel('chefstrobel', { time: '21:05:21', userKey: 'breezemode', text: '@WaveRunner wait which attempt is this' }, false);
-                pushToChannel('chefstrobel', { time: '21:05:28', userKey: 'waverunner', text: 'how long has he been stuck on this boss now' }, false);
-                pushToChannel('chefstrobel', { time: '21:06:00', userKey: 'vortexjay', text: '@WaveRunner almost two hours already lol' }, false);
-                pushToChannel('chefstrobel', { time: '21:06:07', userKey: 'timberwolf', text: 'NO WAY he rolled right off the edge' }, false);
-                pushToChannel('chefstrobel', { time: '21:06:18', userKey: 'breezemode', text: 'bro gravity is the hardest boss in Elden Ring' }, false);
+                // Column 4: #chefstrobel* (uses #chefstrobel's real 7TV emote set)
+                pushToChannel('chefstrobel', { time: '21:04:35', userKey: 'solarspark', text: 'this boss soundtrack goes crazy wideVIBE' }, false);
+                pushToChannel('chefstrobel', { time: '21:04:58', userKey: 'timberwolf', text: 'lock in chat, this is the attempt LETSGO' }, false);
+                pushToChannel('chefstrobel', { time: '21:05:17', userKey: 'vortexjay', text: 'you already got past half the boss HP bar FeelsWowMan' }, false);
+                pushToChannel('chefstrobel', { time: '21:05:21', userKey: 'breezemode', text: '@WaveRunner wait which attempt is this HUH' }, false);
+                pushToChannel('chefstrobel', { time: '21:05:28', userKey: 'waverunner', text: 'how long has he been stuck on this boss now xdd' }, false);
+                pushToChannel('chefstrobel', { time: '21:06:00', userKey: 'vortexjay', text: '@WaveRunner almost two hours already LULW' }, false);
+                pushToChannel('chefstrobel', { time: '21:06:07', userKey: 'timberwolf', text: 'NO WAY he rolled right off the edge AINTNOWAY RAGEY' }, false);
+                pushToChannel('chefstrobel', { time: '21:06:18', userKey: 'breezemode', text: 'bro gravity is the hardest boss in Elden Ring o7 classic' }, false);
 
-                pushToChannel('noahreyli', { time: '21:05:12', userKey: 'timberwolf', text: 'crazy tarp into moving zone' }, false);
-                pushToChannel('noahreyli', { time: '21:05:44', userKey: 'waverunner', text: 'insane endgame clutch!!' }, false);
-                pushToChannel('noahreyli', { time: '21:06:02', userKey: 'vortexjay', text: 'top 1 on leaderboard right now' }, false);
+                pushToChannel('noahreyli', { time: '21:05:12', userKey: 'timberwolf', text: 'crazy tarp into moving zone EZ Clap' }, false);
+                pushToChannel('noahreyli', { time: '21:05:44', userKey: 'waverunner', text: 'insane endgame clutch PartyParrot' }, false);
+                pushToChannel('noahreyli', { time: '21:06:02', userKey: 'vortexjay', text: 'top 1 on leaderboard right now AlienDance' }, false);
 
-                pushToChannel('letshe', { time: '21:05:20', userKey: 'breezemode', text: 'cleanest refresh of the whole cup' }, false);
-                pushToChannel('letshe', { time: '21:05:51', userKey: 'vortexjay', text: 'W duo cash cup run' }, false);
-                pushToChannel('letshe', { time: '21:06:14', userKey: 'tuk7', text: 'GGs! Keep chat respectful everyone.' }, false);
+                pushToChannel('letshe', { time: '21:05:20', userKey: 'breezemode', text: 'cleanest refresh of the whole cup EZ Clap' }, false);
+                pushToChannel('letshe', { time: '21:05:51', userKey: 'vortexjay', text: 'W duo cash cup run AlienDance' }, false);
+                pushToChannel('letshe', { time: '21:06:14', userKey: 'tuk7', text: 'GGs! Keep chat respectful everyone FeelsOkayMan' }, false);
 
-                pushToChannel('timgioh', { time: '21:05:38', userKey: 'cloudrider', text: 'yo welcome back!' }, false);
-                pushToChannel('timgioh', { time: '21:06:01', userKey: 'solarspark', text: 'good vibes in here tonight' }, false);
-                pushToChannel('timgioh', { time: '21:06:24', userKey: 'lunarecho', text: 'song name?' }, false);
+                pushToChannel('timgioh', { time: '21:05:38', userKey: 'cloudrider', text: 'yo welcome back peepoShy' }, false);
+                pushToChannel('timgioh', { time: '21:06:01', userKey: 'solarspark', text: 'good vibes in here tonight catJAM' }, false);
+                pushToChannel('timgioh', { time: '21:06:24', userKey: 'lunarecho', text: 'W gameplay tonight clappi LETSGO' }, false);
 
                 // Column 5 Top: Ignored (Custom filtered noisy words: 1, 1111, NOOOOO, YES)
                 pushToSpecial('ignored', { time: '20:31:39', userKey: 'echolag', channel: 'gleggmire', text: '1' }, false);
@@ -800,15 +929,15 @@
                 pushToSpecial('ignored', { time: '20:32:45', userKey: 'zeroping7', channel: 'gleggmire', text: '[NOOOOOOO]' }, false);
                 pushToSpecial('ignored', { time: '20:34:30', userKey: 'starrykip', channel: 'gleggmire', text: '[YES]' }, false);
 
-                // Column 5 Bottom: Rep (Users spamming 3+ repeated messages)
-                pushToSpecial('rep', { time: '20:41:53', userKey: 'hyperloop', channel: 'gleggmire', text: 'W STREAM', rep: 4 }, false);
-                pushToSpecial('rep', { time: '20:44:15', userKey: 'bobadash', channel: 'gleggmire', text: 'HAHAH', rep: 9 }, false);
-                pushToSpecial('rep', { time: '20:47:49', userKey: 'staticbuzz', channel: 'gleggmire', text: 'CLIP IT', rep: 5 }, false);
-                pushToSpecial('rep', { time: '20:50:33', userKey: 'bobadash', channel: 'gleggmire', text: 'HAHAH', rep: 10 }, false);
-                pushToSpecial('rep', { time: '20:55:37', userKey: 'hyperloop', channel: 'gleggmire', text: 'W MODS', rep: 6 }, false);
-                pushToSpecial('rep', { time: '21:02:22', userKey: 'bobadash', channel: 'gleggmire', text: 'HAHAH', rep: 11 }, false);
+                // Column 5 Bottom: Rep (Users spamming 3+ repeated messages + real 7TV emotes)
+                pushToSpecial('rep', { time: '20:41:53', userKey: 'hyperloop', channel: 'gleggmire', text: 'W STREAM PagChomp', rep: 4 }, false);
+                pushToSpecial('rep', { time: '20:44:15', userKey: 'bobadash', channel: 'gleggmire', text: 'HAHAH OMEGALUL', rep: 9 }, false);
+                pushToSpecial('rep', { time: '20:47:49', userKey: 'staticbuzz', channel: 'gleggmire', text: 'CLIP IT NOWAYING', rep: 5 }, false);
+                pushToSpecial('rep', { time: '20:50:33', userKey: 'bobadash', channel: 'gleggmire', text: 'HAHAH KEKW', rep: 10 }, false);
+                pushToSpecial('rep', { time: '20:55:37', userKey: 'hyperloop', channel: 'gleggmire', text: 'W MODS catJAM', rep: 6 }, false);
+                pushToSpecial('rep', { time: '21:02:22', userKey: 'bobadash', channel: 'gleggmire', text: 'HAHAH ICANT', rep: 11 }, false);
 
-                uCrimson.messages = [{ time: '21:05:54', text: 'Wait did he actually beat that first try?', channel: 'gleggmire', deleted: false }];
+                uCrimson.messages = [{ time: '21:05:54', text: 'Wait did he actually beat that first try? AINTNOWAY', channel: 'gleggmire', deleted: false }];
 
                 renderSpecial('mentions');
                 renderSpecial('highlights');
@@ -842,40 +971,47 @@
                 document.querySelectorAll('#chattyColumns .chatty-col').forEach(c => c.classList.toggle('mob-active', c.getAttribute('data-col-idx') === idx));
             });
 
-            // Badge Hover Tooltip (Exact Chatty dark tooltip box)
+            // Badge & 7TV Emote Hover Tooltip (Exact Chatty dark tooltip box)
             const badgeTip = document.getElementById('chattyBadgeTip');
             chattyWindow.addEventListener('mouseover', (e) => {
-                const b = e.target.closest('.c-badge-img[data-badge-tip]');
+                const b = e.target.closest('.c-badge-img[data-badge-tip], .c-emote-img[data-badge-tip]');
                 if (!b || !badgeTip) return;
                 badgeTip.textContent = b.getAttribute('data-badge-tip');
                 badgeTip.style.display = 'block';
                 const r = b.getBoundingClientRect();
-                badgeTip.style.left = `${Math.min(window.innerWidth - 210, Math.max(8, r.left))}px`;
+                badgeTip.style.left = `${Math.min(window.innerWidth - 230, Math.max(8, r.left))}px`;
                 badgeTip.style.top = `${Math.max(8, r.top - 28)}px`;
             });
             chattyWindow.addEventListener('mouseout', (e) => {
-                if (e.target.closest('.c-badge-img[data-badge-tip]') && badgeTip) badgeTip.style.display = 'none';
+                if (e.target.closest('.c-badge-img[data-badge-tip], .c-emote-img[data-badge-tip]') && badgeTip) badgeTip.style.display = 'none';
             });
 
-            // Live Simulated English Twitch Chat Stream (100% fictional simulated users)
+            // Live Simulated English Twitch Chat Stream (100% fictional users + per-channel 7TV emotes)
             const SIM_POOL = [
-                { ch: 'gleggmire', user: 'neonkoi', text: 'no way that actually worked lmao' },
-                { ch: 'gleggmire', user: 'driftwoodgg', text: 'W stream today honestly' },
-                { ch: 'gleggmire', user: 'crimsonwave', text: 'Someone clip that moment right now!' },
-                { ch: 'gleggmire', user: 'ragequit99', text: 'bro you are actual [trash] at this game', highlight: true },
-                { ch: 'plaqueboymax', user: 'cobaltfox', text: '5star in the building!!' },
-                { ch: 'plaqueboymax', user: 'turbosnail', text: 'cant wait for the next subathon' },
-                { ch: 'plaqueboymax', user: 'pixeldrift', text: 'W [mod] team keeping offline chat clean', mentionGreen: true },
-                { ch: 'chefstrobel', user: 'vortexjay', text: 'dodge left on phase 2!!' },
-                { ch: 'chefstrobel', user: 'waverunner', text: 'bro was literally 1 hit away from beating it' },
-                { ch: 'chefstrobel', user: 'timberwolf', text: 'Next attempt is the run for sure' },
-                { ch: 'gleggmire', user: 'novakite', text: '[TUK7] quick question, is song request enabled today?', mentionBlue: true },
-                { ch: 'gleggmire', user: 'skyline99', text: 'Hey [mod] can you pin the discord link?', mentionGreen: true },
-                { ch: 'gleggmire', user: 'hyperloop', text: 'LETS GOOO', repPane: true, rep: 5 },
+                { ch: 'gleggmire', user: 'neonkoi', text: 'no way that actually worked OMEGALUL' },
+                { ch: 'gleggmire', user: 'driftwoodgg', text: 'W stream today honestly catJAM' },
+                { ch: 'gleggmire', user: 'crimsonwave', text: 'Someone clip that moment right now PagChomp' },
+                { ch: 'gleggmire', user: 'ragequit99', text: 'bro you are actual [trash] at this game HUH', highlight: true },
+                { ch: 'plaqueboymax', user: 'cobaltfox', text: '5star in the building lebronJAM' },
+                { ch: 'plaqueboymax', user: 'turbosnail', text: 'cant wait for the next subathon AlienPls3' },
+                { ch: 'plaqueboymax', user: 'pixeldrift', text: 'W [mod] team keeping chat clean OMEGADANCE', mentionGreen: true },
+                { ch: 'ilikehaskell', user: 'novakite', text: 'chat vibes are immaculate tonight happi' },
+                { ch: 'funnymike', user: 'cobaltfox', text: 'chat going crazy right now LETSGO uziDance' },
+                { ch: 'chefstrobel', user: 'vortexjay', text: 'dodge left on phase 2 LETSGO' },
+                { ch: 'chefstrobel', user: 'waverunner', text: 'bro was literally 1 hit away xdd RAGEY' },
+                { ch: 'chefstrobel', user: 'timberwolf', text: 'Next attempt is the run for sure wideVIBE' },
+                { ch: 'risukuni', user: 'cloudrider', text: 'cleanest play of the whole night VeryPog' },
+                { ch: 'timgioh', user: 'solarspark', text: 'that timing was unreal clappi' },
+                { ch: 'noahreyli', user: 'waverunner', text: 'back to back wins EZ Clap' },
+                { ch: 'letshe', user: 'breezemode', text: 'insane lobby tonight AlienDance' },
+                { ch: 'tthereal65', user: 'mintypulse', text: 'W vibes as always peepoHappy' },
+                { ch: 'gleggmire', user: 'novakite', text: '[TUK7] quick question, is song request enabled today? PauseChamp', mentionBlue: true },
+                { ch: 'gleggmire', user: 'skyline99', text: 'Hey [mod] can you pin the discord link? modCheck', mentionGreen: true },
+                { ch: 'gleggmire', user: 'hyperloop', text: 'LETS GOOO PagChomp', repPane: true, rep: 5 },
                 { ch: 'gleggmire', user: 'echolag', text: '[NOOOOOOO]', ignoredPane: true },
-                { ch: 'chefstrobel', user: 'staticbuzz', text: 'what an [idiot] play lmao [toxic]', highlight: true },
-                { ch: 'gleggmire', user: 'bobadash', text: 'W STREAM', repPane: true, rep: 4 },
-                { ch: 'plaqueboymax', user: 'tuk7', text: 'Welcome in everyone, keep it chill!' }
+                { ch: 'chefstrobel', user: 'staticbuzz', text: 'what an [idiot] play lmao [toxic] LULW', highlight: true },
+                { ch: 'gleggmire', user: 'bobadash', text: 'W STREAM catJAM', repPane: true, rep: 4 },
+                { ch: 'plaqueboymax', user: 'tuk7', text: 'Welcome in everyone, keep it chill cartiPls' }
             ];
             let simIdx = 0;
 
@@ -1098,6 +1234,7 @@
                 chattyWindow.classList.toggle('is-open', open);
                 chattyTaskbarBtn?.classList.toggle('active', open);
                 if (open) {
+                    loadLive7tvSets();
                     startSimLoop();
                 } else {
                     stopSimLoop();
