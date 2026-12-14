@@ -2758,6 +2758,17 @@ a.tp-role-stat:hover { border-color: #9146ff; background: #201c2b; }
 .cal-dow { font-weight: 700; color: #4c6f91; padding-bottom: 2px; font-size: 10px; }
 .cal-day { padding: 3px 0; border-radius: 2px; color: var(--text-primary); }
 .cal-day.today { background: linear-gradient(180deg, #72d6ff 0%, #158ce0 100%); color: #ffffff; font-weight: 700; border: 1px solid #0b68b0; }
+.calendar-tz {
+    margin-top: 7px;
+    padding-top: 5px;
+    border-top: 1px solid #dce9f5;
+    font-size: 10px;
+    color: #4c6f91;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
 
 /* Windows 7 Aero Peek Taskbar Thumbnail Preview */
 .taskbar-peek {

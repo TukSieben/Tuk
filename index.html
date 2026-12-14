@@ -21,7 +21,7 @@
     <link rel="icon" href="/tukL.png" type="image/png">
     <link rel="preload" href="/aero-bg.webp?v=2" as="image" type="image/webp">
     <link rel="preload" href="/logo.webp" as="image" type="image/webp">
-    <link rel="stylesheet" href="/style.css?v=227">
+    <link rel="stylesheet" href="/style.css?v=228">
 </head>
 <body>
     <div id="preloader"><div class="loader-circle"></div></div>
@@ -568,10 +568,11 @@
     <div class="calendar-flyout" id="calendarFlyout" aria-label="Calendar">
         <div class="calendar-inner">
             <div class="calendar-head">
-                <span class="calendar-month" id="calMonthLabel">December 2026</span>
-                <span class="calendar-live-time" id="calLiveTime">20:00:00</span>
+                <span class="calendar-month" id="calMonthLabel"></span>
+                <span class="calendar-live-time" id="calLiveTime"></span>
             </div>
             <div class="calendar-grid" id="calGrid"></div>
+            <div class="calendar-tz" id="calTzLabel"></div>
         </div>
     </div>
 
@@ -953,8 +954,8 @@
                 <svg id="traySoundIconOff" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><line x1="23" y1="9" x2="17" y2="15" stroke="#f87171" stroke-width="2.4"/><line x1="17" y1="9" x2="23" y2="15" stroke="#f87171" stroke-width="2.4"/></svg>
             </button>
             <button type="button" class="tray-clock" id="trayClockBtn" aria-label="Open Calendar">
-                <span id="trayTime">12:00</span>
-                <span id="trayDate">14.12.2026</span>
+                <span id="trayTime"></span>
+                <span id="trayDate"></span>
             </button>
         </div>
     </nav>
@@ -970,35 +971,68 @@
             }
         });
 
-        // Live Taskbar Clock & Calendar Flyout
+        // Live System-Locale Taskbar Clock & Calendar Flyout (adapts to every visitor's OS timezone & date format)
+        const SYS_LOCALE = (navigator.languages && navigator.languages[0]) || navigator.language || undefined;
+        const SYS_TZ = (() => {
+            try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; }
+        })();
+        let lastCalDayKey = '';
+
+        function getSystemFirstDayOfWeek() {
+            try {
+                if (typeof Intl !== 'undefined' && typeof Intl.Locale === 'function' && SYS_LOCALE) {
+                    const loc = new Intl.Locale(SYS_LOCALE);
+                    const wi = typeof loc.getWeekInfo === 'function' ? loc.getWeekInfo() : loc.weekInfo;
+                    if (wi && typeof wi.firstDay === 'number') return wi.firstDay === 7 ? 0 : wi.firstDay;
+                }
+            } catch (e) {}
+            const tag = (SYS_LOCALE || '').toLowerCase();
+            if (/-(us|ca|mx|br|jp|kr|tw|ph|il|sa)\b/.test(tag)) return 0;
+            return 1;
+        }
+
         function updateClocks() {
             const now = new Date();
             const timeEl = document.getElementById('trayTime');
             const dateEl = document.getElementById('trayDate');
             const calTime = document.getElementById('calLiveTime');
-            if (timeEl) timeEl.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            if (calTime) calTime.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            if (dateEl) {
-                const dd = String(now.getDate()).padStart(2, '0');
-                const mm = String(now.getMonth() + 1).padStart(2, '0');
-                dateEl.textContent = `${dd}.${mm}.${now.getFullYear()}`;
+            const clockBtn = document.getElementById('trayClockBtn');
+            if (timeEl) timeEl.textContent = now.toLocaleTimeString(SYS_LOCALE, { hour: '2-digit', minute: '2-digit' });
+            if (calTime) calTime.textContent = now.toLocaleTimeString(SYS_LOCALE, { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            if (dateEl) dateEl.textContent = now.toLocaleDateString(SYS_LOCALE, { year: 'numeric', month: '2-digit', day: '2-digit' });
+            const dayKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
+            if (dayKey !== lastCalDayKey) {
+                lastCalDayKey = dayKey;
+                if (clockBtn) {
+                    const fullDate = now.toLocaleDateString(SYS_LOCALE, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+                    clockBtn.title = SYS_TZ ? `${fullDate} (${SYS_TZ})` : fullDate;
+                }
+                buildCalendar();
             }
         }
-        updateClocks();
-        setInterval(updateClocks, 1000);
 
         function buildCalendar() {
             const grid = document.getElementById('calGrid');
             const label = document.getElementById('calMonthLabel');
+            const tzEl = document.getElementById('calTzLabel');
             if (!grid || !label) return;
             const now = new Date();
             const year = now.getFullYear(), month = now.getMonth();
-            label.textContent = now.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+            label.textContent = now.toLocaleDateString(SYS_LOCALE, { month: 'long', year: 'numeric' });
             grid.textContent = '';
-            ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].forEach(d => {
-                const el = document.createElement('span'); el.className = 'cal-dow'; el.textContent = d; grid.appendChild(el);
-            });
-            const firstDow = (new Date(year, month, 1).getDay() + 6) % 7;
+
+            const weekStart = getSystemFirstDayOfWeek(); // 0=Sun (MX/US), 1=Mon (DE/EU)
+            const dowFmt = new Intl.DateTimeFormat(SYS_LOCALE, { weekday: 'short' });
+            // 2024-01-07 is a Sunday
+            for (let i = 0; i < 7; i++) {
+                const dayIdx = (weekStart + i) % 7;
+                const dName = dowFmt.format(new Date(2024, 0, 7 + dayIdx)).replace(/\.$/, '').slice(0, 2);
+                const el = document.createElement('span');
+                el.className = 'cal-dow';
+                el.textContent = dName;
+                grid.appendChild(el);
+            }
+            const firstDow = (new Date(year, month, 1).getDay() - weekStart + 7) % 7;
             const daysInMonth = new Date(year, month + 1, 0).getDate();
             for (let i = 0; i < firstDow; i++) grid.appendChild(document.createElement('span'));
             for (let d = 1; d <= daysInMonth; d++) {
@@ -1007,8 +1041,17 @@
                 el.textContent = String(d);
                 grid.appendChild(el);
             }
+            if (tzEl) {
+                let tzShort = '';
+                try {
+                    const parts = new Intl.DateTimeFormat(SYS_LOCALE, { timeZoneName: 'short' }).formatToParts(now);
+                    tzShort = parts.find(p => p.type === 'timeZoneName')?.value || '';
+                } catch (e) {}
+                tzEl.textContent = SYS_TZ ? `${SYS_TZ.replace(/_/g, ' ')}${tzShort ? ` (${tzShort})` : ''}` : (tzShort || 'Local System Time');
+            }
         }
-        buildCalendar();
+        updateClocks();
+        setInterval(updateClocks, 1000);
 
         // Authentic Windows 7 Aero UI Sound Synthesizer & Vertical Volume Mixer
         let aeroAudioCtx = null;
