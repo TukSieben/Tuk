@@ -465,7 +465,7 @@ body.is-desktop-selecting { user-select: none !important; -webkit-user-select: n
 .copy-btn.copied-effect .icon-check { opacity: 1; }
 
 /* ==========================================================================
-   ABOUT TUK — CLEAN WINDOWS 7 SYSTEM & PROFILE WINDOW
+   ABOUT TUK | CLEAN WINDOWS 7 SYSTEM & PROFILE WINDOW
    ========================================================================== */
 .win-profile-split {
     display: grid;
@@ -805,7 +805,7 @@ body.is-desktop-selecting { user-select: none !important; -webkit-user-select: n
 .chatty-logo-img { width: 72px; height: 72px; object-fit: contain; flex-shrink: 0; }
 
 /* ==========================================================================
-   ROLES — CLEAN WINDOWS 7 EXPLORER
+   ROLES | CLEAN WINDOWS 7 EXPLORER
    ========================================================================== */
 .explorer-topbar {
     display: flex;
