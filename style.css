@@ -1112,30 +1112,16 @@ button, .aero-titlebar, .desktop-icon, .win-taskbar { user-select: none; }
     font-variant-numeric: tabular-nums;
 }
 
-/* Authentic Inline Twitch/Chatty Mini Badges */
-.c-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 14px;
-    height: 14px;
-    border-radius: 2px;
-    font-size: 9px;
-    font-weight: 800;
-    color: #ffffff;
+/* Real Official Twitch CDN Chat Badges */
+.c-badge-img {
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
     margin-right: 3px;
-    vertical-align: -2px;
-    line-height: 1;
-    position: relative;
+    vertical-align: -3px;
+    display: inline-block;
+    cursor: default;
 }
-
-.c-badge.b-mod { background: #00ad03; }
-.c-badge.b-sub { background: #8b5cf6; }
-.c-badge.b-vip { background: #e005b9; }
-.c-badge.b-bot { background: #0284c7; }
-.c-badge.b-prime { background: #009cdc; }
-.c-badge.b-broad { background: #e91916; }
-.c-badge.b-verified { background: #9146ff; }
 
 .c-user {
     font-weight: 700;

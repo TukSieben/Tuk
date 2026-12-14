@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#104e8b">
     <link rel="icon" href="/tukL.png" type="image/png">
     <link rel="preload" href="/aero-bg.webp" as="image" type="image/webp">
-    <link rel="stylesheet" href="/style.css?v=210">
+    <link rel="stylesheet" href="/style.css?v=211">
 </head>
 <body>
     <div class="aero-bg" aria-hidden="true"></div>
@@ -212,7 +212,7 @@
             <div class="cu-titlebar">
                 <div class="cu-titlebar-left">
                     <img src="/32.png" alt="">
-                    <span id="cuTitleText">User: gelgcreme / #gleggmire</span>
+                    <span id="cuTitleText">User: CrimsonWave / #gleggmire</span>
                 </div>
                 <button type="button" class="cu-close-x" id="cuCloseX" aria-label="Close">&times;</button>
             </div>
@@ -512,12 +512,16 @@
             if (!chattyWindow) return;
 
             const BADGE_META = {
-                mod: { cls: 'b-mod', sym: 'M', tip: 'Badge: Moderator' },
-                sub: { cls: 'b-sub', sym: 'S', tip: 'Badge: Subscriber (Local) (1 months)' },
-                vip: { cls: 'b-vip', sym: 'V', tip: 'Badge: VIP' },
-                bot: { cls: 'b-bot', sym: 'B', tip: 'Badge: Verified Bot' },
-                prime: { cls: 'b-prime', sym: 'P', tip: 'Badge: Prime Gaming' },
-                verified: { cls: 'b-verified', sym: '\u2713', tip: 'Badge: Verified Partner' }
+                mod: { url: 'https://static-cdn.jtvnw.net/badges/v1/3267646d-33f0-4b17-b3df-f923a41db1d0/2', tip: 'Badge: Moderator' },
+                sub: { url: 'https://static-cdn.jtvnw.net/badges/v1/5d9f2208-5dd8-11e7-8513-2ff4adfae661/2', tip: 'Badge: Subscriber (1 month)' },
+                sub6: { url: 'https://static-cdn.jtvnw.net/badges/v1/ed51a614-2c44-4a60-80b6-62908436b43a/2', tip: 'Badge: 6-Month Subscriber' },
+                vip: { url: 'https://static-cdn.jtvnw.net/badges/v1/b817aba4-fad8-49e2-b88a-7cc744dfa6ec/2', tip: 'Badge: VIP' },
+                bot: { url: 'https://static-cdn.jtvnw.net/badges/v1/3ffa9565-c35b-4cad-800b-041e60659cf2/2', tip: 'Badge: Chat Bot' },
+                prime: { url: 'https://static-cdn.jtvnw.net/badges/v1/bbbe0db0-a598-423e-86d0-f9fb98ca1933/2', tip: 'Badge: Prime Gaming' },
+                founder: { url: 'https://static-cdn.jtvnw.net/badges/v1/511b78a9-ab37-472f-9569-457753bbe7d3/2', tip: 'Badge: Founder' },
+                gifter: { url: 'https://static-cdn.jtvnw.net/badges/v1/a5ef6c17-2e5b-4d8f-9b80-2779fd722414/2', tip: 'Badge: Sub Gifter' },
+                turbo: { url: 'https://static-cdn.jtvnw.net/badges/v1/bd444ec6-8f34-4bf9-91f4-af1e3428d80f/2', tip: 'Badge: Twitch Turbo' },
+                verified: { url: 'https://static-cdn.jtvnw.net/badges/v1/d12a2e27-16f6-41d0-ab77-b780518f00a3/2', tip: 'Badge: Verified' }
             };
 
             const USER_DB = {};
@@ -591,7 +595,7 @@
                 return (badges || []).map(b => {
                     const m = BADGE_META[b];
                     if (!m) return '';
-                    return `<span class="c-badge ${m.cls}" data-badge-tip="${esc(m.tip)}">${m.sym}</span>`;
+                    return `<img class="c-badge-img" src="${m.url}" alt="" data-badge-tip="${esc(m.tip)}">`;
                 }).join('');
             }
 
@@ -677,136 +681,135 @@
                 feed.scrollTop = feed.scrollHeight;
             }
 
-            // Seed exact 1:1 Chatty data (100% clean English!)
+            // Seed 1:1 Chatty layout with 100% fictional simulated viewer usernames & official Twitch badges
             function seedInitialChatty() {
-                const uGelg = ensureUser('gelgcreme', '#FF2828', ['sub'], { firstSeen: '35 seconds ago', followedDays: 357, followers: 2, registeredDays: 357, note: 'Regular chatter in #gleggmire.' });
-                ensureUser('TUK7', '#4ADE80', ['mod', 'vip', 'sub'], { firstSeen: '4 hours ago', followedDays: 912, followers: 1840, registeredDays: 2140, note: 'Head Moderator & Event Coordinator.' });
+                const uCrimson = ensureUser('CrimsonWave', '#FF2828', ['sub'], { firstSeen: '35 seconds ago', followedDays: 357, followers: 2, registeredDays: 357, note: 'Regular simulated viewer in #gleggmire.' });
+                ensureUser('TUK7', '#4ADE80', ['mod', 'vip', 'sub6'], { firstSeen: '4 hours ago', followedDays: 912, followers: 1840, registeredDays: 2140, note: 'Head Moderator & Event Coordinator.' });
                 ensureUser('StreamElements', '#38BDF8', ['mod', 'bot', 'verified'], { followedDays: 1200, followers: 98000, registeredDays: 2800 });
                 ensureUser('PotatBotat', '#4ADE80', ['mod', 'bot', 'verified'], { followedDays: 840, followers: 14200, registeredDays: 1950 });
                 ensureUser('Fossabot', '#38BDF8', ['mod', 'bot', 'verified'], { followedDays: 960, followers: 42100, registeredDays: 2300 });
                 ensureUser('ModBot', '#FACC15', ['mod', 'bot'], { followedDays: 600, followers: 510, registeredDays: 1600 });
-                ensureUser('sandrowald', '#FACC15', ['sub'], { followedDays: 421, followers: 18 });
-                ensureUser('kyle_gg', '#60A5FA', ['sub', 'prime'], { followedDays: 185, followers: 64 });
-                ensureUser('imsopowerfull', '#F87171', ['sub'], { followedDays: 218, followers: 31 });
-                ensureUser('bask3t_1', '#4ADE80', ['sub'], { followedDays: 120, followers: 12 });
-                ensureUser('skill_issue101_', '#FB923C', ['prime'], { followedDays: 65, followers: 9 });
-                ensureUser('Psaiyanz', '#C084FC', ['sub'], { followedDays: 310, followers: 44 });
-                ensureUser('LeonLarp', '#A3E635', ['sub'], { followedDays: 190, followers: 27 });
-                ensureUser('fares303', '#22C55E', ['sub'], { followedDays: 275, followers: 55 });
-                ensureUser('schnack187', '#F472B6', ['sub'], { followedDays: 404, followers: 19 });
-                ensureUser('deirezzor', '#FB923C', ['prime'], { followedDays: 95, followers: 8 });
-                ensureUser('lencebert', '#F87171', ['sub'], { followedDays: 245, followers: 36 });
-                ensureUser('thelarpinglarp', '#C084FC', ['sub', 'vip'], { followedDays: 530, followers: 112 });
-                ensureUser('dome787', '#60A5FA', ['sub'], { followedDays: 140, followers: 22 });
-                ensureUser('elmexV', '#E879F9', ['sub'], { followedDays: 380, followers: 73 });
-                ensureUser('gigacrustuli', '#38BDF8', ['sub'], { followedDays: 215, followers: 41 });
-                ensureUser('flamore', '#60A5FA', ['sub', 'prime'], { followedDays: 495, followers: 88 });
-                ensureUser('Naachtara_', '#C084FC', ['sub'], { followedDays: 312, followers: 61 });
-                ensureUser('kokonutmall', '#4ADE80', ['sub'], { followedDays: 132, followers: 14 });
-                ensureUser('sandzdzak', '#F87171', ['sub'], { followedDays: 208, followers: 19 });
-                ensureUser('benchre243', '#60A5FA', ['sub'], { followedDays: 175, followers: 23 });
-                ensureUser('rukia_990', '#C084FC', ['sub', 'vip'], { followedDays: 612, followers: 155 });
-                ensureUser('xDnx77', '#60A5FA', ['sub'], { followedDays: 344, followers: 48 });
-                ensureUser('lIRueee', '#F472B6', ['sub', 'vip'], { followedDays: 720, followers: 210 });
-                ensureUser('xxmr_donutxx', '#FACC15', ['sub'], { followedDays: 289, followers: 39 });
-                ensureUser('maxiwee_', '#A3E635', ['prime'], { followedDays: 77, followers: 6 });
+                ensureUser('Skyline99', '#FACC15', ['sub6'], { followedDays: 421, followers: 18 });
+                ensureUser('NovaKite', '#60A5FA', ['sub', 'prime'], { followedDays: 185, followers: 64 });
+                ensureUser('PixelDrift', '#F87171', ['sub', 'gifter'], { followedDays: 218, followers: 31 });
+                ensureUser('CobaltFox', '#4ADE80', ['sub'], { followedDays: 120, followers: 12 });
+                ensureUser('TurboSnail', '#FB923C', ['prime'], { followedDays: 65, followers: 9 });
+                ensureUser('NeonKoi', '#C084FC', ['founder'], { followedDays: 310, followers: 44 });
+                ensureUser('DriftwoodGG', '#A3E635', ['sub'], { followedDays: 190, followers: 27 });
+                ensureUser('MintyPulse', '#22C55E', ['sub6'], { followedDays: 275, followers: 55 });
+                ensureUser('CloudRider', '#F472B6', ['sub', 'turbo'], { followedDays: 404, followers: 19 });
+                ensureUser('GlitchBear', '#FB923C', ['prime'], { followedDays: 95, followers: 8 });
+                ensureUser('FrostByteTV', '#F87171', ['sub'], { followedDays: 245, followers: 36 });
+                ensureUser('LunarEcho', '#C084FC', ['vip', 'sub6'], { followedDays: 530, followers: 112 });
+                ensureUser('SolarSpark', '#60A5FA', ['sub'], { followedDays: 140, followers: 22 });
+                ensureUser('VortexJay', '#E879F9', ['sub6'], { followedDays: 380, followers: 73 });
+                ensureUser('BreezeMode', '#38BDF8', ['sub'], { followedDays: 215, followers: 41 });
+                ensureUser('WaveRunner', '#60A5FA', ['sub', 'prime'], { followedDays: 495, followers: 88 });
+                ensureUser('TimberWolf', '#C084FC', ['founder'], { followedDays: 312, followers: 61 });
+                ensureUser('EchoLag', '#4ADE80', ['sub'], { followedDays: 132, followers: 14 });
+                ensureUser('PixelMint', '#F87171', ['sub'], { followedDays: 208, followers: 19 });
+                ensureUser('ZeroPing7', '#60A5FA', ['prime'], { followedDays: 175, followers: 23 });
+                ensureUser('StarryKip', '#C084FC', ['vip', 'sub6'], { followedDays: 612, followers: 155 });
+                ensureUser('HyperLoop', '#60A5FA', ['sub', 'gifter'], { followedDays: 344, followers: 48 });
+                ensureUser('BobaDash', '#F472B6', ['vip', 'sub6'], { followedDays: 720, followers: 210 });
+                ensureUser('StaticBuzz', '#FACC15', ['sub'], { followedDays: 289, followers: 39 });
+                ensureUser('RageQuit99', '#A3E635', ['prime'], { followedDays: 77, followers: 6 });
 
                 // Column 1 Top: mentions (Exact rule: messages with "mod" or "tuk7")
-                pushToSpecial('mentions', { time: '20:34:29', userKey: 'sandrowald', channel: 'gleggmire', kind: 'c-mention-green', text: 'Hey [mod] can you update the stream title please?' }, false);
-                pushToSpecial('mentions', { time: '20:34:50', userKey: 'sandrowald', channel: 'gleggmire', kind: 'c-mention-green', text: 'Thanks [mod] for pinning the giveaway link!' }, false);
-                pushToSpecial('mentions', { time: '20:46:21', userKey: 'kyle_gg', channel: 'gleggmire', kind: 'c-mention-blue', text: '[TUK7] can you check if predictions are open for this match?' }, false);
+                pushToSpecial('mentions', { time: '20:34:29', userKey: 'skyline99', channel: 'gleggmire', kind: 'c-mention-green', text: 'Hey [mod] can you update the stream title please?' }, false);
+                pushToSpecial('mentions', { time: '20:34:50', userKey: 'skyline99', channel: 'gleggmire', kind: 'c-mention-green', text: 'Thanks [mod] for pinning the giveaway link!' }, false);
+                pushToSpecial('mentions', { time: '20:46:21', userKey: 'novakite', channel: 'gleggmire', kind: 'c-mention-blue', text: '[TUK7] can you check if predictions are open for this match?' }, false);
                 pushToSpecial('mentions', { time: '20:46:48', userKey: 'modbot', channel: 'gleggmire', kind: 'c-mention-green', text: 'Mod Alert: Schedule live until 02:00 AM - Just Chatting / Fortnite / Elden Ring · https://modcenter.app/schedule' }, false);
 
                 // Column 1 Bottom: Highlights (Exact rule: flagged insults / toxic words & CrossBanned mod actions)
-                pushToSpecial('highlights', { time: '20:50:16', modAction: true, badges: ['mod'], kind: 'c-modaction', text: '[ModAction] ModBot /ban bot_acct03 — Hate / Toxic Bait · CrossBanned Report: https://crossbanned.de/r/176278' }, false);
-                pushToSpecial('highlights', { time: '20:50:16', modAction: true, badges: ['mod'], kind: 'c-modaction', text: '[ModAction] ModBot /ban raid_spam88 — Slur / Harassment · CrossBanned Report: https://crossbanned.de/r/177154' }, false);
-                pushToSpecial('highlights', { time: '20:52:20', userKey: 'xxmr_donutxx', channel: 'gleggmire', text: 'bro this whole tournament is [rigged] and [scam]' }, false);
-                pushToSpecial('highlights', { time: '20:57:27', userKey: 'maxiwee_', channel: 'gleggmire', text: 'what a complete [idiot] lmao' }, false);
-                pushToSpecial('highlights', { time: '20:58:14', userKey: 'deirezzor', channel: 'chefstrobel', text: 'stop being [trash] and uninstall already' }, false);
-                pushToSpecial('highlights', { time: '20:59:31', userKey: 'lirueee', channel: 'gleggmire', text: 'tell him to [shut up] already omg' }, false);
-                pushToSpecial('highlights', { time: '21:00:34', sys: true, text: 'Trying to timeout maxiwee_ (2m, Language)..' }, false);
+                pushToSpecial('highlights', { time: '20:50:16', modAction: true, badges: ['mod'], kind: 'c-modaction', text: '[ModAction] ModBot /ban spambot_01 — Hate / Toxic Bait · CrossBanned Report: https://crossbanned.de/r/176278' }, false);
+                pushToSpecial('highlights', { time: '20:50:16', modAction: true, badges: ['mod'], kind: 'c-modaction', text: '[ModAction] ModBot /ban autoraid_42 — Slur / Harassment · CrossBanned Report: https://crossbanned.de/r/177154' }, false);
+                pushToSpecial('highlights', { time: '20:52:20', userKey: 'staticbuzz', channel: 'gleggmire', text: 'bro this whole tournament is [rigged] and [scam]' }, false);
+                pushToSpecial('highlights', { time: '20:57:27', userKey: 'ragequit99', channel: 'gleggmire', text: 'what a complete [idiot] lmao' }, false);
+                pushToSpecial('highlights', { time: '20:58:14', userKey: 'glitchbear', channel: 'chefstrobel', text: 'stop being [trash] and uninstall already' }, false);
+                pushToSpecial('highlights', { time: '20:59:31', userKey: 'bobadash', channel: 'gleggmire', text: 'tell him to [shut up] already omg' }, false);
+                pushToSpecial('highlights', { time: '21:00:34', sys: true, text: 'Trying to timeout RageQuit99 (2m, Language)..' }, false);
 
-                // Column 2: #plaqueboymax (Exact IRC header + bots + TUK7)
+                // Column 2: #plaqueboymax
                 pushToChannel('plaqueboymax', { time: '20:11:44', sys: true, text: 'Connecting to irc.chat.twitch.tv:6697.. (secured)' }, false);
                 pushToChannel('plaqueboymax', { time: '20:11:46', sys: true, text: '-Stream offline-' }, false);
                 pushToChannel('plaqueboymax', { time: '20:11:46', sys: true, text: 'Joining #plaqueboymax..' }, false);
                 pushToChannel('plaqueboymax', { time: '20:11:46', sys: true, text: 'You have joined #plaqueboymax' }, false);
-                pushToChannel('plaqueboymax', { time: '20:38:53', userKey: 'imsopowerfull', text: '!watchtime' }, false);
-                pushToChannel('plaqueboymax', { time: '20:38:53', userKey: 'streamelements', text: 'imsopowerfull has spent 2 days 22 hours watching' }, false);
-                pushToChannel('plaqueboymax', { time: '20:38:57', userKey: 'imsopowerfull', text: '!followage' }, false);
-                pushToChannel('plaqueboymax', { time: '20:38:57', userKey: 'streamelements', text: '@imsopowerfull has been following for 7 months 4 days 4 hours' }, false);
-                pushToChannel('plaqueboymax', { time: '20:39:11', userKey: 'imsopowerfull', text: '#5star' }, false);
+                pushToChannel('plaqueboymax', { time: '20:38:53', userKey: 'pixeldrift', text: '!watchtime' }, false);
+                pushToChannel('plaqueboymax', { time: '20:38:53', userKey: 'streamelements', text: 'PixelDrift has spent 2 days 22 hours watching' }, false);
+                pushToChannel('plaqueboymax', { time: '20:38:57', userKey: 'pixeldrift', text: '!followage' }, false);
+                pushToChannel('plaqueboymax', { time: '20:38:57', userKey: 'streamelements', text: '@PixelDrift has been following for 7 months 4 days 4 hours' }, false);
+                pushToChannel('plaqueboymax', { time: '20:39:11', userKey: 'pixeldrift', text: '#5star' }, false);
                 pushToChannel('plaqueboymax', { time: '20:39:11', userKey: 'potatbotat', text: '@PlaqueBoyMax is offline and was last [live] 3d, 16h, and 9m ago playing Just Chatting · Stats: https://pot.cx/a0rc' }, false);
                 pushToChannel('plaqueboymax', { time: '20:44:29', userKey: 'tuk7', text: 'W chat AlienPls' }, false);
-                pushToChannel('plaqueboymax', { time: '20:45:36', userKey: 'bask3t_1', text: 'W mod TUK7!' }, false);
-                pushToChannel('plaqueboymax', { time: '20:46:41', userKey: 'skill_issue101_', text: 'what time is stream starting tonight?' }, false);
+                pushToChannel('plaqueboymax', { time: '20:45:36', userKey: 'cobaltfox', text: 'W mod TUK7!' }, false);
+                pushToChannel('plaqueboymax', { time: '20:46:41', userKey: 'turbosnail', text: 'what time is stream starting tonight?' }, false);
                 pushToChannel('plaqueboymax', { time: '20:47:56', userKey: 'fossabot', text: 'JOIN THE 5STAR DISCORD: https://discord.gg/plaqueboymaxs' }, false);
 
                 pushToChannel('ilikehaskell', { time: '20:40:10', sys: true, text: 'You have joined #ilikehaskell' }, false);
-                pushToChannel('ilikehaskell', { time: '20:44:12', userKey: 'kyle_gg', text: 'yo welcome back to stream!' }, false);
+                pushToChannel('ilikehaskell', { time: '20:44:12', userKey: 'novakite', text: 'yo welcome back to stream!' }, false);
                 pushToChannel('ilikehaskell', { time: '20:45:02', userKey: 'tuk7', text: 'Keep chat chill everyone!' }, false);
 
                 pushToChannel('funnymike', { time: '20:41:00', sys: true, text: 'You have joined #funnymike' }, false);
-                pushToChannel('funnymike', { time: '20:46:15', userKey: 'bask3t_1', text: 'W stream tonight!!' }, false);
+                pushToChannel('funnymike', { time: '20:46:15', userKey: 'cobaltfox', text: 'W stream tonight!!' }, false);
                 pushToChannel('funnymike', { time: '20:47:05', userKey: 'fossabot', text: 'Follow socials with !socials in chat!' }, false);
 
                 // Column 3: #gleggmire*
-                pushToChannel('gleggmire', { time: '21:03:36', userKey: 'psaiyanz', text: 'W intro today' }, false);
-                pushToChannel('gleggmire', { time: '21:03:39', userKey: 'leonlarp', text: 'What was that goofy sound effect just now' }, false);
+                pushToChannel('gleggmire', { time: '21:03:36', userKey: 'neonkoi', text: 'W intro today' }, false);
+                pushToChannel('gleggmire', { time: '21:03:39', userKey: 'driftwoodgg', text: 'What was that goofy sound effect just now' }, false);
                 pushToChannel('gleggmire', { time: '21:03:57', userKey: 'fossabot', text: 'Discord & Twitch unban appeals are open at https://discord.gg/gleggmire' }, false);
-                pushToChannel('gleggmire', { time: '21:04:04', userKey: 'fares303', text: '@LeonLarp his 400 dollar headset mic peaking again' }, false);
-                pushToChannel('gleggmire', { time: '21:04:17', userKey: 'schnack187', text: 'yo chat how we doing' }, false);
-                pushToChannel('gleggmire', { time: '21:04:36', userKey: 'deirezzor', text: 'is this gonna be a long stream tonight?' }, false);
-                pushToChannel('gleggmire', { time: '21:04:49', userKey: 'lencebert', text: 'LMAOOOO no way' }, false);
-                pushToChannel('gleggmire', { time: '21:05:24', userKey: 'thelarpinglarp', text: 'someone clip that right now' }, false);
-                pushToChannel('gleggmire', { time: '21:05:54', userKey: 'gelgcreme', text: 'sas sos mem' }, false);
+                pushToChannel('gleggmire', { time: '21:04:04', userKey: 'mintypulse', text: '@DriftwoodGG his 400 dollar headset mic peaking again' }, false);
+                pushToChannel('gleggmire', { time: '21:04:17', userKey: 'cloudrider', text: 'yo chat how we doing' }, false);
+                pushToChannel('gleggmire', { time: '21:04:36', userKey: 'glitchbear', text: 'is this gonna be a long stream tonight?' }, false);
+                pushToChannel('gleggmire', { time: '21:04:49', userKey: 'frostbytetv', text: 'LMAOOOO no way' }, false);
+                pushToChannel('gleggmire', { time: '21:05:24', userKey: 'lunarecho', text: 'someone clip that right now' }, false);
+                pushToChannel('gleggmire', { time: '21:05:54', userKey: 'crimsonwave', text: 'Wait did he actually beat that first try?' }, false);
                 pushToChannel('gleggmire', { time: '21:05:54', userKey: 'fossabot', text: 'Get the 7TV browser extension (https://7tv.app/) to see custom emotes in chat!' }, false);
-                pushToChannel('gleggmire', { time: '21:06:08', userKey: 'dome787', text: 'how is everyone doing today' }, false);
+                pushToChannel('gleggmire', { time: '21:06:08', userKey: 'solarspark', text: 'how is everyone doing today' }, false);
 
                 pushToChannel('risukuni', { time: '21:01:12', sys: true, text: 'You have joined #risukuni' }, false);
-                pushToChannel('risukuni', { time: '21:04:50', userKey: 'psaiyanz', text: 'lets gooo huge lobby' }, false);
+                pushToChannel('risukuni', { time: '21:04:50', userKey: 'neonkoi', text: 'lets gooo huge lobby' }, false);
 
                 pushToChannel('tthereal65', { time: '21:02:05', sys: true, text: 'You have joined #tthereal65' }, false);
-                pushToChannel('tthereal65', { time: '21:05:11', userKey: 'kyle_gg', text: 'W stream as always' }, false);
+                pushToChannel('tthereal65', { time: '21:05:11', userKey: 'novakite', text: 'W stream as always' }, false);
 
                 // Column 4: #chefstrobel*
                 pushToChannel('chefstrobel', { time: '21:05:17', sys: true, text: '- Trying not to rage tonight (Challenge) | !discord | !specs (ELDEN RING) -' }, false);
                 pushToChannel('chefstrobel', { time: '21:05:17', sys: true, text: 'Joining #chefstrobel..' }, false);
                 pushToChannel('chefstrobel', { time: '21:05:17', sys: true, text: 'You have joined #chefstrobel' }, false);
-                pushToChannel('chefstrobel', { time: '21:05:17', userKey: 'elmexv', text: 'you already got past half the boss HP bar!' }, false);
-                pushToChannel('chefstrobel', { time: '21:05:21', userKey: 'gigacrustuli', text: '@flamore wait which attempt is this' }, false);
-                pushToChannel('chefstrobel', { time: '21:05:28', userKey: 'flamore', text: 'how long has he been stuck on this boss now' }, false);
-                pushToChannel('chefstrobel', { time: '21:06:00', userKey: 'elmexv', text: '@flamore almost two hours already lol' }, false);
-                pushToChannel('chefstrobel', { time: '21:06:07', userKey: 'naachtara_', text: 'NO WAY he rolled right off the edge' }, false);
+                pushToChannel('chefstrobel', { time: '21:05:17', userKey: 'vortexjay', text: 'you already got past half the boss HP bar!' }, false);
+                pushToChannel('chefstrobel', { time: '21:05:21', userKey: 'breezemode', text: '@WaveRunner wait which attempt is this' }, false);
+                pushToChannel('chefstrobel', { time: '21:05:28', userKey: 'waverunner', text: 'how long has he been stuck on this boss now' }, false);
+                pushToChannel('chefstrobel', { time: '21:06:00', userKey: 'vortexjay', text: '@WaveRunner almost two hours already lol' }, false);
+                pushToChannel('chefstrobel', { time: '21:06:07', userKey: 'timberwolf', text: 'NO WAY he rolled right off the edge' }, false);
 
                 pushToChannel('noahreyli', { time: '21:02:18', sys: true, text: 'You have joined #noahreyli' }, false);
-                pushToChannel('noahreyli', { time: '21:05:44', userKey: 'flamore', text: 'insane endgame clutch!!' }, false);
+                pushToChannel('noahreyli', { time: '21:05:44', userKey: 'waverunner', text: 'insane endgame clutch!!' }, false);
 
                 pushToChannel('letshe', { time: '21:03:02', sys: true, text: 'You have joined #letshe' }, false);
-                pushToChannel('letshe', { time: '21:05:51', userKey: 'elmexv', text: 'W duo cash cup run' }, false);
+                pushToChannel('letshe', { time: '21:05:51', userKey: 'vortexjay', text: 'W duo cash cup run' }, false);
 
                 pushToChannel('timgioh', { time: '21:03:40', sys: true, text: 'You have joined #timgioh' }, false);
-                pushToChannel('timgioh', { time: '21:06:01', userKey: 'dome787', text: 'good vibes in here tonight' }, false);
+                pushToChannel('timgioh', { time: '21:06:01', userKey: 'solarspark', text: 'good vibes in here tonight' }, false);
 
                 // Column 5 Top: Ignored (Custom filtered noisy words: 1, 1111, NOOOOO, YES)
-                pushToSpecial('ignored', { time: '20:31:39', userKey: 'kokonutmall', channel: 'gleggmire', text: '1' }, false);
-                pushToSpecial('ignored', { time: '20:31:41', userKey: 'kokonutmall', channel: 'gleggmire', text: '11111111', rep: 3 }, false);
-                pushToSpecial('ignored', { time: '20:31:43', userKey: 'kokonutmall', channel: 'gleggmire', text: '11' }, false);
-                pushToSpecial('ignored', { time: '20:31:49', userKey: 'kokonutmall', channel: 'gleggmire', text: '111111111111', rep: 3 }, false);
-                pushToSpecial('ignored', { time: '20:32:21', userKey: 'sandzdzak', channel: 'gleggmire', text: '[NOOOOOOO]' }, false);
-                pushToSpecial('ignored', { time: '20:32:45', userKey: 'benchre243', channel: 'gleggmire', text: '[NOOOOOOO]' }, false);
-                pushToSpecial('ignored', { time: '20:34:30', userKey: 'rukia_990', channel: 'gleggmire', text: '[YES]' }, false);
+                pushToSpecial('ignored', { time: '20:31:39', userKey: 'echolag', channel: 'gleggmire', text: '1' }, false);
+                pushToSpecial('ignored', { time: '20:31:41', userKey: 'echolag', channel: 'gleggmire', text: '11111111', rep: 3 }, false);
+                pushToSpecial('ignored', { time: '20:31:43', userKey: 'echolag', channel: 'gleggmire', text: '11' }, false);
+                pushToSpecial('ignored', { time: '20:31:49', userKey: 'echolag', channel: 'gleggmire', text: '111111111111', rep: 3 }, false);
+                pushToSpecial('ignored', { time: '20:32:21', userKey: 'pixelmint', channel: 'gleggmire', text: '[NOOOOOOO]' }, false);
+                pushToSpecial('ignored', { time: '20:32:45', userKey: 'zeroping7', channel: 'gleggmire', text: '[NOOOOOOO]' }, false);
+                pushToSpecial('ignored', { time: '20:34:30', userKey: 'starrykip', channel: 'gleggmire', text: '[YES]' }, false);
 
                 // Column 5 Bottom: Rep (Users spamming 3+ repeated messages)
-                pushToSpecial('rep', { time: '20:41:53', userKey: 'xdnx77', channel: 'gleggmire', text: 'W STREAM', rep: 4 }, false);
-                pushToSpecial('rep', { time: '20:44:15', userKey: 'lirueee', channel: 'gleggmire', text: 'HAHAH', rep: 9 }, false);
-                pushToSpecial('rep', { time: '20:47:49', userKey: 'xxmr_donutxx', channel: 'gleggmire', text: 'CLIP IT', rep: 5 }, false);
-                pushToSpecial('rep', { time: '20:50:33', userKey: 'lirueee', channel: 'gleggmire', text: 'HAHAH', rep: 10 }, false);
-                pushToSpecial('rep', { time: '20:55:37', userKey: 'xdnx77', channel: 'gleggmire', text: 'W MODS', rep: 6 }, false);
-                pushToSpecial('rep', { time: '21:02:22', userKey: 'lirueee', channel: 'gleggmire', text: 'HAHAH', rep: 11 }, false);
+                pushToSpecial('rep', { time: '20:41:53', userKey: 'hyperloop', channel: 'gleggmire', text: 'W STREAM', rep: 4 }, false);
+                pushToSpecial('rep', { time: '20:44:15', userKey: 'bobadash', channel: 'gleggmire', text: 'HAHAH', rep: 9 }, false);
+                pushToSpecial('rep', { time: '20:47:49', userKey: 'staticbuzz', channel: 'gleggmire', text: 'CLIP IT', rep: 5 }, false);
+                pushToSpecial('rep', { time: '20:50:33', userKey: 'bobadash', channel: 'gleggmire', text: 'HAHAH', rep: 10 }, false);
+                pushToSpecial('rep', { time: '20:55:37', userKey: 'hyperloop', channel: 'gleggmire', text: 'W MODS', rep: 6 }, false);
+                pushToSpecial('rep', { time: '21:02:22', userKey: 'bobadash', channel: 'gleggmire', text: 'HAHAH', rep: 11 }, false);
 
-                // Keep gelgcreme cleanly focused as the screenshot example
-                uGelg.messages = [{ time: '21:05:54', text: 'sas sos mem', channel: 'gleggmire', deleted: false }];
+                uCrimson.messages = [{ time: '21:05:54', text: 'Wait did he actually beat that first try?', channel: 'gleggmire', deleted: false }];
 
                 renderSpecial('mentions');
                 renderSpecial('highlights');
@@ -843,7 +846,7 @@
             // Badge Hover Tooltip (Exact Chatty dark tooltip box)
             const badgeTip = document.getElementById('chattyBadgeTip');
             chattyWindow.addEventListener('mouseover', (e) => {
-                const b = e.target.closest('.c-badge[data-badge-tip]');
+                const b = e.target.closest('.c-badge-img[data-badge-tip]');
                 if (!b || !badgeTip) return;
                 badgeTip.textContent = b.getAttribute('data-badge-tip');
                 badgeTip.style.display = 'block';
@@ -852,27 +855,27 @@
                 badgeTip.style.top = `${Math.max(8, r.top - 28)}px`;
             });
             chattyWindow.addEventListener('mouseout', (e) => {
-                if (e.target.closest('.c-badge[data-badge-tip]') && badgeTip) badgeTip.style.display = 'none';
+                if (e.target.closest('.c-badge-img[data-badge-tip]') && badgeTip) badgeTip.style.display = 'none';
             });
 
-            // Live Simulated English Twitch Chat Stream (follows Tuk's exact filter rules!)
+            // Live Simulated English Twitch Chat Stream (100% fictional simulated users)
             const SIM_POOL = [
-                { ch: 'gleggmire', user: 'psaiyanz', text: 'no way that actually worked lmao' },
-                { ch: 'gleggmire', user: 'leonlarp', text: 'W stream today honestly' },
-                { ch: 'gleggmire', user: 'gelgcreme', text: 'Wait did anyone clip that?' },
-                { ch: 'gleggmire', user: 'maxiwee_', text: 'bro you are actual [trash] at this game', highlight: true },
-                { ch: 'plaqueboymax', user: 'bask3t_1', text: '5star in the building!!' },
-                { ch: 'plaqueboymax', user: 'skill_issue101_', text: 'cant wait for the next subathon' },
-                { ch: 'plaqueboymax', user: 'imsopowerfull', text: 'W [mod] team keeping offline chat clean', mentionGreen: true },
-                { ch: 'chefstrobel', user: 'elmexv', text: 'dodge left on phase 2!!' },
-                { ch: 'chefstrobel', user: 'flamore', text: 'bro was literally 1 hit away from beating it' },
-                { ch: 'chefstrobel', user: 'naachtara_', text: 'Next attempt is the run for sure' },
-                { ch: 'gleggmire', user: 'kyle_gg', text: '[TUK7] quick question, is song request enabled today?', mentionBlue: true },
-                { ch: 'gleggmire', user: 'sandrowald', text: 'Hey [mod] can you pin the discord link?', mentionGreen: true },
-                { ch: 'gleggmire', user: 'xdnx77', text: 'LETS GOOO', repPane: true, rep: 5 },
-                { ch: 'gleggmire', user: 'kokonutmall', text: '[NOOOOOOO]', ignoredPane: true },
-                { ch: 'chefstrobel', user: 'xxmr_donutxx', text: 'what an [idiot] play lmao [toxic]', highlight: true },
-                { ch: 'gleggmire', user: 'lirueee', text: 'W STREAM', repPane: true, rep: 4 },
+                { ch: 'gleggmire', user: 'neonkoi', text: 'no way that actually worked lmao' },
+                { ch: 'gleggmire', user: 'driftwoodgg', text: 'W stream today honestly' },
+                { ch: 'gleggmire', user: 'crimsonwave', text: 'Someone clip that moment right now!' },
+                { ch: 'gleggmire', user: 'ragequit99', text: 'bro you are actual [trash] at this game', highlight: true },
+                { ch: 'plaqueboymax', user: 'cobaltfox', text: '5star in the building!!' },
+                { ch: 'plaqueboymax', user: 'turbosnail', text: 'cant wait for the next subathon' },
+                { ch: 'plaqueboymax', user: 'pixeldrift', text: 'W [mod] team keeping offline chat clean', mentionGreen: true },
+                { ch: 'chefstrobel', user: 'vortexjay', text: 'dodge left on phase 2!!' },
+                { ch: 'chefstrobel', user: 'waverunner', text: 'bro was literally 1 hit away from beating it' },
+                { ch: 'chefstrobel', user: 'timberwolf', text: 'Next attempt is the run for sure' },
+                { ch: 'gleggmire', user: 'novakite', text: '[TUK7] quick question, is song request enabled today?', mentionBlue: true },
+                { ch: 'gleggmire', user: 'skyline99', text: 'Hey [mod] can you pin the discord link?', mentionGreen: true },
+                { ch: 'gleggmire', user: 'hyperloop', text: 'LETS GOOO', repPane: true, rep: 5 },
+                { ch: 'gleggmire', user: 'echolag', text: '[NOOOOOOO]', ignoredPane: true },
+                { ch: 'chefstrobel', user: 'staticbuzz', text: 'what an [idiot] play lmao [toxic]', highlight: true },
+                { ch: 'gleggmire', user: 'bobadash', text: 'W STREAM', repPane: true, rep: 4 },
                 { ch: 'plaqueboymax', user: 'tuk7', text: 'Welcome in everyone, keep it chill!' }
             ];
             let simIdx = 0;
