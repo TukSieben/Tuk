@@ -81,7 +81,6 @@ def main():
     print("Fetching moderator roles from roles.tv...")
     raw_mods = fetch_roles_tv_mods()
 
-    # Keep currently active mods + former Twitch partners (excluding banned)
     candidates = [
         m for m in raw_mods if not m.get("isBanned") and (m.get("active") or m.get("isPartner"))
     ]
@@ -96,7 +95,6 @@ def main():
         is_active = bool(m.get("active"))
         g = gql_map.get(login)
         if not g:
-            # Skip accounts deleted or permanently banned on Twitch
             continue
         is_partner = bool((g.get("roles") or {}).get("isPartner"))
         if not is_active and not is_partner:
@@ -120,12 +118,13 @@ def main():
     streamers.sort(key=lambda x: x["followers"], reverse=True)
     total_followers = sum(s["followers"] for s in streamers)
     millions_str = f"{total_followers / 1_000_000:.1f}M+"
+    partner_count = sum(1 for s in streamers if s["isPartner"])
 
     badge_html = f' <img src="{VERIFIED_BADGE_URL}" alt="Verified" class="verified-badge">'
 
     cards = []
     for i, s in enumerate(streamers):
-        delay = (i % 3) + 1
+        delay = (i % 2) + 1
         login_esc = escape(s["login"], quote=True)
         name_esc = escape(s["displayName"], quote=True)
         avatar_esc = escape(s["avatar"], quote=True)
@@ -135,23 +134,23 @@ def main():
         partner_str = "true" if s["isPartner"] else "false"
 
         card = (
-            f'            <a href="https://twitch.tv/{login_esc}" target="_blank" rel="noopener noreferrer" '
+            f'                <a href="https://twitch.tv/{login_esc}" target="_blank" rel="noopener noreferrer" '
             f'class="streamer-card fade-up delay-{delay}" data-followers="{s["followers"]}" '
             f'data-active-mod="{active_str}" data-partner="{partner_str}">\n'
-            f'                <div class="avatar-wrapper">\n'
-            f'                    <img src="{avatar_esc}" alt="{name_esc}" class="streamer-avatar"{lazy_attr}>\n'
-            f'                </div>\n'
-            f'                <div class="streamer-info">\n'
-            f'                    <h3>{name_esc}{badge}</h3>\n'
-            f'                    <p class="followers"><span class="follower-num">{s["followers"]:,}</span> '
+            f'                    <div class="avatar-wrapper">\n'
+            f'                        <img src="{avatar_esc}" alt="{name_esc}" class="streamer-avatar"{lazy_attr}>\n'
+            f'                    </div>\n'
+            f'                    <div class="streamer-info">\n'
+            f'                        <h3>{name_esc}{badge}</h3>\n'
+            f'                        <p class="followers"><span class="follower-num">{s["followers"]:,}</span> '
             f'<span class="follower-label">followers</span></p>\n'
-            f'                </div>\n'
-            f'                <div class="card-right">\n'
-            f'                    <svg class="streamer-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" '
+            f'                    </div>\n'
+            f'                    <div class="card-right">\n'
+            f'                        <svg class="streamer-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" '
             f'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
             f'<line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>\n'
-            f'                </div>\n'
-            f'            </a>'
+            f'                    </div>\n'
+            f'                </a>'
         )
         cards.append(card)
 
@@ -173,11 +172,10 @@ def main():
         roles_html[: start_idx + len(start_marker)]
         + "\n"
         + grid_html
-        + "\n        "
+        + "\n            "
         + roles_html[closing_div_idx:]
     )
 
-    partner_count = sum(1 for s in streamers if s["isPartner"])
     roles_html = re.sub(r'id="allTabCount">\d+<', f'id="allTabCount">{len(streamers)}<', roles_html)
     roles_html = re.sub(r'id="partnersTabCount">\d+<', f'id="partnersTabCount">{partner_count}<', roles_html)
     roles_html = re.sub(r'id="totalTwitchFollowers">[^<]+<', f'id="totalTwitchFollowers">{millions_str}<', roles_html)
@@ -185,34 +183,42 @@ def main():
     with open("roles/index.html", "w", encoding="utf-8") as f:
         f.write(roles_html)
 
-    # 2. Update top 5 trust avatars on index.html
+    # 2. Update top 5 featured creator chips + stats on index.html
     top5 = streamers[:5]
-    trust_imgs_html = "\n".join(
-        f'                        <img src="{escape(s["avatar"], quote=True)}" alt="{escape(s["displayName"], quote=True)}" data-twitch-login="{escape(s["login"].lower(), quote=True)}">'
-        for s in top5
-    )
+    chips = []
+    for s in top5:
+        login_esc = escape(s["login"].lower(), quote=True)
+        name_esc = escape(s["displayName"], quote=True)
+        avatar_esc = escape(s["avatar"], quote=True)
+        chips.append(
+            f'                        <a href="https://twitch.tv/{login_esc}" target="_blank" rel="noopener noreferrer" class="creator-chip" data-twitch-login="{login_esc}">\n'
+            f'                            <div class="creator-chip-avatar-wrap">\n'
+            f'                                <img src="{avatar_esc}" alt="{name_esc}" class="creator-chip-avatar">\n'
+            f'                                <img src="{VERIFIED_BADGE_URL}" alt="Verified" class="creator-chip-verified">\n'
+            f'                                <span class="creator-chip-live-tag">LIVE</span>\n'
+            f'                            </div>\n'
+            f'                            <span class="creator-chip-name">{name_esc}</span>\n'
+            f'                        </a>'
+        )
+    chips_html = "\n".join(chips)
 
     with open("index.html", "r", encoding="utf-8") as f:
         index_html = f.read()
 
-    trust_pattern = re.compile(r'(<div class="trust-avatars">)(.*?)(</div>)', re.DOTALL)
-    if not trust_pattern.search(index_html):
-        raise RuntimeError("Could not locate trust-avatars in index.html")
-    index_html = trust_pattern.sub(rf'\1\n{trust_imgs_html}\n                    \3', index_html)
-
-    top3_names = ", ".join(escape(s["displayName"]) for s in streamers[:3])
-    index_html = re.sub(
-        r'(<span class="trust-text">Modding for <strong>).*?(</strong>)',
-        rf'\1{top3_names}\2',
-        index_html,
-    )
+    featured_pattern = re.compile(r'(<div class="creator-chips-grid" id="featuredCreatorsGrid">)(.*?)(</div>\s*</div>)', re.DOTALL)
+    if not featured_pattern.search(index_html):
+        raise RuntimeError("Could not locate featuredCreatorsGrid in index.html")
+    index_html = featured_pattern.sub(rf'\1\n{chips_html}\n                                \3', index_html)
+    index_html = re.sub(r'id="homeTotalFollowers">[^<]+<', f'id="homeTotalFollowers">{millions_str}<', index_html)
+    index_html = re.sub(r'id="homeTotalChannelsLink">[^<]+<', f'id="homeTotalChannelsLink">View all {len(streamers)} &rarr;<', index_html)
+    index_html = re.sub(r'id="desktopRolesBadge">\d+<', f'id="desktopRolesBadge">{len(streamers)}<', index_html)
 
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(index_html)
 
     print(
-        f"Updated roles/index.html ({len(streamers)} channels, {millions_str} followers) "
-        f"and index.html (top 5 avatars: {', '.join(s['displayName'] for s in top5)})."
+        f"Updated roles/index.html ({len(streamers)} channels, {partner_count} partners, {millions_str} followers) "
+        f"and index.html (top 5: {', '.join(s['displayName'] for s in top5)})."
     )
 
 
