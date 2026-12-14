@@ -1492,3 +1492,87 @@ body {
         width: 120px;
     }
 }
+
+/* ==========================================================================
+   404 Not Found Page
+   ========================================================================== */
+.not-found-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 24px 72px;
+}
+
+.not-found-container {
+    width: 100%;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    animation: notFoundIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes notFoundIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.not-found-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 16px;
+}
+
+.not-found-code {
+    font-family: var(--font-headline);
+    font-size: clamp(4.75rem, 12vw, 7.25rem);
+    font-weight: 800;
+    line-height: 0.96;
+    letter-spacing: -0.06em;
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(90deg, #cfe92b 0%, #e6f296 25%, #b6f486 50%, #88d4c3 75%, #4cf0a9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding: 0 4px 8px;
+    margin-bottom: 12px;
+}
+
+.not-found-title {
+    font-family: var(--font-headline);
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.not-found-desc {
+    font-size: 0.94rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    max-width: 360px;
+    margin-bottom: 30px;
+}
+
+.not-found-actions {
+    justify-content: center;
+    gap: 12px;
+}
