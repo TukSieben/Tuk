@@ -205,7 +205,8 @@ body.is-desktop-selecting { user-select: none !important; -webkit-user-select: n
 .icon-discord { background: linear-gradient(180deg, #99abff 0%, #6577f2 50%, #4e5fe2 52%, #7d8ef8 100%); color: #ffffff; }
 .icon-x { background: linear-gradient(180deg, #5c6674 0%, #262b33 50%, #101318 52%, #2c333d 100%); color: #ffffff; }
 .icon-paint { background: linear-gradient(180deg, #a7e8ff 0%, #3ab7f0 50%, #1789d4 52%, #47c5f8 100%); color: #ffffff; }
-.icon-7tv { background: linear-gradient(180deg, #5eead4 0%, #0ea5e9 50%, #0284c7 52%, #29b6f6 100%); color: #ffffff; }
+.icon-7tv { background: linear-gradient(180deg, #32445c 0%, #172334 50%, #0d1624 52%, #1d2d44 100%); color: #ffffff; }
+.icon-7tv img { width: 26px; height: 26px; object-fit: contain; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55)); }
 
 .desktop-icon-badge {
     position: absolute;
