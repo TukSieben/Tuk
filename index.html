@@ -21,7 +21,7 @@
     <link rel="icon" href="/tukL.png" type="image/png">
     <link rel="preload" href="/aero-bg.webp?v=2" as="image" type="image/webp">
     <link rel="preload" href="/logo.webp" as="image" type="image/webp">
-    <link rel="stylesheet" href="/style.css?v=233">
+    <link rel="stylesheet" href="/style.css?v=235">
     <script id="wpInitScript">(function(){try{var k=localStorage.getItem('tuk_win7_wallpaper_v1');var m={sky:["url('/aero-bg.webp?v=2')",'#2486cf'],sunset:["url('/aero-bg-sunset.webp')",'#b4784c'],night:["url('/aero-bg-night.webp')",'#07203d']};if(k&&m[k]){var r=document.documentElement.style;r.setProperty('--desktop-bg-image',m[k][0]);r.setProperty('--desktop-bg-color',m[k][1]);}}catch(e){}})();</script>
 </head>
 <body>
@@ -1287,6 +1287,7 @@
                         <button type="button" class="stv-filter-btn" data-stv-filter="static">Static</button>
                     </div>
                     <select class="stv-sort-select" id="stvSortSelect" aria-label="Sort emotes">
+                        <option value="channels" id="stvSortChannelsOpt" hidden>Most Channels</option>
                         <option value="newest">Newest First</option>
                         <option value="alpha">Name (A to Z)</option>
                         <option value="animated">Animated First</option>
@@ -1323,6 +1324,7 @@
 
                     <div class="stv-meta-list">
                         <div class="stv-meta-row"><span class="stv-meta-k">Creator</span><span class="stv-meta-v" id="stvMetaCreator">TUK7</span></div>
+                        <div class="stv-meta-row" id="stvMetaChannelsRow" style="display:none;"><span class="stv-meta-k">Used in</span><span class="stv-meta-v" id="stvMetaChannelsVal">0 channels</span></div>
                         <div class="stv-meta-row"><span class="stv-meta-k" id="stvMetaDateKey">Added</span><span class="stv-meta-v" id="stvMetaDateVal">...</span></div>
                         <div class="stv-meta-row"><span class="stv-meta-k">Collection</span><span class="stv-meta-v" id="stvMetaSource">Channel Set "7"</span></div>
                     </div>
@@ -1937,9 +1939,12 @@
             const inspName = document.getElementById('stvInspName');
             const inspBadges = document.getElementById('stvInspBadges');
             const metaCreator = document.getElementById('stvMetaCreator');
+            const metaChannelsRow = document.getElementById('stvMetaChannelsRow');
+            const metaChannelsVal = document.getElementById('stvMetaChannelsVal');
             const metaDateKey = document.getElementById('stvMetaDateKey');
             const metaDateVal = document.getElementById('stvMetaDateVal');
             const metaSource = document.getElementById('stvMetaSource');
+            const sortChannelsOpt = document.getElementById('stvSortChannelsOpt');
             const chatMockImg = document.getElementById('stvChatMockImg');
             const chatMockText = document.getElementById('stvChatMockText');
             const copyNameBtn = document.getElementById('stvCopyNameBtn');
@@ -2026,6 +2031,15 @@
                     }
                 }
                 if (metaCreator) metaCreator.textContent = item.owner || '7TV';
+                if (metaChannelsRow && metaChannelsVal) {
+                    if (item.source === 'uploads') {
+                        metaChannelsRow.style.display = 'flex';
+                        const ch = Number(item.channelsCount || 0);
+                        metaChannelsVal.textContent = `${ch.toLocaleString('en-US')} ${ch === 1 ? 'channel' : 'channels'}`;
+                    } else {
+                        metaChannelsRow.style.display = 'none';
+                    }
+                }
                 if (metaDateKey) metaDateKey.textContent = item.source === 'uploads' ? 'Uploaded' : 'Added';
                 if (metaDateVal) metaDateVal.textContent = formatStvDate(item.timestamp);
                 if (metaSource) metaSource.textContent = item.source === 'uploads' ? 'Tuk 7TV Uploads' : `Channel Set "${setName}"`;
@@ -2049,10 +2063,12 @@
                 });
 
                 list = list.slice();
-                if (activeSort === 'alpha') {
+                if (activeSort === 'channels' && activeTab === 'uploads') {
+                    list.sort((a, b) => (b.channelsCount - a.channelsCount) || (b.timestamp - a.timestamp));
+                } else if (activeSort === 'alpha') {
                     list.sort((a, b) => a.nameLower.localeCompare(b.nameLower));
                 } else if (activeSort === 'animated') {
-                    list.sort((a, b) => (Number(b.animated) - Number(a.animated)) || (b.timestamp - a.timestamp));
+                    list.sort((a, b) => (Number(b.animated) - Number(a.animated)) || (b.channelsCount - a.channelsCount) || (b.timestamp - a.timestamp));
                 } else {
                     list.sort((a, b) => b.timestamp - a.timestamp);
                 }
@@ -2089,7 +2105,19 @@
                     btn.type = 'button';
                     btn.className = 'stv-card' + (selectedEmote && selectedEmote.key === item.key ? ' is-selected' : '');
                     btn.dataset.emoteKey = item.key;
-                    btn.title = `${item.name} (${item.animated ? 'Animated' : 'Static'})`;
+                    btn.title = item.source === 'uploads'
+                        ? `${item.name} (${item.channelsCount.toLocaleString('en-US')} channels)`
+                        : `${item.name} (${item.animated ? 'Animated' : 'Static'})`;
+
+                    if (item.source === 'uploads') {
+                        const chPill = document.createElement('span');
+                        chPill.className = 'stv-ch-pill';
+                        chPill.textContent = item.channelsCount >= 1000
+                            ? `${(item.channelsCount / 1000).toFixed(1)}k`
+                            : String(item.channelsCount);
+                        chPill.title = `Added in ${item.channelsCount.toLocaleString('en-US')} channels`;
+                        btn.appendChild(chPill);
+                    }
 
                     if (item.animated) {
                         const badge = document.createElement('span');
@@ -2139,8 +2167,8 @@
 
                 if (statusLeft) {
                     if (activeTab === 'uploads') {
-                        const animTotal = uploadedEmotes.filter(e => e.animated).length;
-                        statusLeft.textContent = `Showing ${slice.length} of ${currentList.length} uploaded emotes \u00b7 ${animTotal} animated`;
+                        const totalAdds = uploadedEmotes.reduce((acc, e) => acc + (e.channelsCount || 0), 0);
+                        statusLeft.textContent = `Showing ${slice.length} of ${currentList.length} uploaded emotes \u00b7 ${totalAdds.toLocaleString('en-US')} total channel adds`;
                     } else {
                         statusLeft.textContent = `Showing ${slice.length} of ${currentList.length} emotes \u00b7 Channel Set "${setName}" (${setEmotes.length} / ${setCapacity})`;
                     }
@@ -2157,7 +2185,7 @@
                 renderGrid(false);
 
                 try {
-                    const [setRes, uploadsRes] = await Promise.all([
+                    const [setRes, uploadsRes, scoresRes] = await Promise.all([
                         fetch(`https://7tv.io/v3/users/twitch/${TUK_TWITCH_ID}`).then(r => r.ok ? r.json() : null).catch(() => null),
                         fetch('https://7tv.io/v3/gql', {
                             method: 'POST',
@@ -2166,8 +2194,21 @@
                                 query: 'query($id: ObjectID!) { user(id: $id) { owned_emotes { id name animated listed created_at host { url files { name format } } } } }',
                                 variables: { id: TUK_7TV_ID }
                             })
+                        }).then(r => r.ok ? r.json() : null).catch(() => null),
+                        fetch('https://api.7tv.app/v4/gql', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                query: 'query($id: Id!) { users { user(id: $id) { ownedEmotes { id scores { topAllTime } } } } }',
+                                variables: { id: TUK_7TV_ID }
+                            })
                         }).then(r => r.ok ? r.json() : null).catch(() => null)
                     ]);
+
+                    const channelCountMap = new Map();
+                    (scoresRes?.data?.users?.user?.ownedEmotes || []).forEach(e => {
+                        if (e?.id) channelCountMap.set(e.id, Number(e.scores?.topAllTime || 0));
+                    });
 
                     if (setRes?.emote_set) {
                         setName = setRes.emote_set.name || '7';
@@ -2187,6 +2228,7 @@
                                 listed: d.listed !== false,
                                 owner,
                                 ownerLower: owner.toLowerCase(),
+                                channelsCount: 0,
                                 timestamp: Number(e.timestamp) || 0,
                                 gridUrl: pick7tvUrl(id, d.host, ['2x.webp', '1x.webp', '3x.webp', '4x.webp']),
                                 previewUrl: pick7tvUrl(id, d.host, ['4x.webp', '3x.webp', '2x.webp', '1x.webp']),
@@ -2209,6 +2251,7 @@
                             listed: e.listed !== false,
                             owner: 'TUK7',
                             ownerLower: 'tuk7',
+                            channelsCount: channelCountMap.get(id) || 0,
                             timestamp: Number.isNaN(ts) ? 0 : ts,
                             gridUrl: pick7tvUrl(id, e.host, ['2x.webp', '1x.webp', '3x.webp', '4x.webp']),
                             previewUrl: pick7tvUrl(id, e.host, ['4x.webp', '3x.webp', '2x.webp', '1x.webp']),
@@ -2231,6 +2274,17 @@
                     if (!tab || tab === activeTab) return;
                     activeTab = tab;
                     visibleLimit = PAGE_SIZE;
+                    if (activeTab === 'uploads') {
+                        if (sortChannelsOpt) sortChannelsOpt.hidden = false;
+                        activeSort = 'channels';
+                        if (sortSelect) sortSelect.value = 'channels';
+                    } else {
+                        if (sortChannelsOpt) sortChannelsOpt.hidden = true;
+                        if (activeSort === 'channels') {
+                            activeSort = 'newest';
+                            if (sortSelect) sortSelect.value = 'newest';
+                        }
+                    }
                     document.querySelectorAll('[data-stv-tab]').forEach(b => {
                         const act = b.dataset.stvTab === activeTab;
                         b.classList.toggle('is-active', act);
