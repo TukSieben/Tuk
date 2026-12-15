@@ -21,7 +21,7 @@
     <link rel="icon" href="/tukL.png" type="image/png">
     <link rel="preload" href="/aero-bg.webp?v=2" as="image" type="image/webp">
     <link rel="preload" href="/logo.webp" as="image" type="image/webp">
-    <link rel="stylesheet" href="/style.css?v=228">
+    <link rel="stylesheet" href="/style.css?v=229">
 </head>
 <body>
     <div id="preloader"><div class="loader-circle"></div></div>
@@ -316,9 +316,9 @@
                                 <div class="win7-section-head">
                                     <span class="win7-section-title">Events &amp; Coordination</span>
                                     <span class="win7-section-line"></span>
-                                    <a href="https://colors-cup.de/" target="_blank" rel="noopener noreferrer" class="bento-view-all">colors-cup.de &nearr;</a>
+                                    <button type="button" class="bento-view-all" data-action="open-colorscup" style="border:none;background:transparent;cursor:pointer;font-family:var(--win-font);padding:0;">Preview Event &rarr;</button>
                                 </div>
-                                <a href="https://colors-cup.de/" target="_blank" rel="noopener noreferrer" class="event-card">
+                                <button type="button" class="event-card" data-action="open-colorscup">
                                     <img src="/colorscup.png" alt="Colors Cup" class="event-card-logo">
                                     <div class="event-card-body">
                                         <div class="event-card-top">
@@ -334,7 +334,7 @@
                                         </div>
                                     </div>
                                     <svg class="event-card-arrow" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                                </a>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -870,6 +870,83 @@
         </div>
     </div>
 
+    <!-- Windows 7 Aero Floating Colors Cup Event Preview Window -->
+    <div class="aero-win floating-event-win" id="colorsCupPreviewWindow" role="dialog" aria-label="Colors Cup Event Preview">
+        <div class="aero-titlebar">
+            <div class="aero-titlebar-left">
+                <img src="/colorscup.png" alt="" class="aero-title-icon" style="border-radius:3px;">
+                <span class="aero-title-text">Colors Cup | Event Preview</span>
+            </div>
+            <div class="aero-caption-btns">
+                <button type="button" class="win-cap-btn close-btn" data-action="close-colorscup" title="Close" aria-label="Close Colors Cup Preview">
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="1.5" y1="1.5" x2="8.5" y2="8.5"/><line x1="8.5" y1="1.5" x2="1.5" y2="8.5"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="aero-win-client event-preview-shell">
+            <div class="ep-banner">
+                <span class="dp-banner-label">Esports Event</span>
+                <span class="ep-venue-pill">Kulturpalast Wiesbaden &middot; Dec 2026</span>
+            </div>
+            <div class="ep-content">
+                <div class="ep-header-row">
+                    <img src="/colorscup.png" alt="Colors Cup" class="ep-logo">
+                    <div class="ep-title-col">
+                        <div class="ep-title-row">
+                            <span class="ep-title">Colors Cup</span>
+                            <span class="ep-game-badge">VALORANT</span>
+                        </div>
+                        <div class="ep-meta-row">
+                            <span>Event Coordinator &amp; Moderator</span>
+                            <span>&middot;</span>
+                            <span>Sponsored by Elgato &amp; Partners</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ep-summary-box">
+                    Inclusive two-day live VALORANT esports tournament at Kulturpalast Wiesbaden with semifinals, grand finals, charity goals, and live Twitch broadcast for diversity, fairplay, and respect in gaming.
+                </div>
+
+                <div class="tp-section-label">
+                    <span>My Contributions</span>
+                    <span>colors-cup.de</span>
+                </div>
+                <div class="ep-contrib-list">
+                    <div class="ep-contrib-item">
+                        <span class="ep-contrib-dot" aria-hidden="true"></span>
+                        <div>
+                            <span class="ep-contrib-title">Official Discord &amp; Registration Hub</span>
+                            <span class="ep-contrib-desc">Built the entire official event Discord server together with the owner as the primary registration hub for players and teams.</span>
+                        </div>
+                    </div>
+                    <div class="ep-contrib-item">
+                        <span class="ep-contrib-dot" aria-hidden="true"></span>
+                        <div>
+                            <span class="ep-contrib-title">Livestream &amp; Donation-Goal Graphics</span>
+                            <span class="ep-contrib-desc">Created custom visual designs for the live broadcast stream and charity donation-goal milestones.</span>
+                        </div>
+                    </div>
+                    <div class="ep-contrib-item">
+                        <span class="ep-contrib-dot" aria-hidden="true"></span>
+                        <div>
+                            <span class="ep-contrib-title">Live Broadcast Chat Moderation</span>
+                            <span class="ep-contrib-desc">Moderated the live Twitch tournament broadcast chat to ensure a welcoming, fast-paced, and respectful community atmosphere.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dp-actions">
+                    <a href="https://colors-cup.de/" target="_blank" rel="noopener noreferrer" class="ep-visit-btn">
+                        <span>Visit colors-cup.de</span>
+                        <span>&nearr;</span>
+                    </a>
+                    <button type="button" class="dp-copy-btn" id="epCopyLinkBtn" data-action="copy-colorscup-link">Copy Link</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Authentic Windows 7 Vertical Volume Slider Flyout -->
     <div class="volume-flyout" id="volumeFlyout" role="dialog" aria-label="Windows 7 Volume Control">
         <div class="volume-inner">
@@ -1292,14 +1369,21 @@
         const discordPreviewWindow = document.getElementById('discordPreviewWindow');
         const twitchPreviewWindow = document.getElementById('twitchPreviewWindow');
         const xPreviewWindow = document.getElementById('xPreviewWindow');
+        const colorsCupPreviewWindow = document.getElementById('colorsCupPreviewWindow');
+
+        function closeAllPreviewWindows(except = null) {
+            if (except !== discordPreviewWindow) discordPreviewWindow?.classList.remove('is-open');
+            if (except !== twitchPreviewWindow) twitchPreviewWindow?.classList.remove('is-open');
+            if (except !== xPreviewWindow) xPreviewWindow?.classList.remove('is-open');
+            if (except !== colorsCupPreviewWindow) colorsCupPreviewWindow?.classList.remove('is-open');
+        }
 
         function setDiscordPreviewOpen(open) {
             if (!discordPreviewWindow) return;
             const wasOpen = discordPreviewWindow.classList.contains('is-open');
             discordPreviewWindow.classList.toggle('is-open', open);
             if (open) {
-                twitchPreviewWindow?.classList.remove('is-open');
-                xPreviewWindow?.classList.remove('is-open');
+                closeAllPreviewWindows(discordPreviewWindow);
                 if (!wasOpen) playAeroSound('open');
                 refreshDiscordServerStats();
             } else if (wasOpen) {
@@ -1312,8 +1396,7 @@
             const wasOpen = twitchPreviewWindow.classList.contains('is-open');
             twitchPreviewWindow.classList.toggle('is-open', open);
             if (open) {
-                discordPreviewWindow?.classList.remove('is-open');
-                xPreviewWindow?.classList.remove('is-open');
+                closeAllPreviewWindows(twitchPreviewWindow);
                 if (!wasOpen) playAeroSound('open');
                 refreshTukTwitchProfile();
             } else if (wasOpen) {
@@ -1326,10 +1409,21 @@
             const wasOpen = xPreviewWindow.classList.contains('is-open');
             xPreviewWindow.classList.toggle('is-open', open);
             if (open) {
-                discordPreviewWindow?.classList.remove('is-open');
-                twitchPreviewWindow?.classList.remove('is-open');
+                closeAllPreviewWindows(xPreviewWindow);
                 if (!wasOpen) playAeroSound('open');
                 refreshTukXAvatar();
+            } else if (wasOpen) {
+                playAeroSound('close');
+            }
+        }
+
+        function setColorsCupPreviewOpen(open) {
+            if (!colorsCupPreviewWindow) return;
+            const wasOpen = colorsCupPreviewWindow.classList.contains('is-open');
+            colorsCupPreviewWindow.classList.toggle('is-open', open);
+            if (open) {
+                closeAllPreviewWindows(colorsCupPreviewWindow);
+                if (!wasOpen) playAeroSound('open');
             } else if (wasOpen) {
                 playAeroSound('close');
             }
@@ -2596,6 +2690,7 @@
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
                     if (backdrop?.classList.contains('open')) { closeUserDialog(true); return; }
+                    if (colorsCupPreviewWindow?.classList.contains('is-open')) { setColorsCupPreviewOpen(false); return; }
                     if (xPreviewWindow?.classList.contains('is-open')) { setXPreviewOpen(false); return; }
                     if (twitchPreviewWindow?.classList.contains('is-open')) { setTwitchPreviewOpen(false); return; }
                     if (discordPreviewWindow?.classList.contains('is-open')) { setDiscordPreviewOpen(false); return; }
@@ -2664,8 +2759,8 @@
                 winEl.dataset.dragY = String(dy);
                 if (winEl.id === 'chattyWindow') {
                     winEl.style.transform = `translate3d(calc(-50% + ${dx}px), ${dy}px, 0)`;
-                } else if (winEl.id === 'discordPreviewWindow' || winEl.id === 'twitchPreviewWindow' || winEl.id === 'xPreviewWindow') {
-                    winEl.style.transform = `translate3d(calc(-50% + ${dx}px), calc(-52% + ${dy}px), 0)`;
+                } else if (winEl.id === 'discordPreviewWindow' || winEl.id === 'twitchPreviewWindow' || winEl.id === 'xPreviewWindow' || winEl.id === 'colorsCupPreviewWindow') {
+                    winEl.style.transform = `translate3d(calc(-50% + ${dx}px), calc(-51% + ${dy}px), 0)`;
                 } else {
                     winEl.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
                 }
@@ -2681,6 +2776,7 @@
         if (discordPreviewWindow) bindDraggable(discordPreviewWindow);
         if (twitchPreviewWindow) bindDraggable(twitchPreviewWindow);
         if (xPreviewWindow) bindDraggable(xPreviewWindow);
+        if (colorsCupPreviewWindow) bindDraggable(colorsCupPreviewWindow);
 
         // =====================================================================
         // WINDOWS 7 DESKTOP BLUE DRAG-SELECT BOX & SNAP-TO-GRID APPS
@@ -3048,6 +3144,26 @@
                     if (btn) {
                         btn.textContent = 'Copied!';
                         setTimeout(() => { btn.textContent = 'Copy @tukk7_'; }, 1800);
+                    }
+                }).catch(() => {});
+            } else if (act === 'open-colorscup') {
+                e.preventDefault();
+                setStartMenuOpen(false);
+                setVolumeFlyoutOpen(false);
+                calendarFlyout?.classList.remove('open');
+                setColorsCupPreviewOpen(true);
+            } else if (act === 'close-colorscup') {
+                e.preventDefault();
+                setColorsCupPreviewOpen(false);
+            } else if (act === 'copy-colorscup-link') {
+                e.preventDefault();
+                navigator.clipboard.writeText('https://colors-cup.de/').then(() => {
+                    playAeroSound('notify');
+                    showAeroBalloon('Copied Event Link', 'colors-cup.de');
+                    const btn = document.getElementById('epCopyLinkBtn');
+                    if (btn) {
+                        btn.textContent = 'Copied!';
+                        setTimeout(() => { btn.textContent = 'Copy Link'; }, 1800);
                     }
                 }).catch(() => {});
             } else if (act === 'toggle-chatty') {
