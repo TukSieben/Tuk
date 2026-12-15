@@ -204,6 +204,7 @@ body.is-desktop-selecting { user-select: none !important; -webkit-user-select: n
 .icon-twitch { background: linear-gradient(180deg, #be94ff 0%, #8b54f7 50%, #6f35e2 52%, #9a69fc 100%); color: #ffffff; }
 .icon-discord { background: linear-gradient(180deg, #99abff 0%, #6577f2 50%, #4e5fe2 52%, #7d8ef8 100%); color: #ffffff; }
 .icon-x { background: linear-gradient(180deg, #5c6674 0%, #262b33 50%, #101318 52%, #2c333d 100%); color: #ffffff; }
+.icon-paint { background: linear-gradient(180deg, #a7e8ff 0%, #3ab7f0 50%, #1789d4 52%, #47c5f8 100%); color: #ffffff; }
 
 .desktop-icon-badge {
     position: absolute;
@@ -2911,6 +2912,342 @@ a.tp-role-stat:hover { border-color: #9146ff; background: #201c2b; }
     height: 1px;
     margin: 5px 6px;
     background: linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.34) 50%, rgba(255, 255, 255, 0.08) 100%);
+}
+
+/* ==========================================================================
+   Windows 7 Paint (MS Paint Ribbon + Canvas + PNG Download)
+   ========================================================================== */
+.taskbar-tab.paint-tab-hidden { display: none; }
+
+.floating-paint-win {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -51%);
+    width: min(968px, calc(100vw - 24px));
+    max-width: none;
+    height: min(675px, calc(100vh - var(--taskbar-h) - 22px));
+    min-height: 440px;
+    z-index: 352;
+    display: none;
+}
+
+.floating-paint-win.is-open { display: flex; }
+
+.floating-paint-win.is-maximized {
+    top: 4px !important;
+    left: 4px !important;
+    transform: none !important;
+    width: calc(100vw - 8px) !important;
+    height: calc(100vh - var(--taskbar-h) - 8px) !important;
+    max-height: none !important;
+}
+
+.paint-client-shell {
+    flex: 1;
+    min-height: 0;
+    background: #d2dceb;
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 2px;
+}
+
+.paint-ribbon {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    padding: 6px 8px 4px;
+    background: linear-gradient(180deg, #f8fbff 0%, #eaf2fc 48%, #dce8f6 52%, #e6f0fb 100%);
+    border-bottom: 1px solid #a6bdd8;
+    box-shadow: inset 0 1px 0 #ffffff;
+    overflow-x: auto;
+    flex-shrink: 0;
+}
+
+.paint-group {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0 7px;
+    border-right: 1px solid #bfd1e5;
+    flex-shrink: 0;
+}
+
+.paint-group:first-child { padding-left: 2px; }
+.paint-group:last-child { border-right: none; margin-left: auto; padding-right: 2px; }
+
+.paint-group-body {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 42px;
+}
+
+.paint-group-label {
+    font-size: 10px;
+    color: #546e8a;
+    text-align: center;
+    margin-top: 3px;
+    line-height: 1;
+    letter-spacing: 0.01em;
+}
+
+.paint-tool-grid {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.paint-tool-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 3px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #1c3a5c;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+}
+
+.paint-tool-btn:hover {
+    background: linear-gradient(180deg, #fffdf4 0%, #ffefc0 100%);
+    border-color: #d9b65c;
+}
+
+.paint-tool-btn.is-active {
+    background: linear-gradient(180deg, #ffeaa6 0%, #ffd56e 50%, #ffdf8c 100%);
+    border-color: #c28e2b;
+    box-shadow: inset 0 1px 2px rgba(140, 88, 0, 0.25);
+    color: #0e243d;
+}
+
+.paint-size-btn {
+    width: 26px;
+    height: 30px;
+    border-radius: 3px;
+    border: 1px solid transparent;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+}
+
+.paint-size-btn:hover {
+    background: linear-gradient(180deg, #f1f8ff 0%, #d4ebff 100%);
+    border-color: #82bce8;
+}
+
+.paint-size-btn.is-active {
+    background: linear-gradient(180deg, #dcefff 0%, #b5ddfc 100%);
+    border-color: #3a8ed2;
+    box-shadow: inset 0 1px 2px rgba(18, 72, 128, 0.2);
+}
+
+.paint-size-dot {
+    border-radius: 50%;
+    background: #172e47;
+    display: block;
+}
+
+.paint-color-current {
+    width: 30px;
+    height: 34px;
+    border-radius: 3px;
+    border: 1px solid #86a4c4;
+    background: #ffffff;
+    padding: 3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 4px;
+    box-shadow: inset 0 1px 0 #ffffff;
+}
+
+.paint-color-current-fill {
+    width: 100%;
+    height: 100%;
+    border-radius: 2px;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    background: #000000;
+}
+
+.paint-swatches {
+    display: grid;
+    grid-template-columns: repeat(10, 18px);
+    grid-template-rows: repeat(2, 17px);
+    gap: 2px;
+}
+
+.paint-swatch {
+    width: 18px;
+    height: 17px;
+    border-radius: 2px;
+    border: 1px solid rgba(30, 52, 78, 0.42);
+    padding: 0;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+
+.paint-swatch:hover {
+    transform: scale(1.12);
+    border-color: #1d6fc2;
+    z-index: 2;
+}
+
+.paint-swatch.is-active {
+    border-color: #0b5cab;
+    box-shadow: 0 0 0 1.5px #3898ec, inset 0 0 0 1px #ffffff;
+    z-index: 3;
+}
+
+.paint-custom-color {
+    width: 30px;
+    height: 34px;
+    border-radius: 3px;
+    border: 1px solid #9ab5d1;
+    background: linear-gradient(180deg, #ffffff 0%, #e7f0fa 100%);
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    margin-left: 4px;
+    position: relative;
+    overflow: hidden;
+}
+
+.paint-custom-color:hover { border-color: #3a8ed2; background: #eaf5ff; }
+.paint-custom-color input[type="color"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+}
+
+.paint-rainbow-wheel {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: conic-gradient(#ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7, #ef4444);
+    border: 1px solid rgba(0, 0, 0, 0.28);
+}
+
+.paint-custom-lbl { font-size: 8.5px; font-weight: 700; color: #2b496b; line-height: 1; }
+
+.paint-act-btn {
+    height: 30px;
+    padding: 0 8px;
+    border-radius: 3px;
+    border: 1px solid #8eaed0;
+    background: linear-gradient(180deg, #ffffff 0%, #eef5fc 48%, #dceaf7 52%, #e8f2fb 100%);
+    color: #103258;
+    font-family: var(--win-font);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+    box-shadow: inset 0 1px 0 #ffffff;
+}
+
+.paint-act-btn:hover:not(:disabled) {
+    border-color: #3c8cc8;
+    background: linear-gradient(180deg, #f2faff 0%, #d9efff 48%, #bfe3ff 52%, #d5eeff 100%);
+}
+
+.paint-act-btn:disabled { opacity: 0.45; cursor: default; }
+
+.paint-download-btn {
+    border-color: #137a3a;
+    background: linear-gradient(180deg, #4ade80 0%, #1ea653 49%, #128940 51%, #1b9b4d 100%);
+    color: #ffffff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.52);
+    text-shadow: 0 1px 1px rgba(4, 42, 18, 0.48);
+}
+
+.paint-download-btn:hover:not(:disabled) {
+    border-color: #0e632e;
+    background: linear-gradient(180deg, #65e895 0%, #24b85e 49%, #169848 51%, #20aa56 100%);
+}
+
+.paint-stage {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 14px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    background:
+        radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.42) 0%, transparent 50%),
+        linear-gradient(180deg, #d7e1ef 0%, #c6d4e6 100%);
+}
+
+.paint-canvas-wrap {
+    position: relative;
+    display: inline-block;
+    background: #ffffff;
+    border: 1px solid #8ea5c2;
+    box-shadow: 0 4px 16px rgba(14, 38, 72, 0.22), 2px 2px 0 rgba(255, 255, 255, 0.65);
+    line-height: 0;
+    max-width: 100%;
+}
+
+.paint-canvas {
+    display: block;
+    background: #ffffff;
+    max-width: 100%;
+    height: auto;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.paint-overlay-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.paint-statusbar {
+    height: 24px;
+    padding: 0 10px;
+    background: linear-gradient(180deg, #f3f7fc 0%, #e4edf7 100%);
+    border-top: 1px solid #b5c7dc;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 11px;
+    color: #2f4b6a;
+    flex-shrink: 0;
+}
+
+.paint-status-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.paint-status-sep {
+    width: 1px;
+    height: 13px;
+    background: #bdcee0;
 }
 
 @media (max-width: 540px) {
