@@ -21,7 +21,8 @@
     <link rel="icon" href="/tukL.png" type="image/png">
     <link rel="preload" href="/aero-bg.webp?v=2" as="image" type="image/webp">
     <link rel="preload" href="/logo.webp" as="image" type="image/webp">
-    <link rel="stylesheet" href="/style.css?v=229">
+    <link rel="stylesheet" href="/style.css?v=230">
+    <script id="wpInitScript">(function(){try{var k=localStorage.getItem('tuk_win7_wallpaper_v1');var m={sky:["url('/aero-bg.webp?v=2')",'#2486cf'],sunset:["url('/aero-bg-sunset.webp')",'#b4784c'],night:["url('/aero-bg-night.webp')",'#07203d']};if(k&&m[k]){var r=document.documentElement.style;r.setProperty('--desktop-bg-image',m[k][0]);r.setProperty('--desktop-bg-color',m[k][1]);}}catch(e){}})();</script>
 </head>
 <body>
     <div id="preloader"><div class="loader-circle"></div></div>
@@ -103,8 +104,9 @@
                                 <img src="/32.png" alt="" style="width:14px;height:14px;">
                                 <span>Live Chatty Setup</span>
                             </button>
-                            <button type="button" class="win-cmd-btn" data-action="copy-email">
-                                <!--email_off--><span>Copy tukk<span>@</span>tuta.io</span><!--/email_off-->
+                            <button type="button" class="win-cmd-btn" data-action="open-contact">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0c5da8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+                                <span>Contact Tuk</span>
                             </button>
                         </div>
                         <div class="win-cmd-group">
@@ -191,15 +193,9 @@
                                             <a href="/roles" class="btn btn-primary">
                                                 <span>Open Roles</span>
                                             </a>
-                                            <button type="button" id="copyEmailBtn" class="btn btn-secondary copy-btn" data-action="copy-email">
-                                                <span class="copy-label-stack">
-                                                    <!--email_off--><span class="copy-text-default">tukk<span>@</span>tuta.io</span><!--/email_off-->
-                                                    <span class="copy-text-done">Copied</span>
-                                                </span>
-                                                <span class="copy-icon-stack">
-                                                    <svg class="icon-copy" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                                                    <svg class="icon-check" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg>
-                                                </span>
+                                            <button type="button" id="openContactCtaBtn" class="btn btn-secondary" data-action="open-contact">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+                                                <span>Contact / Hire Tuk</span>
                                             </button>
                                         </div>
                                     </div>
@@ -599,9 +595,9 @@
                 <img src="/32.png" alt="">
                 <span>Chatty (Live Mod Demo)</span>
             </button>
-            <button type="button" class="start-item" data-action="copy-email">
+            <button type="button" class="start-item" data-action="open-contact">
                 <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
-                <!--email_off--><span>Copy tukk<span>@</span>tuta.io</span><!--/email_off-->
+                <span>Contact / Hire Tuk</span>
             </button>
         </div>
         <div class="start-menu-right">
@@ -617,6 +613,11 @@
             <button type="button" class="start-right-link start-discord-link" id="startDiscordLink" data-action="open-discord" title="Preview twitch.tv/tuk7 Discord Server">
                 <span>Discord Server</span>
                 <span class="start-discord-pill" id="startDiscordOnline">12 online</span>
+            </button>
+            <div class="start-right-sep" aria-hidden="true"></div>
+            <button type="button" class="start-right-link start-personalize-link" data-action="open-personalize" title="Change Desktop Wallpaper">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#bfe6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                <span>Personalize</span>
             </button>
         </div>
     </div>
@@ -942,6 +943,166 @@
                         <span>&nearr;</span>
                     </a>
                     <button type="button" class="dp-copy-btn" id="epCopyLinkBtn" data-action="copy-colorscup-link">Copy Link</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Windows 7 Aero Floating Contact / Work With Tuk Window -->
+    <div class="aero-win floating-contact-win" id="contactPreviewWindow" role="dialog" aria-label="Contact Tuk">
+        <div class="aero-titlebar">
+            <div class="aero-titlebar-left">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0c5da8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="2" y="4" width="20" height="16" rx="2" fill="#e6f4ff"/><polyline points="22,6 12,13 2,6"/></svg>
+                <span class="aero-title-text">Contact | Work With Tuk</span>
+            </div>
+            <div class="aero-caption-btns">
+                <button type="button" class="win-cap-btn close-btn" data-action="close-contact" title="Close" aria-label="Close Contact Window">
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="1.5" y1="1.5" x2="8.5" y2="8.5"/><line x1="8.5" y1="1.5" x2="1.5" y2="8.5"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="aero-win-client contact-win-shell">
+            <div class="cw-banner">
+                <div class="cw-banner-left">
+                    <div class="cw-avatar-frame">
+                        <img src="/tukL.png" alt="Tuk">
+                    </div>
+                    <div>
+                        <div class="cw-title">Work With Tuk</div>
+                        <div class="cw-sub">Twitch Moderation, Bot Setups &amp; Event Coordination</div>
+                    </div>
+                </div>
+                <span class="cw-status-pill"><span class="online-green-dot"></span>Open for Inquiries</span>
+            </div>
+
+            <div class="cw-body">
+                <div class="cw-section-head">
+                    <span>Direct Contact Channels</span>
+                    <span>Streamers &amp; Events</span>
+                </div>
+                <div class="cw-channels">
+                    <div class="cw-channel-row">
+                        <div class="cw-ch-left">
+                            <span class="cw-ch-icon mail" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+                            </span>
+                            <div class="cw-ch-info">
+                                <!--email_off--><span class="cw-ch-name" id="cwEmailDisplay">tukk<span>@</span>tuta.io</span><!--/email_off-->
+                                <span class="cw-ch-val">Best for formal mod &amp; event inquiries</span>
+                            </div>
+                        </div>
+                        <div class="cw-ch-actions">
+                            <button type="button" class="cw-btn cw-btn-primary" id="contactCopyEmailBtn" data-action="copy-email">Copy Email</button>
+                            <button type="button" class="cw-btn" data-action="open-mailto" title="Open in default mail app">Mail &nearr;</button>
+                        </div>
+                    </div>
+
+                    <div class="cw-channel-row">
+                        <div class="cw-ch-left">
+                            <span class="cw-ch-icon discord" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                            </span>
+                            <div class="cw-ch-info">
+                                <span class="cw-ch-name">Discord Server</span>
+                                <span class="cw-ch-val">discord.gg/vnYaYtHwxq &middot; Quickest way to reach out</span>
+                            </div>
+                        </div>
+                        <div class="cw-ch-actions">
+                            <button type="button" class="cw-btn" data-action="open-discord">Preview</button>
+                        </div>
+                    </div>
+
+                    <div class="cw-channel-row">
+                        <div class="cw-ch-left">
+                            <span class="cw-ch-icon x" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                            </span>
+                            <div class="cw-ch-info">
+                                <span class="cw-ch-name">X / Twitter (@tukk7_)</span>
+                                <span class="cw-ch-val">Direct messages &amp; public updates</span>
+                            </div>
+                        </div>
+                        <div class="cw-ch-actions">
+                            <button type="button" class="cw-btn" data-action="open-x">Preview</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cw-section-head">
+                    <span>Helpful Details to Include</span>
+                    <span>Faster Reply</span>
+                </div>
+                <div class="cw-guide-box">
+                    <div class="cw-guide-list">
+                        <div class="cw-guide-item">
+                            <span class="cw-guide-check" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"/></svg></span>
+                            <span><strong>Channel or Event Link:</strong> Your Twitch URL, Discord server, or tournament website.</span>
+                        </div>
+                        <div class="cw-guide-item">
+                            <span class="cw-guide-check" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"/></svg></span>
+                            <span><strong>Schedule &amp; Chat Pace:</strong> Typical stream times (with timezone), event dates, or average viewers.</span>
+                        </div>
+                        <div class="cw-guide-item">
+                            <span class="cw-guide-check" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"/></svg></span>
+                            <span><strong>What You Need:</strong> Live chat moderation, AutoMod/7TV/bot setup, Discord structure, or event coordination.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Windows 7 Personalize (Desktop Background Switcher) Window -->
+    <div class="aero-win floating-personalize-win" id="personalizeWindow" role="dialog" aria-label="Personalize Desktop Background">
+        <div class="aero-titlebar">
+            <div class="aero-titlebar-left">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0c5da8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="2" y="3" width="20" height="14" rx="2" fill="#d8f0ff"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                <span class="aero-title-text">Personalize | Desktop Background</span>
+            </div>
+            <div class="aero-caption-btns">
+                <button type="button" class="win-cap-btn close-btn" data-action="close-personalize" title="Close" aria-label="Close Personalize Window">
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="1.5" y1="1.5" x2="8.5" y2="8.5"/><line x1="8.5" y1="1.5" x2="1.5" y2="8.5"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="aero-win-client personalize-shell">
+            <div class="pz-head">
+                <div class="pz-title">Choose your desktop background</div>
+                <div class="pz-sub">Pick a QHD Frutiger Aero wallpaper. Saved automatically in your browser.</div>
+            </div>
+            <div class="pz-body">
+                <div class="wp-grid" id="wallpaperGrid" role="group" aria-label="Desktop Wallpapers">
+                    <button type="button" class="wp-card is-active" data-wp="sky" aria-pressed="true">
+                        <span class="wp-thumb-wrap">
+                            <img src="/aero-thumb-sky.webp" alt="Aero Sky wallpaper preview" class="wp-thumb" loading="lazy">
+                            <span class="wp-active-badge">&#10003; Active</span>
+                        </span>
+                        <span class="wp-name">Aero Sky</span>
+                        <span class="wp-desc">Classic Daylight &middot; Default</span>
+                    </button>
+                    <button type="button" class="wp-card" data-wp="sunset" aria-pressed="false">
+                        <span class="wp-thumb-wrap">
+                            <img src="/aero-thumb-sunset.webp" alt="Golden Sunset Aero wallpaper preview" class="wp-thumb" loading="lazy">
+                            <span class="wp-active-badge">&#10003; Active</span>
+                        </span>
+                        <span class="wp-name">Golden Sunset Aero</span>
+                        <span class="wp-desc">Warm Horizon &middot; QHD</span>
+                    </button>
+                    <button type="button" class="wp-card" data-wp="night" aria-pressed="false">
+                        <span class="wp-thumb-wrap">
+                            <img src="/aero-thumb-night.webp" alt="Deep Night Aqua wallpaper preview" class="wp-thumb" loading="lazy">
+                            <span class="wp-active-badge">&#10003; Active</span>
+                        </span>
+                        <span class="wp-name">Deep Night Aqua</span>
+                        <span class="wp-desc">Midnight Aurora &middot; QHD</span>
+                    </button>
+                </div>
+            </div>
+            <div class="pz-footer">
+                <span class="pz-active-text" id="wpActiveLabel">Active theme: Aero Sky (2688x1512)</span>
+                <div class="pz-footer-btns">
+                    <button type="button" class="cw-btn" data-action="reset-wallpaper">Reset Default</button>
+                    <button type="button" class="cw-btn cw-btn-primary" data-action="close-personalize">Done</button>
                 </div>
             </div>
         </div>
@@ -1370,12 +1531,16 @@
         const twitchPreviewWindow = document.getElementById('twitchPreviewWindow');
         const xPreviewWindow = document.getElementById('xPreviewWindow');
         const colorsCupPreviewWindow = document.getElementById('colorsCupPreviewWindow');
+        const contactPreviewWindow = document.getElementById('contactPreviewWindow');
+        const personalizeWindow = document.getElementById('personalizeWindow');
 
         function closeAllPreviewWindows(except = null) {
             if (except !== discordPreviewWindow) discordPreviewWindow?.classList.remove('is-open');
             if (except !== twitchPreviewWindow) twitchPreviewWindow?.classList.remove('is-open');
             if (except !== xPreviewWindow) xPreviewWindow?.classList.remove('is-open');
             if (except !== colorsCupPreviewWindow) colorsCupPreviewWindow?.classList.remove('is-open');
+            if (except !== contactPreviewWindow) contactPreviewWindow?.classList.remove('is-open');
+            if (except !== personalizeWindow) personalizeWindow?.classList.remove('is-open');
         }
 
         function setDiscordPreviewOpen(open) {
@@ -1428,6 +1593,72 @@
                 playAeroSound('close');
             }
         }
+
+        function setContactPreviewOpen(open) {
+            if (!contactPreviewWindow) return;
+            const wasOpen = contactPreviewWindow.classList.contains('is-open');
+            contactPreviewWindow.classList.toggle('is-open', open);
+            if (open) {
+                closeAllPreviewWindows(contactPreviewWindow);
+                const emailDisp = document.getElementById('cwEmailDisplay');
+                if (emailDisp) emailDisp.textContent = 'tukk' + '@' + 'tuta.io';
+                if (!wasOpen) playAeroSound('open');
+            } else if (wasOpen) {
+                playAeroSound('close');
+            }
+        }
+
+        function setPersonalizeOpen(open) {
+            if (!personalizeWindow) return;
+            const wasOpen = personalizeWindow.classList.contains('is-open');
+            personalizeWindow.classList.toggle('is-open', open);
+            if (open) {
+                closeAllPreviewWindows(personalizeWindow);
+                if (!wasOpen) playAeroSound('open');
+            } else if (wasOpen) {
+                playAeroSound('close');
+            }
+        }
+
+        const WALLPAPER_STORAGE_KEY = 'tuk_win7_wallpaper_v1';
+        const WALLPAPER_THEMES = {
+            sky: { url: "url('/aero-bg.webp?v=2')", color: '#2486cf', label: 'Aero Sky' },
+            sunset: { url: "url('/aero-bg-sunset.webp')", color: '#b4784c', label: 'Golden Sunset Aero' },
+            night: { url: "url('/aero-bg-night.webp')", color: '#07203d', label: 'Deep Night Aqua' }
+        };
+
+        function applyWallpaperTheme(themeId, silent = false) {
+            const key = WALLPAPER_THEMES[themeId] ? themeId : 'sky';
+            const theme = WALLPAPER_THEMES[key];
+            const rootStyle = document.documentElement.style;
+            rootStyle.setProperty('--desktop-bg-image', theme.url);
+            rootStyle.setProperty('--desktop-bg-color', theme.color);
+            try { localStorage.setItem(WALLPAPER_STORAGE_KEY, key); } catch (e) {}
+
+            document.querySelectorAll('#wallpaperGrid .wp-card').forEach(card => {
+                const active = card.dataset.wp === key;
+                card.classList.toggle('is-active', active);
+                card.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+            const lbl = document.getElementById('wpActiveLabel');
+            if (lbl) lbl.textContent = `Active theme: ${theme.label} (2688x1512)`;
+            if (!silent) playAeroSound('tab');
+        }
+
+        (function initWallpaperPersonalization() {
+            let saved = 'sky';
+            try {
+                const raw = localStorage.getItem(WALLPAPER_STORAGE_KEY);
+                if (raw && WALLPAPER_THEMES[raw]) saved = raw;
+            } catch (e) {}
+            applyWallpaperTheme(saved, true);
+
+            document.getElementById('wallpaperGrid')?.addEventListener('click', (e) => {
+                const card = e.target.closest('.wp-card[data-wp]');
+                if (!card) return;
+                applyWallpaperTheme(card.dataset.wp, false);
+            });
+        })();
 
         function setStartMenuOpen(open) {
             if (!startMenu || !startOrbBtn) return;
@@ -2690,6 +2921,8 @@
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
                     if (backdrop?.classList.contains('open')) { closeUserDialog(true); return; }
+                    if (personalizeWindow?.classList.contains('is-open')) { setPersonalizeOpen(false); return; }
+                    if (contactPreviewWindow?.classList.contains('is-open')) { setContactPreviewOpen(false); return; }
                     if (colorsCupPreviewWindow?.classList.contains('is-open')) { setColorsCupPreviewOpen(false); return; }
                     if (xPreviewWindow?.classList.contains('is-open')) { setXPreviewOpen(false); return; }
                     if (twitchPreviewWindow?.classList.contains('is-open')) { setTwitchPreviewOpen(false); return; }
@@ -2759,7 +2992,7 @@
                 winEl.dataset.dragY = String(dy);
                 if (winEl.id === 'chattyWindow') {
                     winEl.style.transform = `translate3d(calc(-50% + ${dx}px), ${dy}px, 0)`;
-                } else if (winEl.id === 'discordPreviewWindow' || winEl.id === 'twitchPreviewWindow' || winEl.id === 'xPreviewWindow' || winEl.id === 'colorsCupPreviewWindow') {
+                } else if (winEl.id === 'discordPreviewWindow' || winEl.id === 'twitchPreviewWindow' || winEl.id === 'xPreviewWindow' || winEl.id === 'colorsCupPreviewWindow' || winEl.id === 'contactPreviewWindow' || winEl.id === 'personalizeWindow') {
                     winEl.style.transform = `translate3d(calc(-50% + ${dx}px), calc(-51% + ${dy}px), 0)`;
                 } else {
                     winEl.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
@@ -2777,6 +3010,8 @@
         if (twitchPreviewWindow) bindDraggable(twitchPreviewWindow);
         if (xPreviewWindow) bindDraggable(xPreviewWindow);
         if (colorsCupPreviewWindow) bindDraggable(colorsCupPreviewWindow);
+        if (contactPreviewWindow) bindDraggable(contactPreviewWindow);
+        if (personalizeWindow) bindDraggable(personalizeWindow);
 
         // =====================================================================
         // WINDOWS 7 DESKTOP BLUE DRAG-SELECT BOX & SNAP-TO-GRID APPS
@@ -3182,10 +3417,39 @@
                     chattyWindow.style.transform = '';
                     playAeroSound('tab');
                 }
+            } else if (act === 'open-contact') {
+                e.preventDefault();
+                setStartMenuOpen(false);
+                setVolumeFlyoutOpen(false);
+                calendarFlyout?.classList.remove('open');
+                setContactPreviewOpen(true);
+            } else if (act === 'close-contact') {
+                e.preventDefault();
+                setContactPreviewOpen(false);
+            } else if (act === 'open-mailto') {
+                e.preventDefault();
+                playAeroSound('click');
+                window.location.href = 'mailto:' + 'tukk' + '@' + 'tuta.io';
+            } else if (act === 'open-personalize') {
+                e.preventDefault();
+                setStartMenuOpen(false);
+                setVolumeFlyoutOpen(false);
+                calendarFlyout?.classList.remove('open');
+                setPersonalizeOpen(true);
+            } else if (act === 'close-personalize') {
+                e.preventDefault();
+                setPersonalizeOpen(false);
+            } else if (act === 'reset-wallpaper') {
+                e.preventDefault();
+                applyWallpaperTheme('sky', false);
             } else if (act === 'copy-email') {
                 e.preventDefault();
                 setStartMenuOpen(false);
                 copyTukEmail(actionEl.classList.contains('copy-btn') ? actionEl : null);
+                if (actionEl.id === 'contactCopyEmailBtn') {
+                    actionEl.textContent = 'Copied!';
+                    setTimeout(() => { actionEl.textContent = 'Copy Email'; }, 1800);
+                }
             } else if (act === 'minimize-win') {
                 e.preventDefault();
                 const win = getMainWindow();

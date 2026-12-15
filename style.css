@@ -17,6 +17,8 @@
     --aero-start-bg:
         linear-gradient(155deg, rgba(178, 216, 246, 0.86) 0%, rgba(36, 86, 138, 0.88) 46%, rgba(12, 38, 72, 0.94) 100%);
     --aero-orb-bg: radial-gradient(circle at 50% 82%, #7bf2c6 0%, #19b8e6 42%, #0a6cb5 78%, #052f5e 100%);
+    --desktop-bg-image: url('/aero-bg.webp?v=2');
+    --desktop-bg-color: #2486cf;
 
     --taskbar-h: 42px;
 }
@@ -73,11 +75,12 @@ button, .aero-titlebar, .desktop-icon, .win-taskbar { user-select: none; }
     inset: 0;
     z-index: -2;
     pointer-events: none;
-    background-color: #2486cf;
-    background-image: url('/aero-bg.webp?v=2');
+    background-color: var(--desktop-bg-color);
+    background-image: var(--desktop-bg-image);
     background-size: cover;
     background-position: center bottom;
     background-repeat: no-repeat;
+    transition: background-color 0.35s ease;
 }
 
 .monitor-vignette {
@@ -2527,6 +2530,394 @@ a.tp-role-stat:hover { border-color: #9146ff; background: #201c2b; }
 
 .ep-visit-btn:hover {
     background: linear-gradient(180deg, #ff549f 0%, #ff1a7d 55%, #e60064 100%);
+}
+
+/* ==========================================================================
+   Windows 7 Aero Floating Contact / Hire Tuk Window
+   ========================================================================== */
+.floating-contact-win {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -51%);
+    width: min(492px, calc(100vw - 24px));
+    max-width: none;
+    max-height: calc(100vh - var(--taskbar-h) - 18px);
+    z-index: 350;
+    display: none;
+}
+
+.floating-contact-win.is-open { display: flex; }
+
+.contact-win-shell {
+    background: #f5f9fe;
+    color: var(--text-primary);
+    overflow-y: auto;
+    border-radius: 2px;
+}
+
+.cw-banner {
+    padding: 13px 15px;
+    background:
+        radial-gradient(ellipse at 92% 18%, rgba(125, 226, 255, 0.38) 0%, transparent 55%),
+        linear-gradient(125deg, #0b4f8c 0%, #1076b8 54%, #1594c9 100%);
+    border-bottom: 1px solid #0a4478;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.cw-banner-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.cw-avatar-frame {
+    width: 44px;
+    height: 44px;
+    padding: 4px;
+    border-radius: 6px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(190, 232, 255, 0.72) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 3px 10px rgba(4, 24, 52, 0.35);
+    flex-shrink: 0;
+}
+
+.cw-avatar-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+.cw-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+    text-shadow: 0 1px 2px rgba(4, 24, 52, 0.55);
+}
+
+.cw-sub {
+    font-size: 11.5px;
+    color: rgba(235, 248, 255, 0.92);
+    margin-top: 2px;
+}
+
+.cw-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(8, 32, 62, 0.45);
+    border: 1px solid rgba(134, 239, 172, 0.55);
+    color: #dcfce7;
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.cw-body { padding: 14px 15px 15px; }
+
+.cw-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #164e87;
+    margin-bottom: 7px;
+}
+
+.cw-channels {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 13px;
+}
+
+.cw-channel-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 5px;
+    background: #ffffff;
+    border: 1px solid #c5daf0;
+    box-shadow: 0 1px 2px rgba(14, 54, 96, 0.05);
+}
+
+.cw-ch-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.cw-ch-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid transparent;
+}
+
+.cw-ch-icon.mail { background: linear-gradient(180deg, #e8f5ff 0%, #cce7ff 100%); border-color: #8cc4f0; color: #0c5da8; }
+.cw-ch-icon.discord { background: linear-gradient(180deg, #eef0ff 0%, #dce0ff 100%); border-color: #a5b0fa; color: #5865f2; }
+.cw-ch-icon.x { background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%); border-color: #b6c4d4; color: #0f172a; }
+
+.cw-ch-info { min-width: 0; }
+.cw-ch-name { display: block; font-size: 12.5px; font-weight: 700; color: var(--text-primary); line-height: 1.2; }
+.cw-ch-val { display: block; font-size: 11px; color: var(--text-muted); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.cw-ch-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.cw-btn {
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 3px;
+    border: 1px solid #8caed0;
+    background: linear-gradient(180deg, #ffffff 0%, #eef5fc 48%, #dceaf7 52%, #e8f2fb 100%);
+    color: #0e2e52;
+    font-family: var(--win-font);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+    box-shadow: inset 0 1px 0 #ffffff;
+}
+
+.cw-btn:hover {
+    border-color: #3c8cc8;
+    background: linear-gradient(180deg, #f2faff 0%, #d9efff 48%, #bfe3ff 52%, #d5eeff 100%);
+}
+
+.cw-btn-primary {
+    border-color: #1668b3;
+    background: linear-gradient(180deg, #55b4f6 0%, #248ad8 49%, #1271bd 51%, #1b83d4 100%);
+    color: #ffffff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    text-shadow: 0 1px 1px rgba(6, 36, 68, 0.45);
+}
+
+.cw-btn-primary:hover {
+    border-color: #0f5699;
+    background: linear-gradient(180deg, #6dc1fa 0%, #3298e6 49%, #197dcd 51%, #2390e2 100%);
+}
+
+.cw-guide-box {
+    padding: 11px 12px;
+    border-radius: 5px;
+    background: linear-gradient(180deg, #ffffff 0%, #eef6fe 100%);
+    border: 1px solid #bfd7ef;
+}
+
+.cw-guide-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.cw-guide-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 11.5px;
+    line-height: 1.38;
+    color: var(--text-secondary);
+}
+
+.cw-guide-item strong { color: var(--text-primary); font-weight: 700; }
+
+.cw-guide-check {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    box-shadow: 0 1px 3px rgba(22, 163, 74, 0.35);
+}
+
+/* ==========================================================================
+   Windows 7 Personalize (Desktop Background Switcher) Window
+   ========================================================================== */
+.floating-personalize-win {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -51%);
+    width: min(560px, calc(100vw - 24px));
+    max-width: none;
+    max-height: calc(100vh - var(--taskbar-h) - 18px);
+    z-index: 351;
+    display: none;
+}
+
+.floating-personalize-win.is-open { display: flex; }
+
+.personalize-shell {
+    background: #ffffff;
+    color: var(--text-primary);
+    overflow-y: auto;
+    border-radius: 2px;
+}
+
+.pz-head {
+    padding: 14px 16px 11px;
+    background: linear-gradient(180deg, #f6fafe 0%, #ebf4fd 100%);
+    border-bottom: 1px solid #cde0f2;
+}
+
+.pz-title {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: #003399;
+    line-height: 1.25;
+}
+
+.pz-sub {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.pz-body { padding: 14px 16px 13px; }
+
+.wp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 11px;
+}
+
+.wp-card {
+    display: flex;
+    flex-direction: column;
+    padding: 6px;
+    border-radius: 5px;
+    border: 1px solid #cdddec;
+    background: #f9fcff;
+    text-align: left;
+    font-family: var(--win-font);
+    cursor: pointer;
+    transition: border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease, transform 0.12s ease;
+}
+
+.wp-card:hover {
+    border-color: #6bb0ea;
+    background: #eef7ff;
+    box-shadow: 0 3px 10px rgba(18, 92, 168, 0.14);
+}
+
+.wp-card.is-active {
+    border-color: #2b8be0;
+    background: linear-gradient(180deg, #eaf6ff 0%, #d4ecff 100%);
+    box-shadow: 0 0 0 1px rgba(43, 139, 224, 0.45), 0 4px 12px rgba(16, 102, 186, 0.22);
+}
+
+.wp-thumb-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 3px;
+    overflow: hidden;
+    border: 1px solid rgba(10, 42, 78, 0.28);
+    background: #0f2c4e;
+    margin-bottom: 7px;
+}
+
+.wp-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.wp-active-badge {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    display: none;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: rgba(16, 124, 54, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    color: #ffffff;
+    font-size: 9.5px;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.wp-card.is-active .wp-active-badge { display: inline-flex; }
+
+.wp-name {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.25;
+}
+
+.wp-desc {
+    display: block;
+    font-size: 10.5px;
+    color: var(--text-muted);
+    margin-top: 1px;
+}
+
+.pz-footer {
+    padding: 10px 16px;
+    background: #f2f7fc;
+    border-top: 1px solid #d4e3f2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.pz-active-text {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.pz-footer-btns {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.start-right-sep {
+    height: 1px;
+    margin: 5px 6px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.34) 50%, rgba(255, 255, 255, 0.08) 100%);
+}
+
+@media (max-width: 540px) {
+    .wp-grid { grid-template-columns: 1fr; }
+    .cw-banner { flex-direction: column; align-items: flex-start; }
+    .cw-channel-row { flex-direction: column; align-items: flex-start; }
+    .cw-ch-actions { width: 100%; justify-content: flex-end; }
 }
 
 /* ==========================================================================
