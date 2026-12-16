@@ -177,8 +177,8 @@ body.is-desktop-selecting { user-select: none !important; -webkit-user-select: n
 
 .desktop-icon {
     position: absolute;
-    left: 16px;
-    top: 16px;
+    left: 19px;
+    top: 18px;
     width: 82px;
     padding: 5px 4px 6px;
     border-radius: 3px;
@@ -203,12 +203,6 @@ body.is-desktop-selecting { user-select: none !important; -webkit-user-select: n
     -webkit-user-drag: none;
     touch-action: none;
 }
-
-.desktop-icon:nth-child(2) { top: 102px; }
-.desktop-icon:nth-child(3) { top: 188px; }
-.desktop-icon:nth-child(4) { top: 274px; }
-.desktop-icon:nth-child(5) { top: 360px; }
-.desktop-icon:nth-child(6) { top: 446px; }
 
 .desktop-icon:hover {
     background: linear-gradient(180deg, rgba(235, 246, 255, 0.34) 0%, rgba(168, 218, 255, 0.22) 50%, rgba(132, 198, 252, 0.28) 100%);
@@ -373,7 +367,7 @@ body.is-desktop-selecting { user-select: none !important; -webkit-user-select: n
 .desktop-stage {
     flex: 1;
     width: 100%;
-    padding: 20px 28px calc(var(--taskbar-h) + 20px) 108px;
+    padding: 20px 108px calc(var(--taskbar-h) + 20px) 108px;
     display: flex;
     align-items: center;
     justify-content: center;
