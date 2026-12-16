@@ -91,6 +91,78 @@ button, .aero-titlebar, .desktop-icon, .win-taskbar { user-select: none; }
     box-shadow: inset 0 0 38px rgba(0, 14, 34, 0.22);
 }
 
+/* Subtle GPU-Accelerated Floating Frutiger Aero Glass Bubbles */
+.aero-bubbles-layer {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.aero-bubble {
+    position: absolute;
+    bottom: -140px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.22) 22%, rgba(160, 232, 255, 0.14) 55%, rgba(255, 255, 255, 0.38) 88%, rgba(255, 255, 255, 0.65) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.52);
+    box-shadow:
+        inset -6px -8px 14px rgba(38, 174, 240, 0.22),
+        inset 4px 5px 10px rgba(255, 255, 255, 0.65),
+        0 4px 16px rgba(14, 116, 184, 0.14);
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: aeroBubbleRise var(--dur, 28s) linear var(--delay, 0s) infinite;
+}
+
+.aero-bubble::after {
+    content: '';
+    position: absolute;
+    top: 15%;
+    left: 20%;
+    width: 28%;
+    height: 16%;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    transform: rotate(-28deg);
+    filter: blur(0.6px);
+}
+
+.aero-bubble.b1 { left: 7%; width: 54px; height: 54px; --dur: 27s; --delay: -5s; --drift: 26px; --op: 0.38; }
+.aero-bubble.b2 { left: 19%; width: 32px; height: 32px; --dur: 22s; --delay: -14s; --drift: -18px; --op: 0.34; }
+.aero-bubble.b3 { left: 34%; width: 78px; height: 78px; --dur: 35s; --delay: -22s; --drift: 34px; --op: 0.28; }
+.aero-bubble.b4 { left: 56%; width: 42px; height: 42px; --dur: 25s; --delay: -9s; --drift: -24px; --op: 0.32; }
+.aero-bubble.b5 { left: 72%; width: 66px; height: 66px; --dur: 31s; --delay: -19s; --drift: 22px; --op: 0.34; }
+.aero-bubble.b6 { left: 84%; width: 92px; height: 92px; --dur: 38s; --delay: -11s; --drift: -28px; --op: 0.30; }
+.aero-bubble.b7 { left: 92%; width: 36px; height: 36px; --dur: 23s; --delay: -2s; --drift: -16px; --op: 0.38; }
+
+@keyframes aeroBubbleRise {
+    0% { transform: translate3d(0, 0, 0) scale(0.92); opacity: 0; }
+    10% { opacity: var(--op, 0.34); }
+    88% { opacity: var(--op, 0.34); }
+    100% { transform: translate3d(var(--drift, 20px), calc(-100vh - 200px), 0) scale(1.06); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aero-bubbles-layer { display: none; }
+}
+
+/* Windows 7 Aero Peek Desktop Hover & Show Desktop Click Mode */
+body.aero-peek-desktop .aero-win {
+    opacity: 0.08 !important;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85), 0 0 18px rgba(180, 232, 255, 0.55) !important;
+    transition: opacity 0.22s ease !important;
+    pointer-events: none !important;
+}
+
+body.desktop-shown-mode .aero-win {
+    opacity: 0 !important;
+    transform: translate3d(0, 28px, 0) scale(0.96) !important;
+    pointer-events: none !important;
+    transition: opacity 0.2s ease, transform 0.2s ease !important;
+}
+
 /* ==========================================================================
    Clean Left Desktop Shortcuts (Draggable Anywhere + Win7 Marquee Select)
    ========================================================================== */
@@ -2905,6 +2977,85 @@ a.tp-role-stat:hover { border-color: #9146ff; background: #201c2b; }
     color: var(--text-secondary);
 }
 
+.pz-glass-section {
+    margin-top: 13px;
+    padding-top: 12px;
+    border-top: 1px solid #d6e4f2;
+}
+
+.pz-glass-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.pz-glass-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #003399;
+}
+
+.pz-glass-sub {
+    font-size: 10.5px;
+    color: var(--text-muted);
+}
+
+.glass-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.glass-swatch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 4px 6px;
+    border-radius: 5px;
+    border: 1px solid #cdddec;
+    background: #f8fbff;
+    font-family: var(--win-font);
+    cursor: pointer;
+    transition: border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+}
+
+.glass-swatch:hover {
+    border-color: #6bb0ea;
+    background: #eef7ff;
+}
+
+.glass-swatch.is-active {
+    border-color: #2b8be0;
+    background: linear-gradient(180deg, #eaf6ff 0%, #d4ecff 100%);
+    box-shadow: 0 0 0 1px rgba(43, 139, 224, 0.4);
+}
+
+.glass-chip {
+    width: 100%;
+    height: 24px;
+    border-radius: 4px;
+    border: 1px solid rgba(8, 34, 68, 0.35);
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+.glass-chip::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 48% 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.12) 100%);
+}
+
+.glass-swatch-name {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+}
+
 .pz-footer-btns {
     display: flex;
     align-items: center;
@@ -5125,3 +5276,401 @@ a.tp-role-stat:hover { border-color: #9146ff; background: #201c2b; }
     .tray-clock { display: none; }
     .start-menu { grid-template-columns: 1fr; }
 }
+/* ==========================================================================
+   Windows 7 Taskbar Flip 3D Button, Show Desktop Peek Strip & Live Flyout
+   ========================================================================== */
+.taskbar-flip-btn {
+    width: 30px;
+    height: 30px;
+    margin-left: 2px;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: rgba(235, 248, 255, 0.92);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.taskbar-flip-btn:hover, .taskbar-flip-btn.active {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(130, 210, 255, 0.22) 50%, rgba(255, 255, 255, 0.14) 100%);
+    border-color: rgba(255, 255, 255, 0.52);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 0 10px rgba(96, 198, 255, 0.35);
+    color: #ffffff;
+}
+
+.tray-show-desktop {
+    width: 14px;
+    height: calc(var(--taskbar-h) - 2px);
+    margin-left: 4px;
+    margin-right: -8px;
+    border: none;
+    border-left: 1px solid rgba(255, 255, 255, 0.42);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(180, 224, 255, 0.08) 50%, rgba(255, 255, 255, 0.18) 100%);
+    box-shadow: inset 1px 0 0 rgba(8, 28, 56, 0.55);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.14s ease, box-shadow 0.14s ease;
+}
+
+.tray-show-desktop:hover, .tray-show-desktop.is-active {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.48) 0%, rgba(140, 220, 255, 0.28) 50%, rgba(255, 255, 255, 0.38) 100%);
+    box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.75), 0 0 10px rgba(120, 215, 255, 0.45);
+}
+
+/* Windows 7 Live Channels Tray Flyout */
+.live-tray-flyout {
+    position: fixed;
+    right: 118px;
+    bottom: calc(var(--taskbar-h) + 6px);
+    width: min(362px, calc(100vw - 16px));
+    z-index: 5160;
+    padding: 6px;
+    border-radius: 7px;
+    background: var(--aero-start-bg);
+    backdrop-filter: blur(22px) saturate(190%);
+    -webkit-backdrop-filter: blur(22px) saturate(190%);
+    border: 1px solid rgba(6, 28, 58, 0.78);
+    box-shadow: 0 18px 46px rgba(0, 14, 38, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 0.14s ease, transform 0.14s ease;
+}
+
+.live-tray-flyout.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+.live-flyout-inner {
+    background: #ffffff;
+    border: 1px solid #6b90b4;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.live-flyout-head {
+    padding: 9px 11px;
+    background: linear-gradient(180deg, #f8fbff 0%, #e6f2fc 100%);
+    border-bottom: 1px solid #c3d9ee;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.live-flyout-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0e2a4a;
+}
+
+.live-flyout-sub {
+    font-size: 10.5px;
+    color: var(--text-muted);
+}
+
+.live-flyout-list {
+    max-height: 296px;
+    overflow-y: auto;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: #ffffff;
+}
+
+.live-flyout-empty {
+    padding: 24px 12px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.live-flyout-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 7px;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    transition: background 0.1s ease, border-color 0.1s ease;
+}
+
+.live-flyout-row:hover {
+    background: linear-gradient(180deg, #f2f9ff 0%, #dff0ff 100%);
+    border-color: #9bc8ec;
+}
+
+.live-flyout-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+}
+
+.live-flyout-av {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ef4444;
+    flex-shrink: 0;
+    background: #e4effa;
+}
+
+.live-flyout-info { min-width: 0; flex: 1; }
+.live-flyout-name-row { display: flex; align-items: center; gap: 4px; }
+.live-flyout-name { font-size: 12.5px; font-weight: 700; color: #0e243e; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.live-flyout-meta { font-size: 10.5px; color: #536e8a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.live-flyout-viewers { color: #dc2626; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.live-flyout-btns {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.live-flyout-btn {
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 3px;
+    border: 1px solid #96b8d8;
+    background: linear-gradient(180deg, #ffffff 0%, #e5f1fc 100%);
+    color: #0e335c;
+    font-family: var(--win-font);
+    font-size: 10.5px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.live-flyout-btn:hover { border-color: #2b8be0; background: #d6edff; color: #082342; }
+.live-flyout-btn.watch {
+    border-color: #772ce8;
+    background: linear-gradient(180deg, #a970ff 0%, #9146ff 100%);
+    color: #ffffff;
+}
+.live-flyout-btn.watch:hover { background: linear-gradient(180deg, #ba8aff 0%, #9c57ff 100%); }
+
+.live-flyout-foot {
+    padding: 7px 10px;
+    background: #f2f7fc;
+    border-top: 1px solid #cfe0f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.live-flyout-all-link {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #0c5da8;
+    text-decoration: none;
+}
+.live-flyout-all-link:hover { text-decoration: underline; }
+
+/* ==========================================================================
+   Authentic Windows 7 Aero Flip 3D (3D Stacked Window Switcher)
+   ========================================================================== */
+.flip3d-overlay {
+    position: fixed;
+    inset: 0 0 var(--taskbar-h) 0;
+    z-index: 5300;
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(16, 62, 118, 0.34) 0%, rgba(4, 18, 40, 0.72) 100%);
+    backdrop-filter: blur(8px) saturate(145%);
+    -webkit-backdrop-filter: blur(8px) saturate(145%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    overflow: hidden;
+}
+
+.flip3d-overlay.is-open { opacity: 1; pointer-events: auto; }
+
+.flip3d-stage {
+    position: relative;
+    width: min(920px, 94vw);
+    height: min(490px, 68vh);
+    perspective: 1450px;
+    transform-style: preserve-3d;
+}
+
+.flip3d-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(500px, 78vw);
+    height: min(332px, 50vh);
+    margin-left: calc(min(500px, 78vw) / -2);
+    margin-top: calc(min(332px, 50vh) / -2);
+    border-radius: 9px;
+    padding: 6px;
+    background: var(--aero-win-bg);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 24px 60px rgba(0, 12, 34, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transform-origin: center center;
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, filter 0.3s ease, box-shadow 0.25s ease;
+    user-select: none;
+}
+
+.flip3d-card.is-front {
+    box-shadow: 0 28px 72px rgba(0, 18, 48, 0.74), 0 0 0 2px rgba(125, 218, 255, 0.85), inset 0 1px 0 #ffffff;
+}
+
+.flip3d-titlebar {
+    height: 26px;
+    padding: 0 8px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    color: #091d36;
+    text-shadow: 0 0 7px rgba(255, 255, 255, 0.95);
+    flex-shrink: 0;
+}
+
+.flip3d-title-left { display: inline-flex; align-items: center; gap: 7px; }
+.flip3d-title-left img { width: 15px; height: 15px; object-fit: contain; }
+.flip3d-caps { display: inline-flex; gap: 3px; }
+.flip3d-cap { width: 14px; height: 12px; border-radius: 2px; background: rgba(255, 255, 255, 0.48); border: 1px solid rgba(10, 38, 72, 0.35); }
+.flip3d-cap.red { background: linear-gradient(180deg, #f88a82 0%, #cf2f25 100%); width: 22px; }
+
+.flip3d-body {
+    flex: 1;
+    min-height: 0;
+    border-radius: 3px;
+    border: 1px solid rgba(12, 48, 86, 0.42);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px 18px;
+    background: linear-gradient(145deg, #f8fcff 0%, #e6f2fc 100%);
+    color: #0e243e;
+}
+
+.flip3d-body.dark {
+    background: linear-gradient(145deg, #161a24 0%, #0e1017 100%);
+    color: #eef3fc;
+}
+
+.flip3d-card-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #0c63b8;
+    background: rgba(14, 130, 224, 0.12);
+    border: 1px solid rgba(14, 130, 224, 0.28);
+    padding: 2px 8px;
+    border-radius: 999px;
+    width: fit-content;
+}
+
+.flip3d-body.dark .flip3d-card-kicker { color: #7dd3fc; background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.35); }
+
+.flip3d-card-heading { font-size: 21px; font-weight: 700; margin-top: 8px; line-height: 1.2; }
+.flip3d-card-desc { font-size: 12.5px; opacity: 0.82; margin-top: 5px; line-height: 1.45; }
+
+.flip3d-card-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.flip3d-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid #b6d2ec;
+    color: #123c69;
+}
+
+.flip3d-body.dark .flip3d-pill {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #d6e2f5;
+}
+
+.flip3d-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid rgba(120, 158, 198, 0.26);
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.flip3d-open-tag {
+    padding: 4px 12px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #56b5f7 0%, #1778c8 100%);
+    color: #ffffff;
+    font-weight: 700;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.flip3d-hud {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(8, 28, 56, 0.76);
+    border: 1px solid rgba(190, 228, 255, 0.45);
+    box-shadow: 0 10px 28px rgba(0, 10, 28, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    color: #eef7ff;
+    font-size: 12px;
+}
+
+.flip3d-nav-btn {
+    height: 26px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(180, 224, 255, 0.45);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-family: var(--win-font);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.flip3d-nav-btn:hover { background: rgba(255, 255, 255, 0.26); }
+.flip3d-hud-label { font-weight: 700; min-width: 170px; text-align: center; }
+
+@media (max-width: 640px) {
+    .glass-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .live-tray-flyout { right: 8px; }
+    .tray-show-desktop { display: none; }
+}
+
