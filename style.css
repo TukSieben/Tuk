@@ -3896,30 +3896,6 @@ a.tp-role-stat:hover { border-color: #9146ff; background: #201c2b; }
 .lk-submit-btn:hover:not(:disabled) { background: #34343c; color: #ffffff; }
 .lk-submit-btn:disabled { opacity: 0.55; cursor: wait; }
 
-.lk-quick-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 5px;
-    font-size: 11px;
-    color: #848494;
-}
-
-.lk-quick-chip {
-    padding: 2px 9px;
-    border-radius: 999px;
-    border: 1px solid #26262c;
-    background: #18181b;
-    color: #c8c8d4;
-    font-family: var(--win-font);
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.lk-quick-chip:hover { background: #26262c; border-color: #a688fa; color: #ffffff; }
-
 .lk-body {
     flex: 1;
     min-height: 0;

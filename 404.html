@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#104e8b">
     <link rel="icon" href="/tukL.png" type="image/png">
     <link rel="preload" href="/aero-bg.webp?v=2" as="image" type="image/webp">
-    <link rel="stylesheet" href="/style.css?v=241">
+    <link rel="stylesheet" href="/style.css?v=242">
     <script id="wpInitScript">(function(){try{var k=localStorage.getItem('tuk_win7_wallpaper_v1');var m={sky:["url('/aero-bg.webp?v=2')",'#2486cf'],sunset:["url('/aero-bg-sunset.webp')",'#b4784c'],night:["url('/aero-bg-night.webp')",'#07203d']};if(k&&m[k]){var r=document.documentElement.style;r.setProperty('--desktop-bg-image',m[k][0]);r.setProperty('--desktop-bg-color',m[k][1]);}}catch(e){}})();</script>
 </head>
 <body>
@@ -1136,14 +1136,6 @@
                     </div>
                     <button type="submit" class="lk-submit-btn" id="lkSubmitBtn">Search</button>
                 </form>
-                <div class="lk-quick-row" id="lkQuickRow">
-                    <span>Quick lookup:</span>
-                    <button type="button" class="lk-quick-chip" data-lk-user="tuk7">tuk7</button>
-                    <button type="button" class="lk-quick-chip" data-lk-user="plaqueboymax">plaqueboymax</button>
-                    <button type="button" class="lk-quick-chip" data-lk-user="amar">amar</button>
-                    <button type="button" class="lk-quick-chip" data-lk-user="letshe">letshe</button>
-                    <button type="button" class="lk-quick-chip" data-lk-user="xrohat">xrohat</button>
-                </div>
             </div>
             <div class="lk-body" id="lkBody">
                 <div class="lk-state-msg">Search any Twitch username to inspect all Subscriber, Founder, Moderator, and VIP roles.</div>
@@ -1748,7 +1740,6 @@
             const form = document.getElementById('lkSearchForm');
             const input = document.getElementById('lkInput');
             const submitBtn = document.getElementById('lkSubmitBtn');
-            const quickRow = document.getElementById('lkQuickRow');
             const body = document.getElementById('lkBody');
             if (!form || !input || !body) return;
 
@@ -2442,13 +2433,6 @@
                 e.preventDefault();
                 playAeroSound('click');
                 runLookup(input.value);
-            });
-
-            quickRow?.addEventListener('click', (e) => {
-                const chip = e.target.closest('[data-lk-user]');
-                if (!chip) return;
-                playAeroSound('click');
-                runLookup(chip.dataset.lkUser);
             });
 
             body.addEventListener('click', () => {
