@@ -340,13 +340,13 @@
                             </div>
 
                             <div class="streamers-grid" id="streamersGrid">
-                <a href="https://twitch.tv/plaqueboymax" target="_blank" rel="noopener noreferrer" class="streamer-card fade-up delay-1" data-followers="2881312" data-active-mod="true" data-partner="true">
+                <a href="https://twitch.tv/plaqueboymax" target="_blank" rel="noopener noreferrer" class="streamer-card fade-up delay-1" data-followers="2881326" data-active-mod="true" data-partner="true">
                     <div class="avatar-wrapper">
                         <img src="https://static-cdn.jtvnw.net/jtv_user_pictures/74babdb6-c8ab-46a9-b9ee-911409344a47-profile_image-300x300.png" alt="PlaqueBoyMax" class="streamer-avatar">
                     </div>
                     <div class="streamer-info">
                         <h3>PlaqueBoyMax <img src="https://static-cdn.jtvnw.net/badges/v1/d12a2e27-16f6-41d0-ab77-b780518f00a3/2" alt="Verified" class="verified-badge"></h3>
-                        <p class="followers"><span class="follower-num">2,881,312</span> <span class="follower-label">followers</span></p>
+                        <p class="followers"><span class="follower-num">2,881,326</span> <span class="follower-label">followers</span></p>
                     </div>
                     <div class="card-right">
                         <svg class="streamer-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
@@ -379,13 +379,13 @@
                     </div>
                 </a>
 
-                <a href="https://twitch.tv/funnymike" target="_blank" rel="noopener noreferrer" class="streamer-card fade-up delay-2" data-followers="1603715" data-active-mod="true" data-partner="true">
+                <a href="https://twitch.tv/funnymike" target="_blank" rel="noopener noreferrer" class="streamer-card fade-up delay-2" data-followers="1603714" data-active-mod="true" data-partner="true">
                     <div class="avatar-wrapper">
                         <img src="https://static-cdn.jtvnw.net/jtv_user_pictures/a14ac3ab-e622-41f5-ad66-b115e154b58f-profile_image-300x300.png" alt="funnymike" class="streamer-avatar">
                     </div>
                     <div class="streamer-info">
                         <h3>funnymike <img src="https://static-cdn.jtvnw.net/badges/v1/d12a2e27-16f6-41d0-ab77-b780518f00a3/2" alt="Verified" class="verified-badge"></h3>
-                        <p class="followers"><span class="follower-num">1,603,715</span> <span class="follower-label">followers</span></p>
+                        <p class="followers"><span class="follower-num">1,603,714</span> <span class="follower-label">followers</span></p>
                     </div>
                     <div class="card-right">
                         <svg class="streamer-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
@@ -444,13 +444,13 @@
                     </div>
                 </a>
 
-                <a href="https://twitch.tv/ilikehaskell" target="_blank" rel="noopener noreferrer" class="streamer-card fade-up delay-1" data-followers="459617" data-active-mod="true" data-partner="true">
+                <a href="https://twitch.tv/ilikehaskell" target="_blank" rel="noopener noreferrer" class="streamer-card fade-up delay-1" data-followers="459616" data-active-mod="true" data-partner="true">
                     <div class="avatar-wrapper">
                         <img src="https://static-cdn.jtvnw.net/jtv_user_pictures/47926a3e-8f58-48ea-8e3c-a81197906175-profile_image-300x300.png" alt="ilikehaskell" class="streamer-avatar">
                     </div>
                     <div class="streamer-info">
                         <h3>ilikehaskell <img src="https://static-cdn.jtvnw.net/badges/v1/d12a2e27-16f6-41d0-ab77-b780518f00a3/2" alt="Verified" class="verified-badge"></h3>
-                        <p class="followers"><span class="follower-num">459,617</span> <span class="follower-label">followers</span></p>
+                        <p class="followers"><span class="follower-num">459,616</span> <span class="follower-label">followers</span></p>
                     </div>
                     <div class="card-right">
                         <svg class="streamer-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
@@ -6357,7 +6357,22 @@
             const btn = document.getElementById('showDesktopBtn');
             if (!btn) return;
 
-            function exitShowDesktop() {
+            function exitShowDesktop(keepMainMinimized = false) {
+                if (keepMainMinimized && document.body.classList.contains('desktop-shown-mode')) {
+                    const win = getMainWindow();
+                    if (win) {
+                        win.classList.remove('is-maximized');
+                        win.classList.add('is-minimized');
+                        syncMainTaskbarState();
+                    }
+                    closeAllPreviewWindows(null);
+                    setChattyOpen(false);
+                    setPaintOpen(false);
+                    setSevenTvOpen(false);
+                    setLookupOpen(false);
+                    setWorkedWithOpen(false);
+                    closeAllGameWindows(null);
+                }
                 document.body.classList.remove('desktop-shown-mode', 'aero-peek-desktop');
                 btn.classList.remove('is-active');
             }
@@ -6385,11 +6400,11 @@
             document.addEventListener('click', (e) => {
                 if (!document.body.classList.contains('desktop-shown-mode')) return;
                 if (e.target.closest('.desktop-icon, .taskbar-tab, .start-item, .start-right-link, .taskbar-flip-btn')) {
-                    exitShowDesktop();
+                    exitShowDesktop(true);
                 }
             }, true);
 
-            window.__exitShowDesktop = exitShowDesktop;
+            window.__exitShowDesktop = (keepMainMinimized = true) => exitShowDesktop(keepMainMinimized);
         })();
 
         // =====================================================================
@@ -6546,14 +6561,14 @@
                     heading: 'Tuk | Moderator & Event Coordinator',
                     desc: 'Trusted by 150+ active creators across 12.2M+ followers. Highlights, Colors Cup event coordination, and direct contact.',
                     pills: ['150+ Channels', '12.2M+ Reach', 'Colors Cup', 'Available'], dark: false,
-                    open: () => { setChattyOpen(false); setPaintOpen(false); setSevenTvOpen(false); setLookupOpen(false); setWorkedWithOpen(false); closeAllPreviewWindows(null); navigateTo('/', true); restoreMainWindow(); }
+                    open: () => { setChattyOpen(false); setPaintOpen(false); setSevenTvOpen(false); setLookupOpen(false); setWorkedWithOpen(false); closeAllPreviewWindows(null); navigateTo('/', true); }
                 },
                 {
                     id: 'roles', title: 'Roles | Windows Explorer', icon: '', kicker: 'Active Channel Directory',
                     heading: '155 Active Moderated Channels',
                     desc: 'Live Twitch status, partner verification, follower counts, search, and instant live-only filtering across all active channels.',
                     pills: ['18 Twitch Partners', 'Active Only', 'Real-Time GQL'], dark: false,
-                    open: () => { setChattyOpen(false); setPaintOpen(false); setSevenTvOpen(false); setLookupOpen(false); setWorkedWithOpen(false); closeAllPreviewWindows(null); navigateTo('/roles', true); restoreMainWindow(); }
+                    open: () => { setChattyOpen(false); setPaintOpen(false); setSevenTvOpen(false); setLookupOpen(false); setWorkedWithOpen(false); closeAllPreviewWindows(null); navigateTo('/roles', true); }
                 },
                 {
                     id: 'workedwith', title: 'Worked With | Former Twitch Partners', icon: '', kicker: 'Past Partner Archive',
@@ -6911,9 +6926,13 @@
                         playAeroSound('close');
                     }
                 } else if (k === 'roles') {
-                    if (normalizeRoute(window.location.pathname) === '/roles') {
+                    const win = getMainWindow();
+                    if (win && !win.classList.contains('is-minimized') && normalizeRoute(window.location.pathname) === '/roles') {
+                        win.classList.remove('is-maximized');
+                        win.classList.add('is-minimized');
+                        syncMainTaskbarState();
                         playAeroSound('close');
-                        navigateTo('/', true);
+                        showAeroBalloon('Window closed', 'Click Roles in the taskbar to reopen.');
                     } else {
                         playAeroSound('close');
                     }
@@ -6922,6 +6941,7 @@
                     if (win && !win.classList.contains('is-minimized') && normalizeRoute(window.location.pathname) === '/') {
                         win.classList.remove('is-maximized');
                         win.classList.add('is-minimized');
+                        syncMainTaskbarState();
                         playAeroSound('close');
                         showAeroBalloon('Window closed', 'Click About Tuk in the taskbar to reopen.');
                     } else {
@@ -8038,9 +8058,18 @@
         }
 
         function getMainWindow() { return document.querySelector('#page-wrapper .aero-win'); }
+        function syncMainTaskbarState() {
+            const win = getMainWindow();
+            const isOpen = Boolean(win && !win.classList.contains('is-minimized'));
+            const curRoute = normalizeRoute(window.location.pathname);
+            document.querySelectorAll('.taskbar-apps a.taskbar-tab').forEach(tab => {
+                tab.classList.toggle('active', isOpen && normalizeRoute(tab.getAttribute('href') || '') === curRoute);
+            });
+        }
         function restoreMainWindow() {
             const win = getMainWindow();
             if (win) win.classList.remove('is-minimized');
+            syncMainTaskbarState();
         }
 
         // Smooth Titlebar Dragging (Desktop)
@@ -8471,8 +8500,8 @@
                 } else if (act === 'reset-icons') {
                     window.__resetDesktopIconLayout?.();
                 } else if (act === 'open-roles') {
+                    if (window.__exitShowDesktop) window.__exitShowDesktop(true);
                     navigateTo('/roles', true);
-                    restoreMainWindow();
                 } else if (act === 'open-workedwith') {
                     setWorkedWithOpen(true);
                 } else if (act === 'open-lookup') {
@@ -9938,6 +9967,7 @@
                 setTwitchPreviewOpen(false);
             } else if (act === 'close-twitch-go-roles') {
                 e.preventDefault();
+                e.stopPropagation();
                 setTwitchPreviewOpen(false);
                 navigateTo('/roles', true);
             } else if (act === 'copy-twitch-link') {
@@ -10188,23 +10218,20 @@
                 if (win) {
                     win.classList.remove('is-maximized');
                     win.classList.add('is-minimized');
+                    syncMainTaskbarState();
                     playAeroSound('close');
                     showAeroBalloon('Window minimized', 'Click About Tuk or Roles in the taskbar to reopen.');
                 }
             } else if (act === 'close-win') {
                 e.preventDefault();
                 const cur = normalizeRoute(window.location.pathname);
-                if (cur === '/roles') {
+                const win = getMainWindow();
+                if (win) {
+                    win.classList.remove('is-maximized');
+                    win.classList.add('is-minimized');
+                    syncMainTaskbarState();
                     playAeroSound('close');
-                    navigateTo('/', true);
-                } else {
-                    const win = getMainWindow();
-                    if (win) {
-                        win.classList.remove('is-maximized');
-                        win.classList.add('is-minimized');
-                        playAeroSound('close');
-                        showAeroBalloon('Window closed', 'Click About Tuk in the taskbar to reopen.');
-                    }
+                    showAeroBalloon('Window closed', cur === '/roles' ? 'Click Roles in the taskbar to reopen.' : 'Click About Tuk in the taskbar to reopen.');
                 }
             } else if (act === 'maximize-win') {
                 e.preventDefault();
@@ -10213,6 +10240,7 @@
                     win.classList.remove('is-minimized');
                     win.classList.toggle('is-maximized');
                     win.dataset.dragX = '0'; win.dataset.dragY = '0'; win.style.transform = '';
+                    syncMainTaskbarState();
                     playAeroSound('tab');
                 }
             }
@@ -10255,7 +10283,7 @@
         }
 
         /*WW_DATA_START*/
-        const WORKED_WITH_FALLBACK = [{"login": "amar", "displayName": "Amar", "followers": 1875304, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/a1f93c9d-7fb0-4af8-aba9-86f64f956d55-profile_image-300x300.png", "isPartner": true}, {"login": "marco_scm", "displayName": "marco_scm", "followers": 584034, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/e3670edc-cbb1-4ff2-bf2e-3593b44495f8-profile_image-300x300.png", "isPartner": true}, {"login": "reemknocks", "displayName": "reemknocks", "followers": 434982, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/c0bc29bf-12eb-49c9-85a0-422acb35ea3d-profile_image-300x300.png", "isPartner": true}, {"login": "yaboyyywill", "displayName": "yaboyyywill", "followers": 184898, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/58c15d49-5152-408e-99aa-6d85cfbff149-profile_image-300x300.png", "isPartner": true}, {"login": "corey2u", "displayName": "corey2u", "followers": 148600, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/77646afc-a034-4ee8-a4a0-9e9f08c66bf6-profile_image-300x300.png", "isPartner": true}, {"login": "melflacooo", "displayName": "MelFlacooo", "followers": 8330, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/b2c1bfc7-45ad-4a4e-90bf-90648b471586-profile_image-300x300.png", "isPartner": true}];
+        const WORKED_WITH_FALLBACK = [{"login": "amar", "displayName": "Amar", "followers": 1875304, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/a1f93c9d-7fb0-4af8-aba9-86f64f956d55-profile_image-300x300.png", "isPartner": true}, {"login": "marco_scm", "displayName": "marco_scm", "followers": 584036, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/e3670edc-cbb1-4ff2-bf2e-3593b44495f8-profile_image-300x300.png", "isPartner": true}, {"login": "reemknocks", "displayName": "reemknocks", "followers": 434990, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/c0bc29bf-12eb-49c9-85a0-422acb35ea3d-profile_image-300x300.png", "isPartner": true}, {"login": "yaboyyywill", "displayName": "yaboyyywill", "followers": 184897, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/58c15d49-5152-408e-99aa-6d85cfbff149-profile_image-300x300.png", "isPartner": true}, {"login": "corey2u", "displayName": "corey2u", "followers": 148600, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/77646afc-a034-4ee8-a4a0-9e9f08c66bf6-profile_image-300x300.png", "isPartner": true}, {"login": "melflacooo", "displayName": "MelFlacooo", "followers": 8331, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/b2c1bfc7-45ad-4a4e-90bf-90648b471586-profile_image-300x300.png", "isPartner": true}];
         /*WW_DATA_END*/
 
         async function fetchRolesTvSplit() {
@@ -11277,6 +11305,7 @@
         async function navigateTo(targetPath, pushState = true) {
             setStartMenuOpen(false);
             calendarFlyout?.classList.remove('open');
+            closeAllPreviewWindows(null);
             setChattyOpen(false);
             setPaintOpen(false);
             setSevenTvOpen(false);
@@ -11306,6 +11335,7 @@
                 window.scrollTo({ top: 0, behavior: 'instant' });
                 wrapper.innerHTML = pageData.content;
                 initPageFeatures(filterParam);
+                syncMainTaskbarState();
                 isNavigating = false;
             } catch (e) { window.location.href = targetPath; }
         }
