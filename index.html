@@ -21,7 +21,7 @@
     <link rel="icon" href="/tukL.png" type="image/png">
     <link rel="preload" href="/aero-bg.webp?v=2" as="image" type="image/webp">
     <link rel="preload" href="/logo.webp" as="image" type="image/webp">
-    <link rel="stylesheet" href="/style.css?v=240">
+    <link rel="stylesheet" href="/style.css?v=241">
     <script id="wpInitScript">(function(){try{var k=localStorage.getItem('tuk_win7_wallpaper_v1');var m={sky:["url('/aero-bg.webp?v=2')",'#2486cf'],sunset:["url('/aero-bg-sunset.webp')",'#b4784c'],night:["url('/aero-bg-night.webp')",'#07203d']};if(k&&m[k]){var r=document.documentElement.style;r.setProperty('--desktop-bg-image',m[k][0]);r.setProperty('--desktop-bg-color',m[k][1]);}}catch(e){}})();</script>
 </head>
 <body>
@@ -1368,15 +1368,18 @@
         </div>
     </div>
 
-    <!-- Windows 7 Aero Twitch User Lookup (Live Mod Inspector Tool) -->
-    <div class="aero-win floating-lookup-win" id="lookupWindow" role="dialog" aria-label="Twitch User Lookup">
+    <!-- Windows 7 Aero Twitch Role & User Lookup (Twitch247 4-Column Style) -->
+    <div class="aero-win floating-lookup-win" id="lookupWindow" role="dialog" aria-label="Twitch Role and User Lookup">
         <div class="aero-titlebar">
             <div class="aero-titlebar-left">
                 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="11" cy="11" r="7" fill="#ede9fe"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
-                <span class="aero-title-text">Twitch User Lookup | Mod Inspector</span>
+                <span class="aero-title-text">Twitch Role &amp; User Lookup</span>
             </div>
             <div class="aero-caption-btns">
-                <button type="button" class="win-cap-btn close-btn" data-action="close-lookup" title="Close" aria-label="Close Twitch User Lookup">
+                <button type="button" class="win-cap-btn" data-action="maximize-lookup" title="Maximize" aria-label="Maximize User Lookup">
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="1.8" width="7" height="6.4" rx="0.6"/></svg>
+                </button>
+                <button type="button" class="win-cap-btn close-btn" data-action="close-lookup" title="Close" aria-label="Close User Lookup">
                     <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="1.5" y1="1.5" x2="8.5" y2="8.5"/><line x1="8.5" y1="1.5" x2="1.5" y2="8.5"/></svg>
                 </button>
             </div>
@@ -1385,13 +1388,13 @@
             <div class="lk-search-head">
                 <form class="lk-search-form" id="lkSearchForm">
                     <div class="lk-input-box">
-                        <span class="lk-at-prefix">@</span>
-                        <input type="text" class="lk-input" id="lkInput" placeholder="Enter any Twitch username or URL (e.g. plaqueboymax, amar, tuk7)..." autocomplete="off" spellcheck="false" aria-label="Twitch username">
+                        <svg class="lk-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" class="lk-input" id="lkInput" placeholder="Search Twitch username..." autocomplete="off" spellcheck="false" aria-label="Twitch username">
                     </div>
-                    <button type="submit" class="lk-submit-btn" id="lkSubmitBtn">Lookup</button>
+                    <button type="submit" class="lk-submit-btn" id="lkSubmitBtn">Search</button>
                 </form>
                 <div class="lk-quick-row" id="lkQuickRow">
-                    <span>Try:</span>
+                    <span>Quick lookup:</span>
                     <button type="button" class="lk-quick-chip" data-lk-user="tuk7">tuk7</button>
                     <button type="button" class="lk-quick-chip" data-lk-user="plaqueboymax">plaqueboymax</button>
                     <button type="button" class="lk-quick-chip" data-lk-user="amar">amar</button>
@@ -1400,7 +1403,7 @@
                 </div>
             </div>
             <div class="lk-body" id="lkBody">
-                <div class="lk-state-msg">Enter any Twitch username above to inspect live account stats, chat settings, 7TV emotes, and Tuk's mod status.</div>
+                <div class="lk-state-msg">Search any Twitch username to inspect all Subscriber, Founder, Moderator, and VIP roles.</div>
             </div>
         </div>
     </div>
@@ -1996,7 +1999,7 @@
         }
 
         // =====================================================================
-        // TWITCH USER LOOKUP (Live Mod Inspector: IVR + Twitch GQL + 7TV + Tuk)
+        // TWITCH ROLE & USER LOOKUP (Twitch247 4-Column Style: roles.tv + IVR)
         // =====================================================================
         (function initTwitchUserLookup() {
             const form = document.getElementById('lkSearchForm');
@@ -2006,11 +2009,49 @@
             const body = document.getElementById('lkBody');
             if (!form || !input || !body) return;
 
-            const MOD_SWORD_URL = 'https://static-cdn.jtvnw.net/badges/v1/3267646d-33f0-4b17-b3df-f923a41db1d0/2';
-            const PARTNER_BADGE_URL = 'https://static-cdn.jtvnw.net/badges/v1/d12a2e27-16f6-41d0-ab77-b780518f00a3/2';
-            let tukModMap = null;
+            const FALLBACK_AVATAR = 'https://static-cdn.jtvnw.net/user-default-pictures-uv/cdd517fe-def4-11e9-948e-784f43822e80-profile_image-150x150.png';
+            const PARTNER_SVG = '<svg class="lk-ch-badge-svg" viewBox="0 0 24 24"><title>Partner</title><circle cx="12" cy="12" r="10" fill="#9146FF"/><path d="M10 16.5l-4-4 1.4-1.4 2.6 2.6 6.6-6.6 1.4 1.4-8 8z" fill="#FFFFFF"/></svg>';
+            const AFFILIATE_SVG = '<svg class="lk-ch-badge-svg" viewBox="0 0 24 24" fill="none" stroke="#4ebdbd" stroke-width="1.6"><title>Affiliate</title><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="2.4" fill="#ffffff" stroke="none"/><path d="M7.5 18c.8-2 2.5-3.5 4.5-3.5s3.7 1.5 4.5 3.5" fill="#ffffff" stroke="none"/></svg>';
+            const HERO_PARTNER_SVG = '<svg class="lk-partner-svg" viewBox="0 0 24 24"><title>Twitch Partner</title><circle cx="12" cy="12" r="10" fill="#9146FF"/><path d="M10 16.5l-4-4 1.4-1.4 2.6 2.6 6.6-6.6 1.4 1.4-8 8z" fill="#FFFFFF"/></svg>';
+            const HERO_AFFILIATE_SVG = '<svg class="lk-partner-svg" viewBox="0 0 24 24" fill="none" stroke="#4ebdbd" stroke-width="1.6"><title>Twitch Affiliate</title><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="2.4" fill="#ffffff" stroke="none"/><path d="M7.5 18c.8-2 2.5-3.5 4.5-3.5s3.7 1.5 4.5 3.5" fill="#ffffff" stroke="none"/></svg>';
+            const PEOPLE_SVG = '<svg width="11" height="11" fill="currentColor" viewBox="0 0 20 20"><path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"/></svg>';
+            const SHIELD_SVG = '<svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" clip-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001z M10 5 L11 6 L11 11 L12.5 11 L12.5 12 L11 12 L11 14 L11.5 14 L11.5 15 L8.5 15 L8.5 14 L9 14 L9 12 L7.5 12 L7.5 11 L9 11 L9 6 Z"/></svg>';
+            const HEART_SVG = '<svg width="17" height="17" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" clip-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"/></svg>';
+
+            const COL_ICONS = {
+                sub: '<svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>',
+                founder: '<svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>',
+                mod: '<svg width="15" height="15" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" clip-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001z M10 5 L11 6 L11 11 L12.5 11 L12.5 12 L11 12 L11 14 L11.5 14 L11.5 15 L8.5 15 L8.5 14 L9 14 L9 12 L7.5 12 L7.5 11 L9 11 L9 6 Z"/></svg>',
+                vip: '<svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 9l10 13L22 9l-10-7zm0 2.5l6.5 4.5H5.5L12 4.5zM12 20L4.5 10.5h15L12 20z"/></svg>'
+            };
+
+            const SORT_OPTIONS = [
+                { id: 'followers_desc', label: 'Followers (High to Low)' },
+                { id: 'followers_asc', label: 'Followers (Low to High)' },
+                { id: 'date_desc', label: 'Date (Newest)' },
+                { id: 'date_asc', label: 'Date (Oldest)' },
+                { id: 'name_asc', label: 'Name (A to Z)' }
+            ];
+
+            let globalBadgesCache = null;
+            const ivrChannelCache = new Map();
+
             let hasLoadedOnce = false;
-            let activeRequestId = 0;
+            let activeReqId = 0;
+            let currentState = {
+                profile: null,
+                socials: [],
+                sevenTvId: '',
+                direction: 'outgoing',
+                includeRevoked: false,
+                loadingRoles: false,
+                loadingRoster: false,
+                rosterLoadedFor: '',
+                outgoing: { sub: [], founder: [], mod: [], vip: [] },
+                incoming: { sub: [], founder: [], mod: [], vip: [] },
+                colSorts: { sub: 'followers_desc', founder: 'followers_desc', mod: 'followers_desc', vip: 'followers_desc' },
+                openSortKey: null
+            };
 
             function cleanLogin(raw) {
                 let s = String(raw || '').trim().toLowerCase();
@@ -2020,529 +2061,636 @@
                 return s;
             }
 
-            function formatAge(iso) {
-                if (!iso) return { age: 'Unknown', date: 'Unknown' };
-                const created = new Date(iso);
-                if (Number.isNaN(created.getTime())) return { age: 'Unknown', date: 'Unknown' };
-                const now = new Date();
-                let years = now.getFullYear() - created.getFullYear();
-                let months = now.getMonth() - created.getMonth();
-                let days = now.getDate() - created.getDate();
-                if (days < 0) { months -= 1; days += 30; }
-                if (months < 0) { years -= 1; months += 12; }
-                let ageStr = '';
-                if (years > 0) ageStr = `${years}y ${months}m`;
-                else if (months > 0) ageStr = `${months}m ${days}d`;
-                else ageStr = `${Math.max(0, days)}d`;
-                let dateStr = created.toISOString().slice(0, 10);
+            function fmtNum(n) { return Number(n || 0).toLocaleString('en-US'); }
+
+            function fmtRoleDate(dateStr) {
+                if (!dateStr) return 'Unknown';
+                const norm = String(dateStr).includes('T') ? String(dateStr) : (String(dateStr).replace(' ', 'T') + (String(dateStr).includes('Z') ? '' : 'Z'));
+                const d = new Date(norm);
+                if (Number.isNaN(d.getTime())) return 'Unknown';
                 try {
-                    dateStr = new Intl.DateTimeFormat(SYS_LOCALE, { month: 'short', day: 'numeric', year: 'numeric' }).format(created);
-                } catch (e) {}
-                return { age: ageStr, date: dateStr };
-            }
-
-            function formatUptime(iso) {
-                if (!iso) return 'Live';
-                const ms = Math.max(0, Date.now() - Date.parse(iso));
-                const mins = Math.floor(ms / 60000);
-                const h = Math.floor(mins / 60);
-                const m = mins % 60;
-                return h > 0 ? `${h}h ${m}m` : `${m}m`;
-            }
-
-            function pickLookup7tvUrl(id, host) {
-                const rawUrl = host?.url || `//cdn.7tv.app/emote/${id}`;
-                const base = rawUrl.startsWith('http') ? rawUrl : `https:${rawUrl}`;
-                const files = Array.isArray(host?.files) ? host.files.map(f => f.name) : [];
-                for (const fn of ['2x.webp', '1x.webp', '3x.webp', '4x.webp']) {
-                    if (files.includes(fn)) return `${base}/${fn}`;
+                    return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(d);
+                } catch (e) {
+                    return d.toISOString().slice(0, 10);
                 }
-                return `${base}/2x.webp`;
             }
 
-            async function ensureTukModMap() {
-                if (tukModMap) return tukModMap;
-                const map = new Map();
-                const parseCards = (root) => {
-                    root.querySelectorAll('.streamer-card[href*="twitch.tv/"]').forEach(a => {
-                        const href = a.getAttribute('href') || '';
-                        const lg = cleanLogin(href);
-                        if (lg) map.set(lg, a.dataset.activeMod !== 'false');
-                    });
-                };
-                if (document.getElementById('streamersGrid')) {
-                    parseCards(document);
-                } else {
-                    try {
-                        const html = (typeof pageCache !== 'undefined' && pageCache['/roles']?.content)
-                            ? pageCache['/roles'].content
-                            : await fetch('/roles/').then(r => r.ok ? r.text() : '');
-                        if (html) {
-                            const doc = new DOMParser().parseFromString(html, 'text/html');
-                            parseCards(doc);
-                        }
-                    } catch (e) {}
-                }
-                tukModMap = map;
-                return tukModMap;
-            }
-
-            async function fetchTwitchUser(login) {
+            async function getGlobalBadges() {
+                if (globalBadgesCache) return globalBadgesCache;
                 try {
-                    const res = await fetch(`https://api.ivr.fi/v2/twitch/user?login=${encodeURIComponent(login)}`);
+                    const res = await fetch('https://api.ivr.fi/v2/twitch/badges/global');
                     if (res.ok) {
-                        const arr = await res.json();
-                        if (Array.isArray(arr) && arr.length > 0) return arr[0];
-                        return null;
+                        const data = await res.json();
+                        if (Array.isArray(data)) { globalBadgesCache = data; return data; }
                     }
                 } catch (e) {}
-
-                // Fallback to Twitch GQL
-                try {
-                    const gqlRes = await fetch('https://gql.twitch.tv/gql', {
-                        method: 'POST',
-                        headers: { 'Client-ID': 'kimne78kx3ncx6brgo4mv6wki5h1ko', 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            query: 'query($login:String!){user(login:$login){id login displayName description createdAt profileImageURL(width:300) bannerImageURL chatColor roles{isPartner isAffiliate isStaff} followers{totalCount} lastBroadcast{title startedAt} stream{id title viewersCount createdAt game{displayName}}}}',
-                            variables: { login }
-                        })
-                    });
-                    if (!gqlRes.ok) return null;
-                    const d = await gqlRes.json();
-                    const u = d?.data?.user;
-                    if (!u) return null;
-                    return {
-                        id: u.id, login: u.login, displayName: u.displayName, bio: u.description,
-                        createdAt: u.createdAt, logo: u.profileImageURL, banner: u.bannerImageURL,
-                        chatColor: u.chatColor, roles: u.roles || {}, followers: u.followers?.totalCount || 0,
-                        banned: false, banReason: null, chatterCount: null, chatSettings: null,
-                        stream: u.stream, lastBroadcast: u.lastBroadcast, emotePrefix: null
-                    };
-                } catch (e) {
-                    return null;
-                }
+                return [];
             }
 
-            async function fetchUser7tvSet(twitchId) {
-                if (!twitchId) return null;
-                try {
-                    const res = await fetch('https://7tv.io/v3/gql', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            query: 'query($id:String!){userByConnection(platform:TWITCH,id:$id){id username connections{id platform emote_set_id} emote_sets{id name capacity emotes{id name data{animated host{url files{name}}}}}}}',
-                            variables: { id: String(twitchId) }
-                        })
-                    });
-                    if (!res.ok) return null;
-                    const json = await res.json();
-                    const u7 = json?.data?.userByConnection;
-                    if (!u7 || !u7.id) return null;
-                    const conn = (u7.connections || []).find(c => c.platform === 'TWITCH');
-                    const sets = u7.emote_sets || [];
-                    const active = sets.find(s => s.id === conn?.emote_set_id) || sets.find(s => (s.emotes || []).length > 0) || null;
-                    if (!active) return { userId: u7.id, setName: null, count: 0, capacity: 0, sample: [] };
-                    const ems = active.emotes || [];
-                    return {
-                        userId: u7.id,
-                        setName: active.name || 'Emote Set',
-                        count: ems.length,
-                        capacity: active.capacity || 1000,
-                        sample: ems.slice(0, 10).map(e => ({
-                            id: e.id || e.data?.id,
-                            name: e.name || 'emote',
-                            url: pickLookup7tvUrl(e.id || e.data?.id, e.data?.host)
-                        }))
-                    };
-                } catch (e) {
-                    return null;
+            async function fetchPaginatedRoles(baseUrl, maxPages = 4) {
+                let all = [];
+                let url = baseUrl;
+                for (let page = 0; page < maxPages; page++) {
+                    try {
+                        const res = await fetch(url, { headers: { Accept: 'application/json' } });
+                        if (!res.ok) break;
+                        const json = await res.json();
+                        if (Array.isArray(json.data)) all = all.concat(json.data);
+                        if (json.cursor && page + 1 < maxPages) {
+                            url = baseUrl + (baseUrl.includes('?') ? '&' : '?') + 'after=' + encodeURIComponent(json.cursor);
+                        } else {
+                            break;
+                        }
+                    } catch (e) {
+                        break;
+                    }
                 }
+                return all;
             }
 
-            function renderState(msg, isError = false) {
+            async function enrichMissingFollowers(list) {
+                if (!Array.isArray(list) || list.length === 0) return list;
+                const need = [];
+                for (const ch of list) {
+                    if (!ch || !ch.login) continue;
+                    const lg = ch.login.toLowerCase();
+                    const cached = ivrChannelCache.get(lg);
+                    if (cached) {
+                        if (!ch.followers && cached.followers) ch.followers = cached.followers;
+                        if (cached.avatar && (!ch.avatar || ch.avatar.includes('default'))) ch.avatar = cached.avatar;
+                        if (cached.isPartner !== undefined) ch.isPartner = cached.isPartner;
+                        if (cached.isAffiliate !== undefined) ch.isAffiliate = cached.isAffiliate;
+                    } else if (!ch.followers || ch.followers === 0) {
+                        if (!need.includes(lg)) need.push(lg);
+                    }
+                }
+                if (need.length === 0) return list;
+                const chunks = [];
+                for (let i = 0; i < Math.min(need.length, 120); i += 40) chunks.push(need.slice(i, i + 40));
+                await Promise.all(chunks.map(async (chunk) => {
+                    try {
+                        const res = await fetch(`https://api.ivr.fi/v2/twitch/user?login=${encodeURIComponent(chunk.join(','))}`);
+                        if (!res.ok) return;
+                        const arr = await res.json();
+                        if (!Array.isArray(arr)) return;
+                        arr.forEach(u => {
+                            if (!u?.login) return;
+                            const lg = u.login.toLowerCase();
+                            const rec = {
+                                followers: Number(u.followers || 0),
+                                avatar: u.logo || '',
+                                isPartner: Boolean(u.roles?.isPartner),
+                                isAffiliate: Boolean(u.roles?.isAffiliate)
+                            };
+                            ivrChannelCache.set(lg, rec);
+                            list.forEach(ch => {
+                                if (ch?.login?.toLowerCase() === lg) {
+                                    ch.followers = rec.followers;
+                                    if (rec.avatar && (!ch.avatar || ch.avatar.includes('default'))) ch.avatar = rec.avatar;
+                                    ch.isPartner = rec.isPartner;
+                                    ch.isAffiliate = rec.isAffiliate;
+                                }
+                            });
+                        });
+                    } catch (e) {}
+                }));
+                return list;
+            }
+
+            function sortChannels(list, sortId) {
+                return list.slice().sort((a, b) => {
+                    if (sortId === 'followers_asc') return (a.followers || 0) - (b.followers || 0);
+                    if (sortId === 'date_desc') return Date.parse((b.grantedAt || b.updatedAt || '').replace(' ', 'T')) - Date.parse((a.grantedAt || a.updatedAt || '').replace(' ', 'T'));
+                    if (sortId === 'date_asc') return Date.parse((a.grantedAt || a.updatedAt || '').replace(' ', 'T')) - Date.parse((b.grantedAt || b.updatedAt || '').replace(' ', 'T'));
+                    if (sortId === 'name_asc') return String(a.displayName || a.login || '').localeCompare(String(b.displayName || b.login || ''));
+                    return (b.followers || 0) - (a.followers || 0);
+                });
+            }
+
+            function renderStatusMessage(text, isError = false, showSpinner = false) {
                 body.innerHTML = '';
                 const div = document.createElement('div');
                 div.className = 'lk-state-msg' + (isError ? ' is-error' : '');
-                div.textContent = msg;
+                if (showSpinner) {
+                    const sp = document.createElement('div');
+                    sp.className = 'lk-spinner';
+                    div.appendChild(sp);
+                }
+                const span = document.createElement('span');
+                span.textContent = text;
+                div.appendChild(span);
                 body.appendChild(div);
             }
 
-            function renderUserResult(u, stv, modMap) {
+            function renderFullView() {
+                const p = currentState.profile;
+                if (!p) return;
                 body.innerHTML = '';
-                const login = (u.login || '').toLowerCase();
-                const displayName = u.displayName || u.login;
-                const isLive = Boolean(u.stream && u.stream.id);
-                const isBanned = Boolean(u.banned);
-                const ageInfo = formatAge(u.createdAt);
-                const roles = u.roles || {};
 
-                // Banner
-                const banner = document.createElement('div');
-                banner.className = 'lk-banner';
-                if (u.banner) banner.style.backgroundImage = `url("${u.banner}")`;
+                const lists = currentState.direction === 'outgoing' ? currentState.outgoing : currentState.incoming;
+                const filterVis = (arr) => currentState.includeRevoked ? arr : arr.filter(c => c.active !== false);
+                const visSub = filterVis(lists.sub);
+                const visFnd = filterVis(lists.founder);
+                const visMod = filterVis(lists.mod);
+                const visVip = filterVis(lists.vip);
 
-                const statusPill = document.createElement('span');
-                statusPill.className = 'lk-status-pill' + (isBanned ? ' is-banned' : (isLive ? ' is-live' : ''));
-                if (isBanned) {
-                    statusPill.textContent = `BANNED${u.banReason ? ` (${u.banReason})` : ''}`;
-                } else if (isLive) {
-                    statusPill.textContent = `LIVE \u00b7 ${Number(u.stream.viewersCount || 0).toLocaleString('en-US')} viewers`;
-                } else {
-                    statusPill.textContent = 'Offline';
+                const totalModChannels = visMod.length;
+                const totalModReach = visMod.reduce((acc, c) => acc + Number(c.followers || 0), 0);
+
+                // 1. Centered Twitch247 Profile Header
+                const profWrap = document.createElement('div');
+                profWrap.className = 'lk-profile-wrap';
+                const card = document.createElement('div');
+                card.className = 'lk-profile-card';
+
+                const avLink = document.createElement('a');
+                avLink.className = 'lk-hero-avatar-link';
+                avLink.href = `https://twitch.tv/${p.login}`;
+                avLink.target = '_blank';
+                avLink.rel = 'noopener noreferrer';
+                avLink.title = `Open ${p.displayName} on Twitch`;
+                const avImg = document.createElement('img');
+                avImg.className = 'lk-hero-avatar' + (p.isBanned ? ' is-banned' : (p.isLive ? ' is-live' : ''));
+                avImg.src = p.avatar || FALLBACK_AVATAR;
+                avImg.alt = p.displayName;
+                avLink.appendChild(avImg);
+                if (p.isLive) {
+                    const lb = document.createElement('span');
+                    lb.className = 'lk-hero-live-badge';
+                    lb.textContent = `LIVE \u00b7 ${fmtNum(p.liveViewers)}`;
+                    avLink.appendChild(lb);
                 }
-                banner.appendChild(statusPill);
+                card.appendChild(avLink);
 
-                const idPill = document.createElement('button');
-                idPill.type = 'button';
-                idPill.className = 'lk-id-pill';
-                idPill.textContent = `ID: ${u.id}`;
-                idPill.title = 'Click to copy Twitch User ID';
-                idPill.addEventListener('click', () => {
-                    navigator.clipboard.writeText(String(u.id)).then(() => {
+                const heroMain = document.createElement('div');
+                heroMain.className = 'lk-hero-main';
+
+                const heroLeft = document.createElement('div');
+                heroLeft.className = 'lk-hero-left';
+
+                const nameRow = document.createElement('div');
+                nameRow.className = 'lk-hero-name-row';
+                if (p.activeBadge) {
+                    const bImg = document.createElement('img');
+                    bImg.className = 'lk-hero-badge';
+                    bImg.src = p.activeBadge;
+                    bImg.alt = p.activeBadgeTitle || 'Badge';
+                    bImg.title = p.activeBadgeTitle || 'Global Badge';
+                    nameRow.appendChild(bImg);
+                }
+                const nameEl = document.createElement('span');
+                nameEl.className = 'lk-hero-name';
+                nameEl.textContent = /^[a-zA-Z0-9_]+$/.test(p.displayName || '') ? p.displayName : p.login;
+                if (p.chatColor) nameEl.style.color = p.chatColor;
+                nameRow.appendChild(nameEl);
+
+                if (p.isPartner) {
+                    const sp = document.createElement('span'); sp.innerHTML = HERO_PARTNER_SVG; nameRow.appendChild(sp.firstChild);
+                } else if (p.isAffiliate) {
+                    const sp = document.createElement('span'); sp.innerHTML = HERO_AFFILIATE_SVG; nameRow.appendChild(sp.firstChild);
+                }
+                if (p.isBanned) {
+                    const bp = document.createElement('span');
+                    bp.className = 'lk-banned-pill';
+                    bp.textContent = `BANNED${p.banReason ? ` (${p.banReason})` : ''}`;
+                    nameRow.appendChild(bp);
+                }
+                heroLeft.appendChild(nameRow);
+
+                const handleBtn = document.createElement('button');
+                handleBtn.type = 'button';
+                handleBtn.className = 'lk-handle-btn';
+                handleBtn.title = 'Copy Twitch handle';
+                handleBtn.innerHTML = `<span>@${p.login}</span><svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+                handleBtn.addEventListener('click', () => {
+                    navigator.clipboard.writeText(`@${p.login}`).then(() => {
                         playAeroSound('notify');
-                        showAeroBalloon('Copied User ID', `${displayName}: ${u.id}`);
+                        showAeroBalloon('Copied Handle', `@${p.login}`);
                     }).catch(() => {});
                 });
-                banner.appendChild(idPill);
-                body.appendChild(banner);
+                heroLeft.appendChild(handleBtn);
 
-                const content = document.createElement('div');
-                content.className = 'lk-content';
-
-                // Header Row
-                const hdr = document.createElement('div');
-                hdr.className = 'lk-header-row';
-                const av = document.createElement('img');
-                av.className = 'lk-avatar' + (isBanned ? ' is-banned' : (isLive ? ' is-live' : ''));
-                av.src = u.logo || '/tukL.png';
-                av.alt = displayName;
-                hdr.appendChild(av);
-
-                const tcol = document.createElement('div');
-                tcol.className = 'lk-title-col';
-                const nrow = document.createElement('div');
-                nrow.className = 'lk-name-row';
-
-                const dname = document.createElement('span');
-                dname.className = 'lk-display-name';
-                dname.textContent = displayName;
-                nrow.appendChild(dname);
-
-                if (roles.isPartner) {
-                    const pImg = document.createElement('img');
-                    pImg.src = PARTNER_BADGE_URL;
-                    pImg.alt = 'Partner';
-                    pImg.title = 'Twitch Partner';
-                    pImg.style.cssText = 'width:15px;height:15px;object-fit:contain;';
-                    nrow.appendChild(pImg);
-                    const pPill = document.createElement('span');
-                    pPill.className = 'lk-role-pill partner';
-                    pPill.textContent = 'Partner';
-                    nrow.appendChild(pPill);
-                } else if (roles.isAffiliate) {
-                    const aPill = document.createElement('span');
-                    aPill.className = 'lk-role-pill affiliate';
-                    aPill.textContent = 'Affiliate';
-                    nrow.appendChild(aPill);
-                }
-                if (roles.isStaff) {
-                    const sPill = document.createElement('span');
-                    sPill.className = 'lk-role-pill staff';
-                    sPill.textContent = 'Twitch Staff';
-                    nrow.appendChild(sPill);
-                }
-                if (u.verifiedBot) {
-                    const bPill = document.createElement('span');
-                    bPill.className = 'lk-role-pill bot';
-                    bPill.textContent = 'Verified Bot';
-                    nrow.appendChild(bPill);
-                }
-                tcol.appendChild(nrow);
-
-                const sub = document.createElement('div');
-                sub.className = 'lk-meta-sub';
-                const handleEl = document.createElement('span');
-                handleEl.className = 'lk-login';
-                handleEl.textContent = `@${login}`;
-                sub.appendChild(handleEl);
-
-                if (u.chatColor) {
-                    const sep = document.createElement('span');
-                    sep.textContent = '\u00b7';
-                    sub.appendChild(sep);
-                    const cChip = document.createElement('span');
-                    cChip.className = 'lk-color-chip';
-                    const dot = document.createElement('span');
-                    dot.className = 'lk-color-dot';
-                    dot.style.background = u.chatColor;
-                    cChip.appendChild(dot);
-                    cChip.appendChild(document.createTextNode(u.chatColor.toUpperCase()));
-                    sub.appendChild(cChip);
-                }
-                if (u.emotePrefix) {
-                    const sep2 = document.createElement('span');
-                    sep2.textContent = '\u00b7';
-                    sub.appendChild(sep2);
-                    const pref = document.createElement('span');
-                    pref.textContent = `Prefix: ${u.emotePrefix}`;
-                    sub.appendChild(pref);
-                }
-                tcol.appendChild(sub);
-                hdr.appendChild(tcol);
-                content.appendChild(hdr);
-
-                if (u.bio && u.bio.trim()) {
+                if (p.description) {
                     const bio = document.createElement('div');
-                    bio.className = 'lk-bio';
-                    bio.textContent = u.bio.trim();
-                    content.appendChild(bio);
+                    bio.className = 'lk-hero-bio';
+                    bio.textContent = p.description;
+                    heroLeft.appendChild(bio);
                 }
 
-                // Tuk Mod Status Banner
-                const modBanner = document.createElement('div');
-                const isSelf = login === 'tuk7';
-                const hasEntry = modMap?.has(login);
-                const isActiveMod = hasEntry && modMap.get(login) === true;
-                modBanner.className = 'lk-mod-banner' + (isSelf ? ' is-self' : (isActiveMod ? ' is-mod' : ''));
-
-                const modLeft = document.createElement('div');
-                modLeft.className = 'lk-mod-left';
-                if (isSelf) {
-                    const ic = document.createElement('img'); ic.src = '/tukL.png'; ic.alt = '';
-                    modLeft.appendChild(ic);
-                    modLeft.appendChild(document.createTextNode("Tuk's Official Channel (150+ Channels Moderated)"));
-                    modBanner.appendChild(modLeft);
-                } else if (isActiveMod) {
-                    const sw = document.createElement('img'); sw.src = MOD_SWORD_URL; sw.alt = 'Mod';
-                    modLeft.appendChild(sw);
-                    modLeft.appendChild(document.createTextNode('Tuk is an active Moderator in this channel'));
-                    modBanner.appendChild(modLeft);
-                } else if (hasEntry) {
-                    const sw = document.createElement('img'); sw.src = MOD_SWORD_URL; sw.alt = 'Mod'; sw.style.opacity = '0.55';
-                    modLeft.appendChild(sw);
-                    modLeft.appendChild(document.createTextNode('Tuk previously moderated this channel'));
-                    modBanner.appendChild(modLeft);
-                } else {
-                    modLeft.appendChild(document.createTextNode('Not currently moderated by Tuk'));
-                    modBanner.appendChild(modLeft);
-                    const cta = document.createElement('button');
-                    cta.type = 'button';
-                    cta.className = 'lk-mod-cta';
-                    cta.dataset.action = 'open-contact';
-                    cta.textContent = 'Need a Mod? Contact Tuk';
-                    modBanner.appendChild(cta);
-                }
-                content.appendChild(modBanner);
-
-                // Live Stream Card
-                if (isLive) {
-                    const liveCard = document.createElement('a');
-                    liveCard.className = 'lk-live-card';
-                    liveCard.href = `https://twitch.tv/${login}`;
-                    liveCard.target = '_blank';
-                    liveCard.rel = 'noopener noreferrer';
-
-                    const thumb = document.createElement('img');
-                    thumb.className = 'lk-live-thumb';
-                    thumb.src = `https://static-cdn.jtvnw.net/previews-ttv/live_user_${login}-440x248.jpg?t=${Math.floor(Date.now() / 60000)}`;
-                    thumb.alt = `${displayName} live stream`;
-                    liveCard.appendChild(thumb);
-
-                    const info = document.createElement('div');
-                    info.className = 'lk-live-info';
-                    const tag = document.createElement('span');
-                    tag.className = 'lk-live-tag';
-                    tag.textContent = `LIVE NOW \u00b7 ${formatUptime(u.stream.createdAt)} uptime`;
-                    const title = document.createElement('span');
-                    title.className = 'lk-live-title';
-                    title.textContent = u.stream.title || 'Live Broadcast';
-                    const meta = document.createElement('span');
-                    meta.className = 'lk-live-meta';
-                    const gameName = u.stream.game?.displayName || 'Just Chatting';
-                    meta.textContent = `${gameName} \u00b7 ${Number(u.stream.viewersCount || 0).toLocaleString('en-US')} viewers`;
-                    info.append(tag, title, meta);
-                    liveCard.appendChild(info);
-                    content.appendChild(liveCard);
-                }
-
-                // 4-Stat Mod Grid
-                const grid = document.createElement('div');
-                grid.className = 'lk-stats-grid';
-                const addStat = (lbl, val, subTxt) => {
-                    const box = document.createElement('div');
-                    box.className = 'lk-stat-box';
-                    const l = document.createElement('span'); l.className = 'lk-stat-lbl'; l.textContent = lbl;
-                    const v = document.createElement('span'); v.className = 'lk-stat-val'; v.textContent = val;
-                    const s = document.createElement('span'); s.className = 'lk-stat-sub'; s.textContent = subTxt;
-                    box.append(l, v, s);
-                    grid.appendChild(box);
-                };
-                addStat('Account Age', ageInfo.age, ageInfo.date);
-                addStat('Followers', Number(u.followers || 0).toLocaleString('en-US'), roles.isPartner ? 'Verified Partner' : (roles.isAffiliate ? 'Twitch Affiliate' : 'Twitch User'));
-                if (typeof u.chatterCount === 'number' && u.chatterCount > 0) {
-                    addStat('Live Chatters', u.chatterCount.toLocaleString('en-US'), isLive ? 'In chat right now' : 'Currently in chat');
-                } else if (isLive) {
-                    addStat('Live Viewers', Number(u.stream.viewersCount || 0).toLocaleString('en-US'), u.stream.game?.displayName || 'Live now');
-                } else if (u.lastBroadcast?.startedAt) {
-                    const lastDt = formatAge(u.lastBroadcast.startedAt);
-                    addStat('Last Stream', lastDt.date, `${lastDt.age} ago`);
-                } else {
-                    addStat('Account Status', isBanned ? 'Banned' : 'Active', isBanned ? (u.banReason || 'Suspended') : 'Good standing');
-                }
-                const stvCountStr = stv && stv.count > 0 ? String(stv.count) : 'None';
-                addStat('7TV Emotes', stvCountStr, stv?.setName ? `Set "${stv.setName}"` : 'No active set');
-                content.appendChild(grid);
-
-                // Chat Room Protections (Real Mod Intel from IVR chatSettings)
-                if (u.chatSettings) {
-                    const cs = u.chatSettings;
-                    const prots = [];
-                    if (typeof cs.followersOnlyDurationMinutes === 'number' && cs.followersOnlyDurationMinutes >= 0) {
-                        prots.push({ text: cs.followersOnlyDurationMinutes === 0 ? 'Followers-Only' : `Followers-Only (${cs.followersOnlyDurationMinutes}m)`, active: true });
+                if (currentState.socials.length > 0 || currentState.sevenTvId) {
+                    const sRow = document.createElement('div');
+                    sRow.className = 'lk-socials-row';
+                    currentState.socials.slice(0, 5).forEach(s => {
+                        const a = document.createElement('a');
+                        a.className = 'lk-social-link';
+                        a.href = s.url;
+                        a.target = '_blank';
+                        a.rel = 'noopener noreferrer';
+                        a.textContent = `${s.title || s.name} \u2197`;
+                        sRow.appendChild(a);
+                    });
+                    if (currentState.sevenTvId) {
+                        const a7 = document.createElement('a');
+                        a7.className = 'lk-social-link';
+                        a7.href = `https://7tv.app/users/${currentState.sevenTvId}`;
+                        a7.target = '_blank';
+                        a7.rel = 'noopener noreferrer';
+                        a7.style.color = '#38bdf8';
+                        a7.textContent = '7TV \u2197';
+                        sRow.appendChild(a7);
                     }
-                    if (cs.slowModeDurationSeconds) prots.push({ text: `Slow Mode (${cs.slowModeDurationSeconds}s)`, active: true });
-                    if (cs.isSubscribersOnlyModeEnabled) prots.push({ text: 'Sub-Only', active: true });
-                    if (cs.isEmoteOnlyModeEnabled) prots.push({ text: 'Emote-Only', active: true });
-                    if (cs.isUniqueChatModeEnabled) prots.push({ text: 'Unique Chat (R9K)', active: true });
-                    if (cs.requireVerifiedAccount) prots.push({ text: 'Verified Account Required', active: true });
-                    if (cs.blockLinks) prots.push({ text: 'Links Blocked', active: true });
-                    if (cs.chatDelayMs) prots.push({ text: `Mod Delay (${Math.round(cs.chatDelayMs / 1000)}s)`, active: false });
-                    if (prots.length === 0) prots.push({ text: 'Standard Open Chat', active: false });
-
-                    const lbl = document.createElement('div');
-                    lbl.className = 'lk-section-lbl';
-                    lbl.innerHTML = '<span>Chat Room Settings</span><span>Live Mod Intel</span>';
-                    content.appendChild(lbl);
-
-                    const wrap = document.createElement('div');
-                    wrap.className = 'lk-pills-wrap';
-                    prots.forEach(p => {
-                        const pill = document.createElement('span');
-                        pill.className = 'lk-prot-pill' + (p.active ? ' active' : '');
-                        pill.textContent = p.text;
-                        wrap.appendChild(pill);
-                    });
-                    content.appendChild(wrap);
+                    heroLeft.appendChild(sRow);
                 }
+                heroMain.appendChild(heroLeft);
 
-                // 7TV Emote Set Strip
-                const stvLbl = document.createElement('div');
-                stvLbl.className = 'lk-section-lbl';
-                const stvLeft = document.createElement('span');
-                stvLeft.textContent = stv?.setName ? `7TV Emote Set: ${stv.setName} (${stv.count} / ${stv.capacity})` : '7TV Emote Set';
-                stvLbl.appendChild(stvLeft);
-                if (stv?.userId) {
-                    const lnk = document.createElement('a');
-                    lnk.className = 'lk-section-link';
-                    lnk.href = `https://7tv.app/users/${stv.userId}`;
-                    lnk.target = '_blank';
-                    lnk.rel = 'noopener noreferrer';
-                    lnk.textContent = 'View on 7TV \u2197';
-                    stvLbl.appendChild(lnk);
-                }
-                content.appendChild(stvLbl);
+                // Hero Right Column (Followers, Created on, Blue Shield + Heart Stats)
+                const heroRight = document.createElement('div');
+                heroRight.className = 'lk-hero-right';
+                const topMeta = document.createElement('div');
+                topMeta.style.textAlign = 'right';
+                const follDiv = document.createElement('div');
+                follDiv.className = 'lk-hero-followers';
+                follDiv.innerHTML = `${fmtNum(p.followers)} <span>followers</span>`;
+                const crDiv = document.createElement('div');
+                crDiv.className = 'lk-hero-created';
+                crDiv.textContent = `Created on ${fmtRoleDate(p.createdAt)}`;
+                topMeta.append(follDiv, crDiv);
+                heroRight.appendChild(topMeta);
 
-                const stvStrip = document.createElement('div');
-                stvStrip.className = 'lk-7tv-strip';
-                if (stv && stv.sample && stv.sample.length > 0) {
-                    const emWrap = document.createElement('div');
-                    emWrap.className = 'lk-7tv-emotes';
-                    stv.sample.forEach(em => {
-                        const img = document.createElement('img');
-                        img.src = em.url;
-                        img.alt = em.name;
-                        img.title = em.name;
-                        img.loading = 'lazy';
-                        emWrap.appendChild(img);
-                    });
-                    stvStrip.appendChild(emWrap);
-                } else {
-                    const emp = document.createElement('span');
-                    emp.className = 'lk-7tv-empty';
-                    emp.textContent = 'No active 7TV emote set linked to this Twitch channel.';
-                    stvStrip.appendChild(emp);
-                }
-                content.appendChild(stvStrip);
+                const reachRow = document.createElement('div');
+                reachRow.className = 'lk-hero-reach';
+                const shItem = document.createElement('span');
+                shItem.className = 'lk-reach-item';
+                shItem.title = currentState.direction === 'outgoing' ? 'Total Moderated Channels' : 'Moderators in Channel';
+                shItem.innerHTML = `${SHIELD_SVG}<span>${fmtNum(totalModChannels)}</span>`;
+                const htItem = document.createElement('span');
+                htItem.className = 'lk-reach-item';
+                htItem.title = currentState.direction === 'outgoing' ? 'Total Moderated Followers Reach' : 'Combined Moderator Followers';
+                htItem.innerHTML = `${HEART_SVG}<span>${fmtNum(totalModReach)}</span>`;
+                reachRow.append(shItem, htItem);
+                heroRight.appendChild(reachRow);
 
-                // Action Buttons
-                const acts = document.createElement('div');
-                acts.className = 'lk-actions';
+                heroMain.appendChild(heroRight);
+                card.appendChild(heroMain);
+                profWrap.appendChild(card);
+                body.appendChild(profWrap);
 
-                const openTwitch = document.createElement('a');
-                openTwitch.className = 'tp-open-btn';
-                openTwitch.href = `https://twitch.tv/${login}`;
-                openTwitch.target = '_blank';
-                openTwitch.rel = 'noopener noreferrer';
-                openTwitch.innerHTML = `<span>Open twitch.tv/${login}</span><span>&nearr;</span>`;
+                // 2. Controls Bar: Mode Switcher + Include Revoked
+                const ctrlBar = document.createElement('div');
+                ctrlBar.className = 'lk-controls-bar';
 
-                const copyIdBtn = document.createElement('button');
-                copyIdBtn.type = 'button';
-                copyIdBtn.className = 'lk-btn-secondary';
-                copyIdBtn.textContent = 'Copy ID';
-                copyIdBtn.addEventListener('click', () => {
-                    navigator.clipboard.writeText(String(u.id)).then(() => {
-                        playAeroSound('notify');
-                        showAeroBalloon('Copied Twitch ID', `${displayName}: ${u.id}`);
-                        copyIdBtn.textContent = 'Copied!';
-                        setTimeout(() => { copyIdBtn.textContent = 'Copy ID'; }, 1500);
-                    }).catch(() => {});
+                const sw = document.createElement('div');
+                sw.className = 'lk-mode-switcher';
+                const outBtn = document.createElement('button');
+                outBtn.type = 'button';
+                outBtn.className = 'lk-mode-btn' + (currentState.direction === 'outgoing' ? ' is-active' : '');
+                outBtn.textContent = `Roles @${p.displayName} Holds`;
+                outBtn.addEventListener('click', () => {
+                    if (currentState.direction === 'outgoing') return;
+                    currentState.direction = 'outgoing';
+                    currentState.openSortKey = null;
+                    playAeroSound('tab');
+                    renderFullView();
                 });
 
-                const copySumBtn = document.createElement('button');
-                copySumBtn.type = 'button';
-                copySumBtn.className = 'lk-btn-secondary';
-                copySumBtn.textContent = 'Copy Audit';
-                copySumBtn.addEventListener('click', () => {
-                    const summary = [
-                        `${displayName} (@${login}, ID: ${u.id})`,
-                        `Age: ${ageInfo.age} (${ageInfo.date})`,
-                        `Followers: ${Number(u.followers || 0).toLocaleString('en-US')}`,
-                        isBanned ? `Status: BANNED (${u.banReason || 'Suspended'})` : (isLive ? `LIVE: ${u.stream.game?.displayName || 'Live'} (${Number(u.stream.viewersCount || 0).toLocaleString('en-US')} viewers)` : 'Offline'),
-                        `7TV: ${stv?.count || 0} emotes`,
-                        `Tuk Mod: ${isSelf ? 'Owner' : (isActiveMod ? 'Active' : (hasEntry ? 'Former' : 'No'))}`
-                    ].join(' | ');
-                    navigator.clipboard.writeText(summary).then(() => {
-                        playAeroSound('notify');
-                        showAeroBalloon('Copied Mod Audit', displayName);
-                        copySumBtn.textContent = 'Copied!';
-                        setTimeout(() => { copySumBtn.textContent = 'Copy Audit'; }, 1500);
-                    }).catch(() => {});
+                const inBtn = document.createElement('button');
+                inBtn.type = 'button';
+                inBtn.className = 'lk-mode-btn' + (currentState.direction === 'incoming' ? ' is-active' : '');
+                inBtn.textContent = `Staff & VIPs in @${p.displayName}'s Channel`;
+                inBtn.addEventListener('click', () => {
+                    playAeroSound('tab');
+                    switchToChannelRoster();
+                });
+                sw.append(outBtn, inBtn);
+                ctrlBar.appendChild(sw);
+
+                const revLbl = document.createElement('label');
+                revLbl.className = 'lk-revoked-toggle' + (currentState.includeRevoked ? ' is-checked' : '');
+                const revBox = document.createElement('span');
+                revBox.className = 'lk-revoked-box';
+                if (currentState.includeRevoked) {
+                    revBox.innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"/></svg>';
+                }
+                const revInput = document.createElement('input');
+                revInput.type = 'checkbox';
+                revInput.checked = currentState.includeRevoked;
+                revInput.style.display = 'none';
+                revInput.addEventListener('change', () => {
+                    currentState.includeRevoked = revInput.checked;
+                    playAeroSound('click');
+                    renderFullView();
+                });
+                revLbl.append(revBox, document.createTextNode('Include revoked'), revInput);
+                ctrlBar.appendChild(revLbl);
+                body.appendChild(ctrlBar);
+
+                // 3. 4-Column Scrollable Grid (Subscriber | Founder | Moderator | VIP)
+                const isBusy = currentState.direction === 'outgoing' ? currentState.loadingRoles : currentState.loadingRoster;
+                const allCols = [
+                    { key: 'sub', title: 'Subscriber', data: visSub },
+                    { key: 'founder', title: 'Founder', data: visFnd },
+                    { key: 'mod', title: 'Moderator', data: visMod },
+                    { key: 'vip', title: 'VIP', data: visVip }
+                ];
+                const activeCols = isBusy ? allCols : allCols.filter(c => c.data.length > 0);
+
+                if (!isBusy && activeCols.length === 0) {
+                    const empty = document.createElement('div');
+                    empty.className = 'lk-state-msg';
+                    empty.style.cssText = 'background:#131314;border:1px solid #1f1f23;border-radius:10px;padding:36px 20px;';
+                    empty.textContent = currentState.direction === 'outgoing'
+                        ? `No public roles found for @${p.login}.`
+                        : `No public channel staff or VIP roster found for @${p.login}.`;
+                    body.appendChild(empty);
+                    return;
+                }
+
+                const grid = document.createElement('div');
+                grid.className = 'lk-roles-grid' + (activeCols.length < 4 ? ` cols-${activeCols.length}` : '');
+
+                activeCols.forEach(col => {
+                    const colEl = document.createElement('div');
+                    colEl.className = 'lk-role-col';
+
+                    const head = document.createElement('div');
+                    head.className = 'lk-col-head';
+                    const title = document.createElement('div');
+                    title.className = 'lk-col-title';
+                    title.innerHTML = `<span class="lk-col-icon">${COL_ICONS[col.key]}</span><span>${col.title} (${col.data.length})</span>`;
+                    head.appendChild(title);
+
+                    const sortBtn = document.createElement('button');
+                    sortBtn.type = 'button';
+                    sortBtn.className = 'lk-sort-btn' + (currentState.openSortKey === col.key ? ' is-open' : '');
+                    sortBtn.title = `Sort ${col.title}`;
+                    sortBtn.innerHTML = '<svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>';
+                    sortBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        currentState.openSortKey = currentState.openSortKey === col.key ? null : col.key;
+                        playAeroSound('click');
+                        renderFullView();
+                    });
+                    head.appendChild(sortBtn);
+
+                    const menu = document.createElement('div');
+                    menu.className = 'lk-sort-menu' + (currentState.openSortKey === col.key ? ' is-open' : '');
+                    const curSort = currentState.colSorts[col.key] || 'followers_desc';
+                    SORT_OPTIONS.forEach(opt => {
+                        const ob = document.createElement('button');
+                        ob.type = 'button';
+                        ob.className = 'lk-sort-opt' + (curSort === opt.id ? ' is-active' : '');
+                        ob.innerHTML = `<span>${opt.label}</span>${curSort === opt.id ? '<span class="lk-sort-check">&#10003;</span>' : ''}`;
+                        ob.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            currentState.colSorts[col.key] = opt.id;
+                            currentState.openSortKey = null;
+                            playAeroSound('click');
+                            renderFullView();
+                        });
+                        menu.appendChild(ob);
+                    });
+                    head.appendChild(menu);
+                    colEl.appendChild(head);
+
+                    const listWrap = document.createElement('div');
+                    listWrap.className = 'lk-col-list';
+
+                    if (isBusy) {
+                        const spWrap = document.createElement('div');
+                        spWrap.className = 'lk-col-empty';
+                        spWrap.innerHTML = '<div class="lk-spinner"></div>';
+                        listWrap.appendChild(spWrap);
+                    } else if (col.data.length === 0) {
+                        const emp = document.createElement('div');
+                        emp.className = 'lk-col-empty';
+                        emp.textContent = 'No channels';
+                        listWrap.appendChild(emp);
+                    } else {
+                        const sorted = sortChannels(col.data, curSort).slice(0, 300);
+                        const frag = document.createDocumentFragment();
+                        sorted.forEach(ch => {
+                            const row = document.createElement('div');
+                            row.className = 'lk-ch-row' + (ch.active === false ? ' is-revoked' : '');
+
+                            const left = document.createElement('div');
+                            left.className = 'lk-ch-left';
+
+                            const av = document.createElement('img');
+                            av.className = 'lk-ch-avatar';
+                            av.src = ch.avatar || FALLBACK_AVATAR;
+                            av.alt = ch.displayName || ch.login;
+                            av.loading = 'lazy';
+                            av.decoding = 'async';
+                            left.appendChild(av);
+
+                            const info = document.createElement('div');
+                            info.className = 'lk-ch-info';
+
+                            const nrow = document.createElement('div');
+                            nrow.className = 'lk-ch-name-row';
+                            const nmBtn = document.createElement('button');
+                            nmBtn.type = 'button';
+                            nmBtn.className = 'lk-ch-name-btn';
+                            nmBtn.textContent = /^[a-zA-Z0-9_]+$/.test(ch.displayName || '') ? ch.displayName : ch.login;
+                            nmBtn.title = `Lookup @${ch.login}`;
+                            nmBtn.addEventListener('click', () => {
+                                playAeroSound('click');
+                                runLookup(ch.login);
+                            });
+                            nrow.appendChild(nmBtn);
+
+                            if (ch.isPartner) {
+                                const sp = document.createElement('span'); sp.innerHTML = PARTNER_SVG; nrow.appendChild(sp.firstChild);
+                            } else if (ch.isAffiliate) {
+                                const sp = document.createElement('span'); sp.innerHTML = AFFILIATE_SVG; nrow.appendChild(sp.firstChild);
+                            }
+                            info.appendChild(nrow);
+
+                            const fol = document.createElement('div');
+                            fol.className = 'lk-ch-foll';
+                            fol.innerHTML = `${PEOPLE_SVG}<span>${fmtNum(ch.followers)}</span>`;
+                            info.appendChild(fol);
+
+                            left.appendChild(info);
+                            row.appendChild(left);
+
+                            const dt = document.createElement('span');
+                            dt.className = 'lk-ch-date';
+                            dt.textContent = fmtRoleDate(ch.grantedAt || ch.updatedAt);
+                            row.appendChild(dt);
+
+                            frag.appendChild(row);
+                        });
+                        listWrap.appendChild(frag);
+                    }
+
+                    colEl.appendChild(listWrap);
+                    grid.appendChild(colEl);
                 });
 
-                acts.append(openTwitch, copyIdBtn, copySumBtn);
-                content.appendChild(acts);
-                body.appendChild(content);
+                body.appendChild(grid);
+            }
+
+            async function switchToChannelRoster() {
+                if (!currentState.profile) return;
+                currentState.direction = 'incoming';
+                currentState.openSortKey = null;
+                const lg = currentState.profile.login.toLowerCase();
+                if (currentState.rosterLoadedFor === lg) {
+                    renderFullView();
+                    return;
+                }
+                const reqId = activeReqId;
+                currentState.loadingRoster = true;
+                renderFullView();
+                const enc = encodeURIComponent(lg);
+                try {
+                    const [cSub, cFnd, cMod, cVip] = await Promise.all([
+                        fetchPaginatedRoles(`https://roles.tv/api/stats/channel/subscribers/login/${enc}?include_inactive=true`, 4),
+                        fetchPaginatedRoles(`https://roles.tv/api/stats/channel/founders/login/${enc}?include_inactive=true`, 3),
+                        fetchPaginatedRoles(`https://roles.tv/api/stats/channel/moderators/login/${enc}?include_inactive=true`, 6),
+                        fetchPaginatedRoles(`https://roles.tv/api/stats/channel/vips/login/${enc}?include_inactive=true`, 4)
+                    ]);
+                    await Promise.all([
+                        enrichMissingFollowers(cSub),
+                        enrichMissingFollowers(cFnd),
+                        enrichMissingFollowers(cMod),
+                        enrichMissingFollowers(cVip)
+                    ]);
+                    if (reqId !== activeReqId) return;
+                    currentState.incoming = { sub: cSub, founder: cFnd, mod: cMod, vip: cVip };
+                    currentState.rosterLoadedFor = lg;
+                } finally {
+                    if (reqId === activeReqId) {
+                        currentState.loadingRoster = false;
+                        renderFullView();
+                    }
+                }
             }
 
             async function runLookup(rawName) {
                 const login = cleanLogin(rawName);
                 input.value = login;
                 if (!login || !/^[a-z0-9][a-z0-9_]{0,24}$/.test(login)) {
-                    renderState('Enter a valid Twitch username (letters, numbers, underscores, max 25 characters).', true);
+                    renderStatusMessage('Enter a valid Twitch username (letters, numbers, underscores, max 25 characters).', true);
                     return;
                 }
 
-                const reqId = ++activeRequestId;
-                if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Checking...'; }
-                renderState(`Looking up @${login} across Twitch & 7TV...`);
+                const reqId = ++activeReqId;
+                const enc = encodeURIComponent(login);
+                if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '...'; }
+
+                currentState.profile = null;
+                currentState.socials = [];
+                currentState.sevenTvId = '';
+                currentState.direction = 'outgoing';
+                currentState.rosterLoadedFor = '';
+                currentState.loadingRoles = true;
+                currentState.loadingRoster = false;
+                currentState.openSortKey = null;
+                currentState.outgoing = { sub: [], founder: [], mod: [], vip: [] };
+                currentState.incoming = { sub: [], founder: [], mod: [], vip: [] };
+
+                renderStatusMessage(`Loading @${login}...`, false, true);
+
+                // Kick off paginated outgoing roles in parallel with profile!
+                const rolesPromise = Promise.all([
+                    fetchPaginatedRoles(`https://roles.tv/api/stats/user/subscribers/login/${enc}?include_inactive=true`, 4),
+                    fetchPaginatedRoles(`https://roles.tv/api/stats/user/founders/login/${enc}?include_inactive=true`, 3),
+                    fetchPaginatedRoles(`https://roles.tv/api/stats/user/moderators/login/${enc}?include_inactive=true`, 6),
+                    fetchPaginatedRoles(`https://roles.tv/api/stats/user/vips/login/${enc}?include_inactive=true`, 4)
+                ]);
 
                 try {
-                    const [userData, modMap] = await Promise.all([
-                        fetchTwitchUser(login),
-                        ensureTukModMap()
+                    const [ivrRes, roleUserRes, globalBadges, gqlRes] = await Promise.all([
+                        fetch(`https://api.ivr.fi/v2/twitch/user?login=${enc}`).then(r => r.ok ? r.json() : null).catch(() => null),
+                        fetch(`https://roles.tv/api/user/login/${enc}`, { headers: { Accept: 'application/json' } }).then(r => r.ok ? r.json() : null).catch(() => null),
+                        getGlobalBadges(),
+                        fetch('https://gql.twitch.tv/gql', {
+                            method: 'POST',
+                            headers: { 'Client-Id': 'kimne78kx3ncx6brgo4mv6wki5h1ko', 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                query: 'query($login:String!){user(login:$login){channel{socialMedias{id name title url}}}}',
+                                variables: { login }
+                            })
+                        }).then(r => r.ok ? r.json() : null).catch(() => null)
                     ]);
-                    if (reqId !== activeRequestId) return;
-                    if (!userData) {
-                        renderState(`Twitch user "@${login}" was not found.`, true);
+
+                    if (reqId !== activeReqId) return;
+                    const ivrUser = Array.isArray(ivrRes) && ivrRes.length > 0 ? ivrRes[0] : null;
+                    const rUser = roleUserRes?.data || null;
+
+                    if (!ivrUser && !rUser) {
+                        renderStatusMessage(`Twitch user "@${login}" was not found.`, true);
                         return;
                     }
-                    const stvData = await fetchUser7tvSet(userData.id);
-                    if (reqId !== activeRequestId) return;
-                    renderUserResult(userData, stvData, modMap);
+
+                    let activeBadge = '';
+                    let activeBadgeTitle = '';
+                    if (ivrUser?.badges?.length > 0 && globalBadges.length > 0) {
+                        const tb = ivrUser.badges[0];
+                        activeBadgeTitle = tb.title || '';
+                        const bSet = globalBadges.find(b => b.set_id === tb.setID);
+                        const ver = bSet?.versions?.find(v => v.id === tb.version);
+                        if (ver) activeBadge = ver.image_url_4x || ver.image_url_2x || ver.image_url_1x || '';
+                    }
+
+                    const twitchId = String(ivrUser?.id || rUser?.id || '');
+                    currentState.profile = {
+                        id: twitchId,
+                        login: (ivrUser?.login || rUser?.login || login).toLowerCase(),
+                        displayName: ivrUser?.displayName || rUser?.displayName || login,
+                        description: ivrUser?.bio || rUser?.description || '',
+                        avatar: ivrUser?.logo || rUser?.avatar || FALLBACK_AVATAR,
+                        followers: Number(ivrUser?.followers ?? rUser?.followers ?? 0),
+                        createdAt: ivrUser?.createdAt || rUser?.createdAt || '',
+                        isPartner: Boolean(ivrUser?.roles?.isPartner ?? rUser?.isPartner),
+                        isAffiliate: Boolean(ivrUser?.roles?.isAffiliate ?? rUser?.isAffiliate),
+                        chatColor: ivrUser?.chatColor || rUser?.chatColor || '',
+                        isBanned: Boolean(ivrUser?.banned ?? rUser?.isBanned),
+                        banReason: ivrUser?.banReason || '',
+                        isLive: Boolean(ivrUser?.stream?.id),
+                        liveViewers: Number(ivrUser?.stream?.viewersCount || 0),
+                        activeBadge,
+                        activeBadgeTitle
+                    };
+                    currentState.socials = gqlRes?.data?.user?.channel?.socialMedias || [];
+
+                    // Render profile header immediately with spinning columns while roles finish
+                    renderFullView();
+
+                    // Check 7TV ID via v3 GQL (HTTP 200 even if no 7TV)
+                    if (twitchId) {
+                        fetch('https://7tv.io/v3/gql', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                query: 'query($id:String!){userByConnection(platform:TWITCH,id:$id){id}}',
+                                variables: { id: twitchId }
+                            })
+                        }).then(r => r.ok ? r.json() : null).then(j => {
+                            const id7 = j?.data?.userByConnection?.id;
+                            if (id7 && reqId === activeReqId) {
+                                currentState.sevenTvId = id7;
+                                renderFullView();
+                            }
+                        }).catch(() => {});
+                    }
+
+                    const [oSub, oFnd, oMod, oVip] = await rolesPromise;
+                    await Promise.all([
+                        enrichMissingFollowers(oSub),
+                        enrichMissingFollowers(oFnd),
+                        enrichMissingFollowers(oMod),
+                        enrichMissingFollowers(oVip)
+                    ]);
+                    if (reqId !== activeReqId) return;
+                    currentState.outgoing = { sub: oSub, founder: oFnd, mod: oMod, vip: oVip };
                 } finally {
-                    if (reqId === activeRequestId && submitBtn) {
-                        submitBtn.disabled = false;
-                        submitBtn.textContent = 'Lookup';
+                    if (reqId === activeReqId) {
+                        currentState.loadingRoles = false;
+                        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Search'; }
+                        if (currentState.profile) renderFullView();
                     }
                 }
             }
@@ -2558,6 +2706,13 @@
                 if (!chip) return;
                 playAeroSound('click');
                 runLookup(chip.dataset.lkUser);
+            });
+
+            body.addEventListener('click', () => {
+                if (currentState.openSortKey) {
+                    currentState.openSortKey = null;
+                    renderFullView();
+                }
             });
 
             window.__initLookupFirstOpen = () => {
@@ -5237,6 +5392,15 @@
             } else if (act === 'close-lookup') {
                 e.preventDefault();
                 setLookupOpen(false);
+            } else if (act === 'maximize-lookup') {
+                e.preventDefault();
+                if (lookupWindow) {
+                    lookupWindow.classList.toggle('is-maximized');
+                    lookupWindow.dataset.dragX = '0';
+                    lookupWindow.dataset.dragY = '0';
+                    lookupWindow.style.transform = '';
+                    playAeroSound('tab');
+                }
             } else if (act === 'open-7tv') {
                 e.preventDefault();
                 setStartMenuOpen(false);
