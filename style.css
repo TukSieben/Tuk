@@ -177,10 +177,10 @@ body.is-desktop-selecting { user-select: none !important; -webkit-user-select: n
 
 .desktop-icon {
     position: absolute;
-    left: 14px;
+    left: 16px;
     top: 16px;
-    width: 78px;
-    padding: 7px 4px 6px;
+    width: 82px;
+    padding: 5px 4px 6px;
     border-radius: 3px;
     border: 1px solid transparent;
     background: transparent;
@@ -188,13 +188,14 @@ body.is-desktop-selecting { user-select: none !important; -webkit-user-select: n
     text-decoration: none;
     font-family: var(--win-font);
     font-size: 11.5px;
-    line-height: 1.22;
+    font-weight: 400;
+    line-height: 1.24;
     text-align: center;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.88);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.96), 0 0 4px rgba(0, 0, 0, 0.78);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     cursor: pointer;
     pointer-events: auto;
     user-select: none;
@@ -210,15 +211,15 @@ body.is-desktop-selecting { user-select: none !important; -webkit-user-select: n
 .desktop-icon:nth-child(6) { top: 446px; }
 
 .desktop-icon:hover {
-    background: linear-gradient(180deg, rgba(226, 244, 255, 0.38) 0%, rgba(162, 214, 255, 0.25) 100%);
-    border-color: rgba(255, 255, 255, 0.74);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+    background: linear-gradient(180deg, rgba(235, 246, 255, 0.34) 0%, rgba(168, 218, 255, 0.22) 50%, rgba(132, 198, 252, 0.28) 100%);
+    border-color: rgba(214, 240, 255, 0.78);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 4px rgba(0, 20, 48, 0.25);
 }
 
 .desktop-icon.is-selected {
-    background: linear-gradient(180deg, rgba(162, 218, 255, 0.54) 0%, rgba(68, 164, 248, 0.42) 100%);
-    border-color: rgba(186, 232, 255, 0.96);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90), 0 0 0 1px rgba(18, 108, 198, 0.45);
+    background: linear-gradient(180deg, rgba(186, 228, 255, 0.56) 0%, rgba(92, 178, 250, 0.42) 52%, rgba(62, 156, 244, 0.52) 100%);
+    border-color: rgba(196, 236, 255, 0.96);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 0 0 1px rgba(18, 108, 198, 0.48);
 }
 
 .desktop-icon.is-dragging {
@@ -242,46 +243,91 @@ body.is-desktop-selecting { user-select: none !important; -webkit-user-select: n
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24);
 }
 
+/* Authentic Freeform Windows 7 Aero Desktop Icons (No Fake Square Boxes) */
 .desktop-icon-art {
     position: relative;
-    width: 42px;
-    height: 42px;
-    border-radius: 8px;
+    width: 48px;
+    height: 48px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgba(255, 255, 255, 0.85);
-    box-shadow: 0 4px 10px rgba(0, 18, 46, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.92);
-    overflow: hidden;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+    filter: drop-shadow(0 3px 4px rgba(0, 14, 34, 0.52));
+    transition: transform 0.12s ease, filter 0.12s ease;
 }
 
-.desktop-icon-art::before {
-    content: '';
+.desktop-icon:hover .desktop-icon-art {
+    filter: drop-shadow(0 4px 6px rgba(0, 18, 44, 0.62)) brightness(1.05);
+}
+
+.desktop-icon-art > svg.w7-ico-svg {
+    width: 48px;
+    height: 48px;
+    display: block;
+    overflow: visible;
+}
+
+.desktop-icon-art img.w7-ico-img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    display: block;
+}
+
+.icon-about img.w7-ico-img {
+    width: 46px;
+    height: 46px;
+}
+
+.icon-chatty img.w7-ico-img {
+    width: 42px;
+    height: 42px;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+}
+
+.icon-7tv img.w7-ico-img {
+    width: 44px;
+    height: 44px;
+    filter: drop-shadow(0 0 1.5px rgba(6, 20, 42, 0.95)) drop-shadow(0 2px 3px rgba(4, 16, 36, 0.65));
+}
+
+.icon-roles,
+.icon-workedwith,
+.icon-minigames,
+.icon-twitch,
+.icon-discord,
+.icon-x,
+.icon-paint,
+.icon-lookup {
+    background: transparent;
+}
+
+/* Classic Windows 7 Desktop Shortcut Overlay Arrow (Bottom-Left) */
+.win7-shortcut-arrow {
     position: absolute;
-    top: 1px;
-    left: 2px;
-    right: 2px;
-    height: 46%;
-    border-radius: 6px 6px 3px 3px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.05) 100%);
+    left: 1px;
+    bottom: 1px;
+    width: 13px;
+    height: 13px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #ffffff 0%, #e4edf7 100%);
+    border: 1px solid #6b84a0;
+    box-shadow: 0 1px 2px rgba(0, 12, 32, 0.52), inset 0 1px 0 #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     pointer-events: none;
+    z-index: 3;
 }
 
-.desktop-icon-art > * { position: relative; z-index: 1; }
-.desktop-icon-art img { width: 28px; height: 28px; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35)); }
-
-.icon-about { background: linear-gradient(180deg, #8eeeff 0%, #27b9f2 50%, #0d94d4 52%, #47cff8 100%); }
-.icon-roles { background: linear-gradient(180deg, #ffe994 0%, #f5ba2e 50%, #d4920f 52%, #f7cb52 100%); color: #5c3700; }
-.icon-chatty { background: linear-gradient(180deg, #9cf6a6 0%, #37c759 50%, #1da840 52%, #5be078 100%); }
-.icon-twitch { background: linear-gradient(180deg, #be94ff 0%, #8b54f7 50%, #6f35e2 52%, #9a69fc 100%); color: #ffffff; }
-.icon-discord { background: linear-gradient(180deg, #99abff 0%, #6577f2 50%, #4e5fe2 52%, #7d8ef8 100%); color: #ffffff; }
-.icon-x { background: linear-gradient(180deg, #5c6674 0%, #262b33 50%, #101318 52%, #2c333d 100%); color: #ffffff; }
-.icon-paint { background: linear-gradient(180deg, #a7e8ff 0%, #3ab7f0 50%, #1789d4 52%, #47c5f8 100%); color: #ffffff; }
-.icon-7tv { background: linear-gradient(180deg, #32445c 0%, #172334 50%, #0d1624 52%, #1d2d44 100%); color: #ffffff; }
-.icon-7tv img { width: 26px; height: 26px; object-fit: contain; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55)); }
-.icon-lookup { background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 50%, #5b21b6 52%, #8b5cf6 100%); color: #ffffff; }
-.icon-workedwith { background: linear-gradient(180deg, #d8b4fe 0%, #9333ea 50%, #6b21a8 52%, #a855f7 100%); color: #fef3c7; }
-.icon-minigames { background: linear-gradient(180deg, #6ee7b7 0%, #10b981 50%, #047857 52%, #34d399 100%); color: #ecfdf5; }
+.win7-shortcut-arrow svg {
+    width: 9px;
+    height: 9px;
+    display: block;
+}
 
 .desktop-icons.is-refreshing .desktop-icon {
     animation: win7DesktopRefresh 0.22s ease;
@@ -295,16 +341,18 @@ body.is-desktop-selecting { user-select: none !important; -webkit-user-select: n
 
 .desktop-icon-badge {
     position: absolute;
-    right: 1px;
-    bottom: 1px;
-    font-size: 9.5px;
+    right: -2px;
+    bottom: 0;
+    font-size: 9px;
     font-weight: 700;
-    padding: 0 4px;
+    padding: 1px 4px;
     border-radius: 3px;
-    background: #0b223a;
+    background: linear-gradient(180deg, rgba(18, 46, 78, 0.92) 0%, rgba(8, 24, 46, 0.95) 100%);
     color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.85);
-    line-height: 1.25;
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    line-height: 1.2;
+    z-index: 3;
 }
 
 /* ==========================================================================
