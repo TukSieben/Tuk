@@ -77,6 +77,36 @@ def fetch_twitch_gql_details(logins):
     return results
 
 
+def sync_shared_page_data(html, active_count, active_millions, ww_partners, ww_millions):
+    ww_json = json.dumps(
+        [
+            {
+                "login": p["login"].lower(),
+                "displayName": p["displayName"],
+                "followers": p["followers"],
+                "avatar": p["avatar"],
+                "isPartner": True,
+            }
+            for p in ww_partners
+        ],
+        ensure_ascii=True,
+    )
+    ww_block = f"/*WW_DATA_START*/\n        const WORKED_WITH_FALLBACK = {ww_json};\n        /*WW_DATA_END*/"
+    html = re.sub(
+        r"/\*WW_DATA_START\*/.*?/\*WW_DATA_END\*/",
+        lambda _: ww_block,
+        html,
+        flags=re.S,
+    )
+    html = re.sub(r'id="desktopRolesBadge">\d+<', f'id="desktopRolesBadge">{active_count}<', html)
+    html = re.sub(r'id="desktopWorkedWithBadge">\d+<', f'id="desktopWorkedWithBadge">{len(ww_partners)}<', html)
+    html = re.sub(r'id="wwPartnerCountPill">[^<]+<', f'id="wwPartnerCountPill">{len(ww_partners)} {"Partner" if len(ww_partners) == 1 else "Partners"}<', html)
+    html = re.sub(r'id="wwReachPill">[^<]+<', f'id="wwReachPill">{ww_millions} Followers<', html)
+    html = re.sub(r'id="wwStatusLeft">[^<]+<', f'id="wwStatusLeft">{len(ww_partners)} former Twitch Partners<', html)
+    html = re.sub(r'id="xpReachStat">[^<]+<', f'id="xpReachStat">{active_millions}<', html)
+    return html
+
+
 def main():
     print("Fetching moderator roles from roles.tv...")
     raw_mods = fetch_roles_tv_mods()
@@ -89,7 +119,9 @@ def main():
     print(f"Fetching live Twitch GQL details for {len(logins)} channels...")
     gql_map = fetch_twitch_gql_details(logins)
 
-    streamers = []
+    active_streamers = []
+    worked_with_partners = []
+
     for m in candidates:
         login = m["login"].lower()
         is_active = bool(m.get("active"))
@@ -97,46 +129,54 @@ def main():
         if not g:
             continue
         is_partner = bool((g.get("roles") or {}).get("isPartner"))
-        if not is_active and not is_partner:
-            continue
         followers = (g.get("followers") or {}).get("totalCount")
         if followers is None:
             followers = m.get("followers") or 0
         avatar = g.get("profileImageURL") or (m.get("avatar") or "").replace("150x150.png", "300x300.png")
         display_name = g.get("displayName") or m.get("displayName") or g["login"]
-        streamers.append(
-            {
-                "login": g["login"],
-                "displayName": display_name,
-                "followers": followers,
-                "avatar": avatar,
-                "isPartner": is_partner,
-                "active": is_active,
-            }
-        )
+        row = {
+            "login": g["login"],
+            "displayName": display_name,
+            "followers": followers,
+            "avatar": avatar,
+            "isPartner": is_partner,
+            "active": is_active,
+        }
+        if is_active:
+            active_streamers.append(row)
+        elif is_partner:
+            worked_with_partners.append(row)
 
-    streamers.sort(key=lambda x: x["followers"], reverse=True)
-    total_followers = sum(s["followers"] for s in streamers)
-    millions_str = f"{total_followers / 1_000_000:.1f}M+"
-    partner_count = sum(1 for s in streamers if s["isPartner"])
+    active_streamers.sort(key=lambda x: x["followers"], reverse=True)
+    worked_with_partners.sort(key=lambda x: x["followers"], reverse=True)
+
+    total_active_followers = sum(s["followers"] for s in active_streamers)
+    active_millions = f"{total_active_followers / 1_000_000:.1f}M+"
+    active_partner_count = sum(1 for s in active_streamers if s["isPartner"])
+
+    total_ww_followers = sum(s["followers"] for s in worked_with_partners)
+    ww_millions = (
+        f"{total_ww_followers / 1_000_000:.1f}M+"
+        if total_ww_followers >= 1_000_000
+        else f"{total_ww_followers:,}"
+    )
 
     badge_html = f' <img src="{VERIFIED_BADGE_URL}" alt="Verified" class="verified-badge">'
 
     cards = []
-    for i, s in enumerate(streamers):
+    for i, s in enumerate(active_streamers):
         delay = (i % 2) + 1
         login_esc = escape(s["login"], quote=True)
         name_esc = escape(s["displayName"], quote=True)
         avatar_esc = escape(s["avatar"], quote=True)
         badge = badge_html if s["isPartner"] else ""
         lazy_attr = ' loading="lazy"' if i >= 12 else ""
-        active_str = "true" if s["active"] else "false"
         partner_str = "true" if s["isPartner"] else "false"
 
         card = (
             f'                <a href="https://twitch.tv/{login_esc}" target="_blank" rel="noopener noreferrer" '
             f'class="streamer-card fade-up delay-{delay}" data-followers="{s["followers"]}" '
-            f'data-active-mod="{active_str}" data-partner="{partner_str}">\n'
+            f'data-active-mod="true" data-partner="{partner_str}">\n'
             f'                    <div class="avatar-wrapper">\n'
             f'                        <img src="{avatar_esc}" alt="{name_esc}" class="streamer-avatar"{lazy_attr}>\n'
             f'                    </div>\n'
@@ -156,7 +196,7 @@ def main():
 
     grid_html = "\n\n".join(cards)
 
-    # 1. Update roles/index.html
+    # 1. Update roles/index.html (ACTIVE MODS ONLY)
     with open("roles/index.html", "r", encoding="utf-8") as f:
         roles_html = f.read()
 
@@ -176,25 +216,38 @@ def main():
         + roles_html[closing_div_idx:]
     )
 
-    roles_html = re.sub(r'id="allTabCount">\d+<', f'id="allTabCount">{len(streamers)}<', roles_html)
-    roles_html = re.sub(r'id="partnersTabCount">\d+<', f'id="partnersTabCount">{partner_count}<', roles_html)
-    roles_html = re.sub(r'id="totalTwitchFollowers">[^<]+<', f'id="totalTwitchFollowers">{millions_str}<', roles_html)
+    roles_html = re.sub(r'id="allTabCount">\d+<', f'id="allTabCount">{len(active_streamers)}<', roles_html)
+    roles_html = re.sub(r'id="partnersTabCount">\d+<', f'id="partnersTabCount">{active_partner_count}<', roles_html)
+    roles_html = re.sub(r'id="totalTwitchFollowers">[^<]+<', f'id="totalTwitchFollowers">{active_millions}<', roles_html)
+    roles_html = re.sub(r'id="statusItemsShown">[^<]+<', f'id="statusItemsShown">{len(active_streamers)} items<', roles_html)
+    roles_html = re.sub(
+        r'id="statusExtraSummary">[^<]+<',
+        f'id="statusExtraSummary">{active_partner_count} Partners &middot; {active_millions} Followers<',
+        roles_html,
+    )
+    roles_html = re.sub(r'id="rolesWorkedWithCount">\d+<', f'id="rolesWorkedWithCount">{len(worked_with_partners)}<', roles_html)
+    roles_html = sync_shared_page_data(roles_html, len(active_streamers), active_millions, worked_with_partners, ww_millions)
 
     with open("roles/index.html", "w", encoding="utf-8") as f:
         f.write(roles_html)
 
-    # 2. Update top 5 featured creator chips + stats on index.html
-    top5 = streamers[:5]
+    # 2. Update top 5 active featured creator chips + stats on index.html
+    top5 = active_streamers[:5]
     chips = []
     for s in top5:
         login_esc = escape(s["login"].lower(), quote=True)
         name_esc = escape(s["displayName"], quote=True)
         avatar_esc = escape(s["avatar"], quote=True)
+        verified_line = (
+            f'                                <img src="{VERIFIED_BADGE_URL}" alt="Verified" class="creator-chip-verified">\n'
+            if s["isPartner"]
+            else ""
+        )
         chips.append(
             f'                        <a href="https://twitch.tv/{login_esc}" target="_blank" rel="noopener noreferrer" class="creator-chip" data-twitch-login="{login_esc}">\n'
             f'                            <div class="creator-chip-avatar-wrap">\n'
             f'                                <img src="{avatar_esc}" alt="{name_esc}" class="creator-chip-avatar">\n'
-            f'                                <img src="{VERIFIED_BADGE_URL}" alt="Verified" class="creator-chip-verified">\n'
+            f'{verified_line}'
             f'                                <span class="creator-chip-live-tag">LIVE</span>\n'
             f'                            </div>\n'
             f'                            <span class="creator-chip-name">{name_esc}</span>\n'
@@ -209,16 +262,26 @@ def main():
     if not featured_pattern.search(index_html):
         raise RuntimeError("Could not locate featuredCreatorsGrid in index.html")
     index_html = featured_pattern.sub(rf'\1\n{chips_html}\n                                \3', index_html)
-    index_html = re.sub(r'id="homeTotalFollowers">[^<]+<', f'id="homeTotalFollowers">{millions_str}<', index_html)
-    index_html = re.sub(r'id="homeTotalChannelsLink">[^<]+<', f'id="homeTotalChannelsLink">View all {len(streamers)} &rarr;<', index_html)
-    index_html = re.sub(r'id="desktopRolesBadge">\d+<', f'id="desktopRolesBadge">{len(streamers)}<', index_html)
+    index_html = re.sub(r'id="homeTotalFollowers">[^<]+<', f'id="homeTotalFollowers">{active_millions}<', index_html)
+    index_html = re.sub(r'id="homeTotalChannelsLink">[^<]+<', f'id="homeTotalChannelsLink">View all {len(active_streamers)} &rarr;<', index_html)
+    index_html = re.sub(r'id="sidebarRolesCount">\d+<', f'id="sidebarRolesCount">{len(active_streamers)}<', index_html)
+    index_html = re.sub(r'id="sidebarWorkedWithCount">\d+<', f'id="sidebarWorkedWithCount">{len(worked_with_partners)}<', index_html)
+    index_html = sync_shared_page_data(index_html, len(active_streamers), active_millions, worked_with_partners, ww_millions)
 
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(index_html)
 
+    # 3. Keep 404.html script & desktop badges in exact sync
+    with open("404.html", "r", encoding="utf-8") as f:
+        err_html = f.read()
+    err_html = sync_shared_page_data(err_html, len(active_streamers), active_millions, worked_with_partners, ww_millions)
+    with open("404.html", "w", encoding="utf-8") as f:
+        f.write(err_html)
+
     print(
-        f"Updated roles/index.html ({len(streamers)} channels, {partner_count} partners, {millions_str} followers) "
-        f"and index.html (top 5: {', '.join(s['displayName'] for s in top5)})."
+        f"Updated roles/index.html ({len(active_streamers)} active channels, {active_partner_count} partners, {active_millions} followers), "
+        f"Worked With ({len(worked_with_partners)} former Twitch Partners: {', '.join(p['displayName'] for p in worked_with_partners)}), "
+        f"and index.html (top 5 active: {', '.join(s['displayName'] for s in top5)})."
     )
 
 
