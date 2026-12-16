@@ -2497,7 +2497,7 @@ a.tp-role-stat:hover { border-color: #9146ff; background: #201c2b; }
 
 .xp-actions {
     display: grid;
-    grid-template-columns: 1fr auto auto;
+    grid-template-columns: 1fr auto;
     gap: 8px;
     margin-top: 15px;
 }
