@@ -5833,7 +5833,7 @@ a.tp-role-stat:hover { border-color: #9146ff; background: #201c2b; }
 }
 
 /* ==========================================================================
-   Windows 7 Aero "Worked With" Folder App (Former Twitch Partners)
+   Authentic Windows 7 Explorer Folder Chrome ("Worked With" & "Minigames")
    ========================================================================== */
 .taskbar-tab.workedwith-tab-hidden { display: none; }
 
@@ -5842,7 +5842,8 @@ a.tp-role-stat:hover { border-color: #9146ff; background: #201c2b; }
     top: 50%;
     left: 50%;
     transform: translate(-50%, -51%);
-    width: min(812px, calc(100vw - 24px));
+    width: min(856px, calc(100vw - 24px));
+    height: min(552px, calc(100vh - var(--taskbar-h) - 22px));
     max-width: none;
     max-height: calc(100vh - var(--taskbar-h) - 22px);
     z-index: 353;
@@ -5851,7 +5852,8 @@ a.tp-role-stat:hover { border-color: #9146ff; background: #201c2b; }
 
 .floating-workedwith-win.is-open { display: flex; }
 
-.floating-workedwith-win.is-maximized {
+.floating-workedwith-win.is-maximized,
+.floating-games-win.is-maximized {
     top: 4px !important;
     left: 4px !important;
     transform: none !important;
@@ -5860,190 +5862,305 @@ a.tp-role-stat:hover { border-color: #9146ff; background: #201c2b; }
     max-height: none !important;
 }
 
-.ww-shell {
+.w7exp-shell {
     flex: 1;
     min-height: 0;
     display: flex;
     flex-direction: column;
-    background: linear-gradient(180deg, #f4f9ff 0%, #eaf3fc 100%);
-    color: var(--text-primary);
+    background: #ffffff;
+    color: #162638;
     overflow: hidden;
     border-radius: 2px;
 }
 
-.ww-topbar {
+/* Row 1: Classic Windows 7 Back/Forward + Breadcrumb Address Bar + Search */
+.w7exp-navhead {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 8px 12px;
-    background: linear-gradient(180deg, #f6fbff 0%, #e1effb 55%, #d3e7f8 100%);
-    border-bottom: 1px solid #aec8e2;
-    flex-wrap: wrap;
+    gap: 7px;
+    padding: 6px 9px;
+    background: linear-gradient(180deg, #eff6fd 0%, #dae9f9 55%, #cddff4 100%);
+    border-bottom: 1px solid #a8c2dc;
 }
 
-.ww-address {
-    flex: 1;
-    min-width: 210px;
-    height: 28px;
-    padding: 0 10px;
-    border-radius: 3px;
-    border: 1px solid #96b5d4;
-    background: linear-gradient(180deg, #ffffff 0%, #f5faff 100%);
-    box-shadow: inset 0 1px 2px rgba(15, 42, 74, 0.08);
-    display: flex;
+.w7exp-nav-arrows {
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    color: #163a62;
-    font-weight: 600;
-}
-
-.ww-search-box {
-    position: relative;
-    width: 205px;
+    gap: 3px;
     flex-shrink: 0;
 }
 
-.ww-search-input {
+.w7exp-arrow-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid #4880b8;
+    background: linear-gradient(180deg, #7ec5fb 0%, #3185d8 52%, #1e6dc2 100%);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 2px rgba(8, 32, 66, 0.25);
+    cursor: pointer;
+    padding: 0;
+}
+
+.w7exp-arrow-btn:hover { filter: brightness(1.08); }
+.w7exp-arrow-btn.is-disabled {
+    border-color: #a9bfd5;
+    background: linear-gradient(180deg, #f3f7fc 0%, #d9e6f3 100%);
+    color: #93abc4;
+    box-shadow: inset 0 1px 0 #ffffff;
+    cursor: default;
+}
+
+.w7exp-addrbar {
+    flex: 1;
+    min-width: 180px;
+    height: 25px;
+    padding: 0 4px 0 7px;
+    border-radius: 2px;
+    border: 1px solid #8eaac8;
+    background: linear-gradient(180deg, #ffffff 0%, #f9fcff 100%);
+    box-shadow: inset 0 1px 2px rgba(15, 42, 74, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 12px;
+    color: #162a42;
+    overflow: hidden;
+}
+
+.w7exp-crumb {
+    height: 21px;
+    padding: 0 5px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    background: transparent;
+    color: #162a42;
+    font-family: var(--win-font);
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.w7exp-crumb:hover {
+    background: linear-gradient(180deg, #eef7ff 0%, #d4ebff 100%);
+    border-color: #8abdf0;
+}
+
+.w7exp-crumb.is-current { font-weight: 600; cursor: default; }
+.w7exp-crumb.is-current:hover { background: transparent; border-color: transparent; }
+
+.w7exp-crumb-sep {
+    font-size: 9px;
+    color: #6b849e;
+    user-select: none;
+}
+
+.w7exp-search {
+    position: relative;
+    width: 196px;
+    flex-shrink: 0;
+}
+
+.w7exp-search-input {
     width: 100%;
-    height: 28px;
-    padding: 0 10px 0 28px;
-    border-radius: 3px;
-    border: 1px solid #96b5d4;
+    height: 25px;
+    padding: 0 24px 0 8px;
+    border-radius: 2px;
+    border: 1px solid #8eaac8;
     background: #ffffff;
-    color: #0e243d;
+    color: #10243a;
     font-family: var(--win-font);
     font-size: 12px;
     outline: none;
 }
 
-.ww-search-input:focus {
-    border-color: #2584d8;
-    box-shadow: 0 0 0 2px rgba(37, 132, 216, 0.18);
-}
+.w7exp-search-input::placeholder { font-style: italic; color: #7187a0; }
+.w7exp-search-input:focus { border-color: #2f89de; box-shadow: 0 0 0 1px rgba(47, 137, 222, 0.25); }
 
-.ww-search-icon {
+.w7exp-search-ico {
     position: absolute;
-    left: 8px;
+    right: 7px;
     top: 50%;
     transform: translateY(-50%);
-    color: #5b7b9c;
+    color: #4678ad;
     pointer-events: none;
 }
 
-.ww-hero-strip {
+/* Row 2: Classic Windows 7 Explorer Light-Blue Command Bar */
+.w7exp-cmdbar {
+    height: 31px;
+    padding: 0 10px;
+    background: linear-gradient(180deg, #f5faff 0%, #e1eefb 49%, #d2e6f7 51%, #dfeefc 100%);
+    border-bottom: 1px solid #b5cce4;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 13px 16px;
-    background:
-        radial-gradient(ellipse at 92% 20%, rgba(168, 85, 247, 0.16) 0%, transparent 55%),
-        linear-gradient(180deg, #ffffff 0%, #f2f7fe 100%);
-    border-bottom: 1px solid #c5daf0;
-    flex-wrap: wrap;
-}
-
-.ww-hero-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 0;
-}
-
-.ww-hero-folder {
-    width: 42px;
-    height: 42px;
-    border-radius: 8px;
-    background: linear-gradient(180deg, #e9d5ff 0%, #a855f7 52%, #7e22ce 100%);
-    border: 1px solid #7e22ce;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 3px 8px rgba(107, 33, 168, 0.25);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: #fef3c7;
+    gap: 8px;
     flex-shrink: 0;
 }
 
-.ww-hero-title {
-    font-size: 16px;
-    font-weight: 700;
-    color: #0e2a47;
-    line-height: 1.2;
-}
-
-.ww-hero-sub {
-    font-size: 12px;
-    color: #4b6888;
-    margin-top: 2px;
-}
-
-.ww-hero-pills {
+.w7exp-cmd-group {
     display: flex;
     align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
+    gap: 3px;
 }
 
-.ww-stat-pill {
+.w7exp-cmd-btn {
+    height: 23px;
+    padding: 0 9px;
+    border-radius: 3px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #163454;
+    font-family: var(--win-font);
+    font-size: 11.5px;
+    font-weight: 500;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 5px 11px;
-    border-radius: 5px;
-    background: linear-gradient(180deg, #ffffff 0%, #eaf3fc 100%);
-    border: 1px solid #b3cde6;
+    gap: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.w7exp-cmd-btn:hover {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(212, 236, 255, 0.88) 100%);
+    border-color: #84b7e8;
+    box-shadow: inset 0 1px 0 #ffffff;
+}
+
+.w7exp-cmd-btn.is-active {
+    background: linear-gradient(180deg, #e5f3ff 0%, #c6e2fb 100%);
+    border-color: #6ea8e0;
+    color: #0c2b4c;
+    font-weight: 600;
+}
+
+.w7exp-cmd-sep {
+    width: 1px;
+    height: 15px;
+    margin: 0 3px;
+    background: #b5cce2;
+}
+
+/* Row 3: Classic Windows 7 Split Body (Navigation Pane + Pure White File Canvas) */
+.w7exp-split {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.w7exp-tree {
+    width: 174px;
+    flex-shrink: 0;
+    background: #f2f7fd;
+    border-right: 1px solid #d5e2f0;
+    padding: 8px 6px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    user-select: none;
+}
+
+.w7exp-tree-sec {
+    font-size: 11px;
+    font-weight: 600;
+    color: #365c85;
+    padding: 5px 6px 3px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.w7exp-tree-sec:not(:first-child) { margin-top: 6px; }
+
+.w7exp-tree-item {
+    width: 100%;
+    height: 24px;
+    padding: 0 8px 0 16px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    background: transparent;
+    color: #172b42;
+    font-family: var(--win-font);
     font-size: 12px;
-    font-weight: 700;
-    color: #133c66;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.w7exp-tree-item:hover {
+    background: linear-gradient(180deg, #eef7ff 0%, #d8ecff 100%);
+    border-color: #9dc8f2;
+}
+
+.w7exp-tree-item.is-active {
+    background: linear-gradient(180deg, #e1f1ff 0%, #c1e0fb 100%);
+    border-color: #7eb4ea;
+    color: #0c2644;
+    font-weight: 600;
+}
+
+.w7exp-tree-item img { width: 15px; height: 15px; object-fit: contain; flex-shrink: 0; }
+.w7exp-tree-item svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+/* Right White File Canvas */
+.w7exp-files {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    background: #ffffff;
+    overflow-y: auto;
+    padding: 12px 14px;
+}
+
+.w7exp-files.is-details {
+    padding: 0;
+}
+
+/* Worked With: Authentic Windows 7 Folder Tiles & Details View */
+.ww-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+    gap: 4px 8px;
+}
+
+.ww-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 9px;
+    border-radius: 3px;
+    border: 1px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    text-decoration: none;
+    color: #162436;
+    transition: background 0.08s ease, border-color 0.08s ease;
+    position: relative;
+}
+
+.ww-item:hover {
+    background: linear-gradient(180deg, #f3f9ff 0%, #dff0ff 100%);
+    border-color: #9bcaf5;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-.ww-stat-pill.partner {
-    border-color: #c4b5fd;
-    background: linear-gradient(180deg, #ffffff 0%, #f3e8ff 100%);
-    color: #5b21b6;
-}
-
-.ww-body {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    padding: 14px 16px 16px;
-}
-
-.ww-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 11px;
-}
-
-.ww-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 11px;
-    padding: 11px 12px;
-    border-radius: 6px;
-    background: linear-gradient(180deg, #ffffff 0%, #f5faff 100%);
-    border: 1px solid #bed5ec;
-    box-shadow: 0 2px 6px rgba(14, 52, 92, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;
-}
-
-.ww-card:hover {
-    border-color: #7c3aed;
-    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.14), inset 0 1px 0 #ffffff;
-    transform: translateY(-1px);
-}
-
-.ww-card-left {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    min-width: 0;
-    flex: 1;
+.ww-item.is-selected {
+    background: linear-gradient(180deg, #e2f1ff 0%, #c4e1fc 100%);
+    border-color: #6ea8e0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88);
 }
 
 .ww-av-wrap {
@@ -6054,28 +6171,29 @@ a.tp-role-stat:hover { border-color: #9146ff; background: #201c2b; }
 .ww-av {
     width: 48px;
     height: 48px;
-    border-radius: 50%;
+    border-radius: 4px;
     object-fit: cover;
     display: block;
-    border: 2px solid #c4b5fd;
-    background: #e2e8f0;
+    border: 1px solid #c5d3e2;
+    background: #eef2f6;
+    box-shadow: 0 1px 3px rgba(0, 18, 42, 0.16);
 }
 
-.ww-card.is-live .ww-av {
+.ww-item.is-live .ww-av {
     border-color: #ef4444;
-    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+    box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.35), 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
 .ww-live-chip {
     position: absolute;
     left: 50%;
-    bottom: -5px;
+    bottom: -4px;
     transform: translateX(-50%);
-    padding: 0 5px;
-    border-radius: 3px;
+    padding: 0 4px;
+    border-radius: 2px;
     background: #dc2626;
     color: #ffffff;
-    font-size: 8.5px;
+    font-size: 8px;
     font-weight: 800;
     letter-spacing: 0.04em;
     border: 1px solid #ffffff;
@@ -6092,86 +6210,217 @@ a.tp-role-stat:hover { border-color: #9146ff; background: #201c2b; }
 }
 
 .ww-name {
-    font-size: 14px;
-    font-weight: 700;
-    color: #0e243d;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.ww-badge {
-    width: 14px;
-    height: 14px;
-    flex-shrink: 0;
-}
-
-.ww-foll {
-    font-size: 12px;
-    color: #3f5c7a;
-    margin-top: 2px;
+    font-size: 13px;
     font-weight: 600;
-}
-
-.ww-meta {
-    font-size: 11px;
-    color: #6b7f98;
-    margin-top: 2px;
+    color: #0e1e30;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
-.ww-meta .ww-live-txt {
-    color: #dc2626;
-    font-weight: 700;
-}
+.ww-badge { width: 13px; height: 13px; flex-shrink: 0; }
+.ww-foll { font-size: 11.5px; color: #5b6d82; margin-top: 1px; }
+.ww-meta { font-size: 11px; color: #718399; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ww-meta .ww-live-txt { color: #dc2626; font-weight: 700; }
 
-.ww-actions {
+.ww-inline-acts {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.1s ease;
     flex-shrink: 0;
 }
 
-.ww-btn {
-    height: 28px;
-    padding: 0 10px;
-    border-radius: 4px;
-    border: 1px solid #a8c4e0;
-    background: linear-gradient(180deg, #ffffff 0%, #e7f2fc 100%);
-    color: #123c68;
+.ww-item:hover .ww-inline-acts,
+.ww-item.is-selected .ww-inline-acts { opacity: 1; }
+
+.ww-mini-btn {
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 3px;
+    border: 1px solid #9ab9d8;
+    background: linear-gradient(180deg, #ffffff 0%, #e5f1fc 100%);
+    color: #143c66;
     font-family: var(--win-font);
-    font-size: 11.5px;
-    font-weight: 700;
+    font-size: 11px;
+    font-weight: 600;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
     cursor: pointer;
+}
+
+.ww-mini-btn:hover { border-color: #2f89de; background: #d6ecff; }
+
+/* Authentic Windows 7 Details Table View */
+.w7exp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    color: #162436;
+}
+
+.w7exp-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    text-align: left;
+    font-weight: 500;
+    font-size: 11.5px;
+    color: #425a75;
+    padding: 5px 10px;
+    background: linear-gradient(180deg, #ffffff 0%, #f3f6fa 100%);
+    border-bottom: 1px solid #d7e1ec;
+    border-right: 1px solid #e6edf5;
+    user-select: none;
+}
+
+.w7exp-table tbody tr {
+    cursor: pointer;
+    border-bottom: 1px solid transparent;
+}
+
+.w7exp-table tbody tr:hover {
+    background: linear-gradient(180deg, #f3f9ff 0%, #e1f1ff 100%);
+}
+
+.w7exp-table tbody tr.is-selected {
+    background: linear-gradient(180deg, #e1f0ff 0%, #c6e2fc 100%);
+}
+
+.w7exp-table tbody td {
+    padding: 5px 10px;
+    vertical-align: middle;
     white-space: nowrap;
 }
 
-.ww-btn:hover {
-    border-color: #3b93dc;
-    background: linear-gradient(180deg, #ffffff 0%, #d4ebff 100%);
+.w7exp-td-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: #0e1e30;
 }
 
-.ww-btn.twitch {
-    border-color: #7c3aed;
-    background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 100%);
-    color: #ffffff;
-}
-
-.ww-btn.twitch:hover {
-    background: linear-gradient(180deg, #b89eff 0%, #6d28d9 100%);
+.w7exp-td-av {
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    object-fit: cover;
+    flex-shrink: 0;
 }
 
 .ww-empty {
     text-align: center;
-    padding: 28px 14px;
-    font-size: 13px;
-    color: #4f6b8a;
+    padding: 36px 14px;
+    font-size: 12.5px;
+    color: #64748b;
+}
+
+/* Minigames: Authentic Windows 7 Games Explorer Icons on White Canvas */
+.mg-exp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(134px, 1fr));
+    gap: 8px;
+    align-content: start;
+}
+
+.mg-file-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 8px 9px;
+    border-radius: 3px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #142334;
+    font-family: var(--win-font);
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.08s ease, border-color 0.08s ease;
+}
+
+.mg-file-item:hover {
+    background: linear-gradient(180deg, #f3f9ff 0%, #dff0ff 100%);
+    border-color: #9bcaf5;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.mg-file-item.is-selected {
+    background: linear-gradient(180deg, #e1f0ff 0%, #c3e0fc 100%);
+    border-color: #6ba5df;
+}
+
+.mg-file-ico {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 3px 4px rgba(10, 28, 56, 0.28));
+}
+
+.mg-file-ico svg { width: 58px; height: 58px; display: block; }
+.mg-file-name { font-size: 12.5px; font-weight: 600; color: #0e1e30; line-height: 1.2; }
+.mg-file-sub { font-size: 10.5px; color: #64748b; line-height: 1.2; }
+
+/* Row 4: Authentic Windows 7 Explorer Bottom Details Pane */
+.w7exp-details {
+    min-height: 54px;
+    padding: 7px 14px;
+    background: linear-gradient(180deg, #f3f9fe 0%, #e1effb 52%, #d4e7f7 100%);
+    border-top: 1px solid #b4cce4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.w7exp-det-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.w7exp-det-ico {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.w7exp-det-ico img {
+    width: 34px;
+    height: 34px;
+    border-radius: 4px;
+    object-fit: cover;
+    border: 1px solid #a8c2dc;
+}
+
+.w7exp-det-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0e2640;
+    line-height: 1.25;
+}
+
+.w7exp-det-meta {
+    font-size: 11.5px;
+    color: #466280;
+    margin-top: 1px;
+}
+
+.w7exp-det-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
 }
 
 .ww-statusbar {
@@ -6206,12 +6455,12 @@ a.tp-role-stat:hover { border-color: #9146ff; background: #201c2b; }
     width: 100%;
     padding: 7px 9px;
     border-radius: 4px;
-    border: 1px solid #cbb5f8;
-    background: linear-gradient(180deg, #ffffff 0%, #f4edff 100%);
-    color: #4c1d95;
+    border: 1px solid #c9d9ea;
+    background: linear-gradient(180deg, #ffffff 0%, #eef5fc 100%);
+    color: #16375c;
     font-family: var(--win-font);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -6223,8 +6472,8 @@ a.tp-role-stat:hover { border-color: #9146ff; background: #201c2b; }
 }
 
 .sidebar-workedwith-btn:hover {
-    border-color: #7c3aed;
-    background: linear-gradient(180deg, #ffffff 0%, #eadcff 100%);
+    border-color: #7eb4ea;
+    background: linear-gradient(180deg, #ffffff 0%, #d8ecff 100%);
 }
 
 .sidebar-workedwith-left {
@@ -6235,8 +6484,9 @@ a.tp-role-stat:hover { border-color: #9146ff; background: #201c2b; }
 }
 
 @media (max-width: 680px) {
+    .w7exp-tree { display: none; }
+    .w7exp-search { width: 136px; }
     .ww-grid { grid-template-columns: 1fr; }
-    .ww-search-box { width: 100%; }
 }
 
 /* ==========================================================================
@@ -6338,7 +6588,7 @@ a.tp-role-stat:hover { border-color: #9146ff; background: #201c2b; }
     display: none;
 }
 
-.floating-games-win { width: min(760px, calc(100vw - 24px)); }
+.floating-games-win { width: min(820px, calc(100vw - 24px)); height: min(500px, calc(100vh - var(--taskbar-h) - 22px)); }
 .floating-ms-win { width: min(520px, calc(100vw - 24px)); }
 .floating-ms-win.is-medium { width: min(636px, calc(100vw - 24px)); }
 .floating-snake-win { width: min(504px, calc(100vw - 24px)); }
@@ -6358,120 +6608,6 @@ a.tp-role-stat:hover { border-color: #9146ff; background: #201c2b; }
     color: var(--text-primary);
     overflow: hidden;
     border-radius: 2px;
-}
-
-.mg-hero {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 13px 16px;
-    background:
-        radial-gradient(ellipse at 92% 20%, rgba(16, 185, 129, 0.18) 0%, transparent 56%),
-        linear-gradient(180deg, #ffffff 0%, #effaf5 100%);
-    border-bottom: 1px solid #bedcc9;
-    flex-wrap: wrap;
-}
-
-.mg-hero-icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 8px;
-    background: linear-gradient(180deg, #6ee7b7 0%, #10b981 52%, #047857 100%);
-    border: 1px solid #047857;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 3px 8px rgba(4, 120, 87, 0.24);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: #ffffff;
-    flex-shrink: 0;
-}
-
-.mg-body {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    padding: 16px;
-}
-
-.mg-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 13px;
-}
-
-.mg-card {
-    display: flex;
-    flex-direction: column;
-    border-radius: 7px;
-    background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 100%);
-    border: 1px solid #bdd4eb;
-    box-shadow: 0 3px 10px rgba(14, 52, 92, 0.08), inset 0 1px 0 #ffffff;
-    overflow: hidden;
-    transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
-}
-
-.mg-card:hover {
-    transform: translateY(-2px);
-    border-color: #2c8de0;
-    box-shadow: 0 7px 18px rgba(14, 78, 148, 0.16);
-}
-
-.mg-card-banner {
-    height: 92px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-}
-
-.mg-card-banner.ms {
-    background:
-        radial-gradient(circle at 30% 25%, rgba(125, 211, 252, 0.45) 0%, transparent 56%),
-        linear-gradient(135deg, #1d4ed8 0%, #2563eb 52%, #1e3a8a 100%);
-}
-
-.mg-card-banner.snk {
-    background:
-        radial-gradient(circle at 75% 25%, rgba(110, 231, 183, 0.42) 0%, transparent 56%),
-        linear-gradient(135deg, #065f46 0%, #059669 54%, #0f766e 100%);
-}
-
-.mg-card-banner.dino {
-    background:
-        radial-gradient(circle at 75% 25%, rgba(254, 240, 138, 0.35) 0%, transparent 55%),
-        linear-gradient(135deg, #334155 0%, #1e293b 55%, #0f172a 100%);
-}
-
-.mg-card-banner::after {
-    content: '';
-    position: absolute;
-    inset: 0 0 50% 0;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.02) 100%);
-    pointer-events: none;
-}
-
-.mg-card-content {
-    padding: 12px 13px 13px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    flex: 1;
-}
-
-.mg-card-title { font-size: 14.5px; font-weight: 700; color: #0e243d; line-height: 1.2; }
-.mg-card-sub { font-size: 11.5px; color: #4d6b8a; line-height: 1.38; flex: 1; }
-
-.mg-card-best {
-    font-size: 11px;
-    font-weight: 700;
-    color: #0b5ea8;
-    background: #e8f4ff;
-    border: 1px solid #c2def8;
-    border-radius: 4px;
-    padding: 3px 7px;
-    align-self: flex-start;
 }
 
 .mg-play-btn {

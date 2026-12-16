@@ -102,7 +102,7 @@ def sync_shared_page_data(html, active_count, active_millions, ww_partners, ww_m
     html = re.sub(r'id="desktopWorkedWithBadge">\d+<', f'id="desktopWorkedWithBadge">{len(ww_partners)}<', html)
     html = re.sub(r'id="wwPartnerCountPill">[^<]+<', f'id="wwPartnerCountPill">{len(ww_partners)} {"Partner" if len(ww_partners) == 1 else "Partners"}<', html)
     html = re.sub(r'id="wwReachPill">[^<]+<', f'id="wwReachPill">{ww_millions} Followers<', html)
-    html = re.sub(r'id="wwStatusLeft">[^<]+<', f'id="wwStatusLeft">{len(ww_partners)} former Twitch Partners<', html)
+    html = re.sub(r'id="wwStatusLeft">[^<]+<', f'id="wwStatusLeft">{len(ww_partners)} items<', html)
     html = re.sub(r'id="xpReachStat">[^<]+<', f'id="xpReachStat">{active_millions}<', html)
     return html
 
