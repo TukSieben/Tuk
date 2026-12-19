@@ -641,7 +641,7 @@
                 </div>
                 <div class="tp-roles-grid">
                     <a href="/roles" class="tp-role-stat" data-action="close-twitch-go-roles" title="View all moderated channels">
-                        <span class="tp-role-top"><img src="https://static-cdn.jtvnw.net/badges/v1/3267646d-33f0-4b17-b3df-f923a41db1d0/2" alt="Mod"><span id="tpModCount">150+</span></span>
+                        <span class="tp-role-top"><img src="https://static-cdn.jtvnw.net/badges/v1/3267646d-33f0-4b17-b3df-f923a41db1d0/2" alt="Mod"><span id="tpModCount">155</span></span>
                         <span class="tp-role-lbl">Moderator</span>
                     </a>
                     <div class="tp-role-stat" title="Twitch VIP channels">
@@ -8150,7 +8150,7 @@
         }
 
         /*WW_DATA_START*/
-        const WORKED_WITH_FALLBACK = [{"login": "amar", "displayName": "Amar", "followers": 1875304, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/a1f93c9d-7fb0-4af8-aba9-86f64f956d55-profile_image-300x300.png", "isPartner": true}, {"login": "marco_scm", "displayName": "marco_scm", "followers": 584036, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/e3670edc-cbb1-4ff2-bf2e-3593b44495f8-profile_image-300x300.png", "isPartner": true}, {"login": "reemknocks", "displayName": "reemknocks", "followers": 434990, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/c0bc29bf-12eb-49c9-85a0-422acb35ea3d-profile_image-300x300.png", "isPartner": true}, {"login": "yaboyyywill", "displayName": "yaboyyywill", "followers": 184897, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/58c15d49-5152-408e-99aa-6d85cfbff149-profile_image-300x300.png", "isPartner": true}, {"login": "corey2u", "displayName": "corey2u", "followers": 148600, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/77646afc-a034-4ee8-a4a0-9e9f08c66bf6-profile_image-300x300.png", "isPartner": true}, {"login": "melflacooo", "displayName": "MelFlacooo", "followers": 8331, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/b2c1bfc7-45ad-4a4e-90bf-90648b471586-profile_image-300x300.png", "isPartner": true}];
+        const WORKED_WITH_FALLBACK = [{"login": "amar", "displayName": "Amar", "followers": 1876020, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/a1f93c9d-7fb0-4af8-aba9-86f64f956d55-profile_image-300x300.png", "isPartner": true}, {"login": "marco_scm", "displayName": "marco_scm", "followers": 585577, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/e3670edc-cbb1-4ff2-bf2e-3593b44495f8-profile_image-300x300.png", "isPartner": true}, {"login": "reemknocks", "displayName": "reemknocks", "followers": 435688, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/c0bc29bf-12eb-49c9-85a0-422acb35ea3d-profile_image-300x300.png", "isPartner": true}, {"login": "yaboyyywill", "displayName": "yaboyyywill", "followers": 185382, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/58c15d49-5152-408e-99aa-6d85cfbff149-profile_image-300x300.png", "isPartner": true}, {"login": "corey2u", "displayName": "corey2u", "followers": 148589, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/77646afc-a034-4ee8-a4a0-9e9f08c66bf6-profile_image-300x300.png", "isPartner": true}, {"login": "melflacooo", "displayName": "MelFlacooo", "followers": 8338, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/b2c1bfc7-45ad-4a4e-90bf-90648b471586-profile_image-300x300.png", "isPartner": true}];
         /*WW_DATA_END*/
 
         async function fetchRolesTvSplit() {
@@ -8704,7 +8704,7 @@
         }
 
         async function refreshTukTwitchProfile() {
-            const cacheKey = 'tuk_twitch_profile_v2';
+            const cacheKey = 'tuk_twitch_profile_v3';
             function applyTwitch(u) {
                 if (!u) return;
                 const nameEl = document.getElementById('tpDisplayName');
@@ -8723,6 +8723,7 @@
                 const vBadge = document.getElementById('tpVerifiedBadge');
                 const pTag = document.getElementById('tpPartnerTag');
                 const selBadge = document.getElementById('tpSelectedBadge');
+                const modEl = document.getElementById('tpModCount');
                 const vipEl = document.getElementById('tpVipCount');
                 const fndEl = document.getElementById('tpFounderCount');
                 const artEl = document.getElementById('tpArtistCount');
@@ -8748,6 +8749,7 @@
                 }
                 if (joinedEl && u.joined) joinedEl.textContent = `Joined ${u.joined}`;
                 if (lastLiveEl && u.lastLive) lastLiveEl.textContent = u.isLive ? 'Streaming now' : `Last live ${u.lastLive}`;
+                if (modEl && typeof u.modCount === 'number') modEl.textContent = String(u.modCount);
                 if (vipEl && typeof u.vipCount === 'number') vipEl.textContent = String(u.vipCount);
                 if (fndEl && typeof u.founderCount === 'number') fndEl.textContent = String(u.founderCount);
                 if (artEl && typeof u.artistCount === 'number') artEl.textContent = String(u.artistCount);
@@ -8791,7 +8793,7 @@
                 }
             } catch (e) {}
             try {
-                const [gqlRes, vipRes, fndRes, artRes, stvRes] = await Promise.all([
+                const [gqlRes, modRes, vipRes, fndRes, artRes, stvRes] = await Promise.all([
                     fetch(TWITCH_GQL_URL, {
                         method: 'POST',
                         headers: { 'Client-ID': TWITCH_CLIENT_ID, 'Content-Type': 'application/json' },
@@ -8801,6 +8803,7 @@
                             variables: { login: 'tuk7' }
                         }])
                     }).then(r => r.ok ? r.json() : null).catch(() => null),
+                    fetch('https://roles.tv/api/stats/user/moderators/login/tuk7?per_page=1').then(r => r.ok ? r.json() : null).catch(() => null),
                     fetch('https://roles.tv/api/stats/user/vips/login/tuk7?per_page=100').then(r => r.ok ? r.json() : null).catch(() => null),
                     fetch('https://roles.tv/api/stats/user/founders/login/tuk7?per_page=100').then(r => r.ok ? r.json() : null).catch(() => null),
                     fetch('https://roles.tv/api/stats/user/artists/login/tuk7?per_page=100').then(r => r.ok ? r.json() : null).catch(() => null),
@@ -8844,6 +8847,7 @@
                     viewers: Number(u.stream?.viewersCount) || 0,
                     streamTitle: u.stream?.title || '',
                     streamGame: u.stream?.game?.displayName || '',
+                    modCount: typeof modRes?.total === 'number' ? modRes.total : 155,
                     vipCount: typeof vipRes?.total === 'number' ? vipRes.total : 24,
                     founderCount: typeof fndRes?.total === 'number' ? fndRes.total : 15,
                     artistCount: typeof artRes?.total === 'number' ? artRes.total : 4,
@@ -9140,6 +9144,7 @@
                     setTxt('liveTabCount', liveCount);
                     setTxt('totalTwitchFollowers', totalFollowersStr);
                     setTxt('desktopRolesBadge', remainingCards.length);
+                    setTxt('tpModCount', remainingCards.length);
                     setTxt('statusExtraSummary', `${partnerCount} Partners \u00b7 ${totalFollowersStr || '12.2M+'} Followers \u00b7 ${liveCount} Live`);
                     window.__tukLiveChannels = liveEntries.slice().sort((a, b) => (b.viewers || 0) - (a.viewers || 0));
                     setGlobalLiveCount(liveCount);

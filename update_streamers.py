@@ -99,6 +99,7 @@ def sync_shared_page_data(html, active_count, active_millions, ww_partners, ww_m
         flags=re.S,
     )
     html = re.sub(r'id="desktopRolesBadge">\d+<', f'id="desktopRolesBadge">{active_count}<', html)
+    html = re.sub(r'id="tpModCount">[^<]+<', f'id="tpModCount">{active_count}<', html)
     html = re.sub(r'id="desktopWorkedWithBadge">\d+<', f'id="desktopWorkedWithBadge">{len(ww_partners)}<', html)
     html = re.sub(r'id="wwPartnerCountPill">[^<]+<', f'id="wwPartnerCountPill">{len(ww_partners)} {"Partner" if len(ww_partners) == 1 else "Partners"}<', html)
     html = re.sub(r'id="wwReachPill">[^<]+<', f'id="wwReachPill">{ww_millions} Followers<', html)
