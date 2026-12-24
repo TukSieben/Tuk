@@ -645,7 +645,7 @@
             </a>
             <button type="button" class="start-item" data-action="open-workedwith">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="#9333ea" style="flex-shrink:0;"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
-                <span>Worked With (Past Partners)</span>
+                <span>Worked With</span>
             </button>
             <button type="button" class="start-item" data-action="open-chatty">
                 <img src="/32.png" alt="">
@@ -1527,7 +1527,7 @@
         </div>
     </div>
 
-    <!-- Authentic Windows 7 Explorer Folder: "Worked With" (Former Twitch Partners) -->
+    <!-- Authentic Windows 7 Explorer Folder: "Worked With" (Twitch Partners) -->
     <div class="aero-win floating-workedwith-win" id="workedWithWindow" role="dialog" aria-label="Worked With Folder">
         <div class="aero-titlebar">
             <div class="aero-titlebar-left">
@@ -1622,7 +1622,7 @@
                     </div>
                     <div>
                         <div class="w7exp-det-title" id="wwStatusLeft">6 items</div>
-                        <div class="w7exp-det-meta" id="wwDetMeta"><span id="wwPartnerCountPill">6 Partners</span> &middot; <span id="wwReachPill">3.2M+ Followers</span> &middot; Former Twitch Partners</div>
+                        <div class="w7exp-det-meta" id="wwDetMeta"><span id="wwPartnerCountPill">6 Partners</span> &middot; <span id="wwReachPill">3.2M+ Followers</span> &middot; Twitch Partners</div>
                     </div>
                 </div>
                 <div class="w7exp-det-actions" id="wwDetActions">
@@ -1650,7 +1650,7 @@
         </button>
         <button type="button" class="ctx-item" data-ctx-action="open-workedwith">
             <span class="ctx-icon" style="color:#9333ea;"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg></span>
-            <span class="ctx-label">Worked With (Past Partners)</span>
+            <span class="ctx-label">Worked With</span>
         </button>
         <button type="button" class="ctx-item" data-ctx-action="open-lookup">
             <span class="ctx-icon" style="color:#7c3aed;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg></span>
@@ -4606,10 +4606,10 @@
                     open: () => { setChattyOpen(false); setPaintOpen(false); setSevenTvOpen(false); setLookupOpen(false); setWorkedWithOpen(false); closeAllPreviewWindows(null); navigateTo('/roles', true); }
                 },
                 {
-                    id: 'workedwith', title: 'Worked With | Former Twitch Partners', icon: '', kicker: 'Past Partner Archive',
-                    heading: 'Twitch Partners I Previously Moderated',
-                    desc: 'Dedicated Windows 7 folder showcasing official Twitch Partners Tuk previously moderated, with live stats and instant Role Lookup.',
-                    pills: ['Former Partners', '3.2M+ Reach', 'Verified Only'], dark: false,
+                    id: 'workedwith', title: 'Worked With | Twitch Partners', icon: '', kicker: 'Worked With',
+                    heading: 'Twitch Partners I Worked With',
+                    desc: 'Dedicated Windows 7 folder showcasing official Twitch Partners Tuk worked with, with live stats and instant Role Lookup.',
+                    pills: ['Twitch Partners', '3.2M+ Reach', 'Verified Only'], dark: false,
                     open: () => setWorkedWithOpen(true)
                 },
                 {
@@ -8318,7 +8318,7 @@
         }
 
         /*WW_DATA_START*/
-        const WORKED_WITH_FALLBACK = [{"login": "amar", "displayName": "Amar", "followers": 1876020, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/a1f93c9d-7fb0-4af8-aba9-86f64f956d55-profile_image-300x300.png", "isPartner": true}, {"login": "marco_scm", "displayName": "marco_scm", "followers": 585577, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/e3670edc-cbb1-4ff2-bf2e-3593b44495f8-profile_image-300x300.png", "isPartner": true}, {"login": "reemknocks", "displayName": "reemknocks", "followers": 435688, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/c0bc29bf-12eb-49c9-85a0-422acb35ea3d-profile_image-300x300.png", "isPartner": true}, {"login": "yaboyyywill", "displayName": "yaboyyywill", "followers": 185382, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/58c15d49-5152-408e-99aa-6d85cfbff149-profile_image-300x300.png", "isPartner": true}, {"login": "corey2u", "displayName": "corey2u", "followers": 148589, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/77646afc-a034-4ee8-a4a0-9e9f08c66bf6-profile_image-300x300.png", "isPartner": true}, {"login": "melflacooo", "displayName": "MelFlacooo", "followers": 8338, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/b2c1bfc7-45ad-4a4e-90bf-90648b471586-profile_image-300x300.png", "isPartner": true}];
+        const WORKED_WITH_FALLBACK = [{"login": "amar", "displayName": "Amar", "followers": 1876031, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/a1f93c9d-7fb0-4af8-aba9-86f64f956d55-profile_image-300x300.png", "isPartner": true}, {"login": "marco_scm", "displayName": "marco_scm", "followers": 588916, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/e3670edc-cbb1-4ff2-bf2e-3593b44495f8-profile_image-300x300.png", "isPartner": true}, {"login": "reemknocks", "displayName": "reemknocks", "followers": 437252, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/c0bc29bf-12eb-49c9-85a0-422acb35ea3d-profile_image-300x300.png", "isPartner": true}, {"login": "yaboyyywill", "displayName": "yaboyyywill", "followers": 186856, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/58c15d49-5152-408e-99aa-6d85cfbff149-profile_image-300x300.png", "isPartner": true}, {"login": "corey2u", "displayName": "corey2u", "followers": 148558, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/77646afc-a034-4ee8-a4a0-9e9f08c66bf6-profile_image-300x300.png", "isPartner": true}, {"login": "melflacooo", "displayName": "MelFlacooo", "followers": 8357, "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/b2c1bfc7-45ad-4a4e-90bf-90648b471586-profile_image-300x300.png", "isPartner": true}];
         /*WW_DATA_END*/
 
         async function fetchRolesTvSplit() {
@@ -8378,7 +8378,7 @@
         }
 
         // =====================================================================
-        // "WORKED WITH" WINDOWS 7 EXPLORER FOLDER (Former Twitch Partners Only)
+        // "WORKED WITH" WINDOWS 7 EXPLORER FOLDER (Twitch Partners)
         // =====================================================================
         (function initWorkedWithApp() {
             const grid = document.getElementById('workedWithGrid');
@@ -8419,7 +8419,7 @@
                 if (!item) {
                     detIcon.innerHTML = FOLDER_SVG_34;
                     statusLeft.textContent = `${shownCount} ${shownCount === 1 ? 'item' : 'items'}`;
-                    detMeta.innerHTML = `<span id="wwPartnerCountPill">6 Partners</span> &middot; <span id="wwReachPill">3.2M+ Followers</span> &middot; Former Twitch Partners`;
+                    detMeta.innerHTML = `<span id="wwPartnerCountPill">6 Partners</span> &middot; <span id="wwReachPill">3.2M+ Followers</span> &middot; Twitch Partners`;
                     const rolesBtn = document.createElement('button');
                     rolesBtn.type = 'button';
                     rolesBtn.className = 'ww-status-link';
@@ -8434,10 +8434,10 @@
                 img.alt = item.displayName || item.login;
                 detIcon.appendChild(img);
 
-                statusLeft.textContent = `${item.displayName || item.login} (Former Twitch Partner)`;
+                statusLeft.textContent = item.displayName || item.login;
                 detMeta.textContent = item.isLive
                     ? `${Number(item.followers || 0).toLocaleString('en-US')} followers \u00b7 LIVE (${formatViewers(item.viewers || 0)} watching ${item.game || 'Twitch'})`
-                    : `${Number(item.followers || 0).toLocaleString('en-US')} followers \u00b7 Offline \u00b7 Former Moderator`;
+                    : `${Number(item.followers || 0).toLocaleString('en-US')} followers \u00b7 Twitch Partner`;
 
                 const lkBtn = document.createElement('button');
                 lkBtn.type = 'button';
@@ -8507,7 +8507,7 @@
 
                         const tdType = document.createElement('td');
                         tdType.style.color = '#5b6d82';
-                        tdType.textContent = 'Former Twitch Partner';
+                        tdType.textContent = 'Twitch Partner';
 
                         const tdFoll = document.createElement('td');
                         tdFoll.textContent = Number(item.followers || 0).toLocaleString('en-US');
@@ -8593,17 +8593,16 @@
                         fol.className = 'ww-foll';
                         fol.textContent = `${Number(item.followers || 0).toLocaleString('en-US')} followers`;
 
-                        const meta = document.createElement('div');
-                        meta.className = 'ww-meta';
+                        info.append(nr, fol);
                         if (item.isLive) {
+                            const meta = document.createElement('div');
+                            meta.className = 'ww-meta';
                             const lt = document.createElement('span');
                             lt.className = 'ww-live-txt';
                             lt.textContent = `Live \u00b7 ${formatViewers(item.viewers || 0)}`;
                             meta.append(lt, document.createTextNode(` \u00b7 ${item.game || 'Twitch'}`));
-                        } else {
-                            meta.textContent = 'Former Moderator';
+                            info.append(meta);
                         }
-                        info.append(nr, fol, meta);
 
                         const acts = document.createElement('div');
                         acts.className = 'ww-inline-acts';
