@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import time
 import urllib.request
@@ -272,12 +273,14 @@ def main():
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(index_html)
 
-    # 3. Keep 404.html script & desktop badges in exact sync
-    with open("404.html", "r", encoding="utf-8") as f:
-        err_html = f.read()
-    err_html = sync_shared_page_data(err_html, len(active_streamers), active_millions, worked_with_partners, ww_millions)
-    with open("404.html", "w", encoding="utf-8") as f:
-        f.write(err_html)
+    # 3. Keep lookup/index.html and 404.html scripts & desktop badges in exact sync
+    for extra_path in ("lookup/index.html", "404.html"):
+        if os.path.exists(extra_path):
+            with open(extra_path, "r", encoding="utf-8") as f:
+                extra_html = f.read()
+            extra_html = sync_shared_page_data(extra_html, len(active_streamers), active_millions, worked_with_partners, ww_millions)
+            with open(extra_path, "w", encoding="utf-8") as f:
+                f.write(extra_html)
 
     print(
         f"Updated roles/index.html ({len(active_streamers)} active channels, {active_partner_count} partners, {active_millions} followers), "

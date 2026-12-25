@@ -4135,8 +4135,11 @@ a.tp-role-stat:hover { border-color: #9146ff; background: #201c2b; }
     border-bottom: 1px solid #b4cfe7;
     box-shadow: inset 0 1px 0 #ffffff;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
     flex-shrink: 0;
 }
 
@@ -4145,6 +4148,37 @@ a.tp-role-stat:hover { border-color: #9146ff; background: #201c2b; }
     align-items: stretch;
     width: 100%;
     max-width: 440px;
+}
+
+.lk-share-btn {
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 4px;
+    border: 1px solid #8eb3d6;
+    background: linear-gradient(180deg, #ffffff 0%, #edf6fe 50%, #dcecfb 52%, #eaf5fe 100%);
+    color: #0e3a66;
+    font-family: var(--win-font);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: var(--cur-pointer);
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(10, 42, 78, 0.08);
+    transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.lk-share-btn:hover {
+    border-color: #2b8be0;
+    background: linear-gradient(180deg, #ffffff 0%, #dff0fe 50%, #c6e3fc 52%, #daf0fe 100%);
+    color: #072d54;
+}
+
+.lk-share-btn.is-copied {
+    border-color: #16a34a;
+    background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 50%, #bbf7d0 52%, #dcfce7 100%);
+    color: #14532d;
 }
 
 .lk-input-box {
